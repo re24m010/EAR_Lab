@@ -4,7 +4,7 @@
   python eval/eval_trajectories.py [--tags full 300]
 
 Eingabe : results/<name>/trajectory_<tag>.tum  (+ optional meta.json, run_info_<tag>.json)
-Ausgabe : results/_summary/trajectories_<tag>.csv, repeats.csv, paper/generated/tab_*.tex
+Ausgabe : results/_summary/trajectories_<tag>.csv, repeats.csv (LaTeX-Tabellen: eval/paper_values.py)
 Metriken: ATE nach Sturm et al. (2012) mit evo (Grupp, 2017), RPE ueber 1 s; Definitionen in docs/METHODIK_AUSWERTUNG.md
 """
 import argparse, csv
@@ -41,21 +41,6 @@ def num(x, n=2):
     return f'{x:.{n}f}'.replace('.', ',')
 
 
-def tex_main(rows, tag):
-    """Haupttabelle; fehlende Teammitglieder erscheinen als markierte Platzhalterzeile."""
-    by = {r['name']: r for r in rows}; out = []
-    for n, e in EXPECTED.items():
-        if e.get('extra') and n not in by: continue
-        if e.get('extra') and r'\midrule' not in out: out.append(r'\midrule')
-        if n not in by:
-            who = n.split('_')[0].upper(); out.append(rf'{e["label"]} & {e["sensor"]} & \multicolumn{{7}}{{c}}{{\tbd{{ERGEBNIS {who} EINFÜGEN}}}} \\'); continue
-        r = by[n]; f = lambda k, d=2: num(r[k], d) if isinstance(r.get(k), float) else '--'
-        rt = num(float(r['runtime_s']), 0) if r.get('runtime_s') else '--'
-        out.append(' & '.join([r['label'], r['sensor'], f('ate2d_rmse_m'), f('ate2d_max_m'), f('rpe_t_rmse_m', 3), f('rpe_r_rmse_deg'),
-                               f('scale_sim2', 3), num(r['coverage_pct'], 0), rt]) + r' \\')
-    (GEN / f'tab_main_{tag}.tex').write_text('% automatisch erzeugt von eval/eval_trajectories.py\n' + '\n'.join(out) + '\n', encoding='utf-8')
-
-
 def repeats(gt_cache):
     """Parameterstudie: experiments/<sequenz>/<config>/run*/trajectory_full.tum -> Mittelwert und Standardabweichung"""
     rows, single = [], []
@@ -81,7 +66,7 @@ def repeats(gt_cache):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--tags', nargs='+', default=['full', '300']); a = ap.parse_args()
-    GEN.mkdir(parents=True, exist_ok=True); make_odometry(); gts = {'cafe1-1': load_gt()}
+    make_odometry(); gts = {'cafe1-1': load_gt()}
     for tag in a.tags:
         print(f'== Trajektorien [{tag}]'); rows = []
         for n, meta in methods(tag):
@@ -92,7 +77,7 @@ def main():
                              runtime_s=info.get('wall_time_s', meta.get('runtime_s')), tracking_losses=info.get('tracking_losses', meta.get('tracking_losses')),
                              hardware=info.get('hardware', meta.get('hardware')), note=meta.get('note', '')))
             print(f"  {meta['label']:<13} ATE2D {m['ate2d_rmse_m']:.3f} m | RPE {m['rpe_t_rmse_m']:.3f} m/s {m['rpe_r_rmse_deg']:.2f} deg/s | Skala {m['scale_sim2']:.3f} | Abdeckung {m['coverage_pct']:.0f} %")
-        write_csv(SUMMARY / f'trajectories_{tag}.csv', rows); tex_main(rows, tag)
+        write_csv(SUMMARY / f'trajectories_{tag}.csv', rows)
     print('== Wiederholungslaeufe / Parameterstudie')
     for r in repeats(gts):
         print(f"  {r['sequence']} {r['config']:<17} n={r['runs']} ATE2D {r['ate2d_rmse_m_mean']:.3f}+-{r['ate2d_rmse_m_std']:.3f}  RPE {r['rpe_t_rmse_m_mean']:.3f}  Skala {r['scale_sim2_mean']:.3f}+-{r['scale_sim2_std']:.3f}  Verluste {r['tracking_losses_mean']:.1f}  LC>10s {r['loop_links_over_10s_mean']:.1f}")

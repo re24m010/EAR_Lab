@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STAGES = [['eval/reference_map.py', 'eval/eval_trajectories.py'], ['eval/cloud_to_grid.py'], ['eval/compare_maps.py --sensitivity'],
-          ['eval/plot_trajectories.py', 'eval/plot_maps.py', 'eval/plot_analysis.py']]
+          ['eval/plot_trajectories.py', 'eval/plot_maps.py', 'eval/plot_analysis.py', 'eval/paper_values.py']]
 ANALYSIS = [['analysis/depth_bias.py --sequence cafe1-1', 'analysis/depth_bias.py --sequence cafe1-2', 'analysis/gt_frame_check.py', 'analysis/revisit_check.py']]
 
 

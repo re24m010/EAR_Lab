@@ -19,7 +19,7 @@ Alle Einträge wurden über Crossref oder arXiv abgefragt (23.12.2026). Schlüss
 | kohlbrecher2011hector | LiDAR-SLAM, auf dem die Ground Truth im Café beruht. |
 | sturm2012tum, umeyama1991, zhang2018tutorial, grupp2017evo | ATE und RPE, starre Ausrichtung, Empfehlungen zur Auswertung, Software. |
 | filatov2017, filipenko2018 | Kartenmetriken ohne Ground Truth; Vergleich verschiedener SLAM-Systeme im Innenraum. |
-| garigipati2022 | Vergleich von LiDAR- und visuellen Verfahren für mobile Roboter. |
+| garigipati2022 | Vergleich von LiDAR- und visuellen Verfahren: innen kleinerer RPE der visuellen, LiDAR besser draußen und bei bewegten Objekten. |
 | keselman2017realsense, schoeps2020camera, rustler2025stereo | Stereotiefe der RealSense-Kameras; konstanter Disparitätsfehler als systematischer Tiefenfehler; Messvergleich mit D435 (dort eher zu große Tiefen, also anders als bei uns). |
 | moravec1985grids | Ursprung der Occupancy Grids. |
 | teichman2013clams | Tiefenkalibrierung aus SLAM-Daten: Vorbild für den Ausblick. |

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Occupancy-Grids aller Verfahren mit der Referenzkarte (GT-Posen + Tiefe) und untereinander vergleichen.
 
-  python eval/compare_maps.py                  -> results/_summary/maps.csv, maps_pairwise.csv, paper/generated/tab_maps.tex
+  python eval/compare_maps.py                  -> results/_summary/maps.csv, maps_pairwise.csv
   python eval/compare_maps.py --sensitivity    -> zusaetzlich results/_summary/slab_sensitivity.csv (Hoehe/Dicke/Mindestpunkte)
 
 Verglichen werden nur belegte Zellen innerhalb des Bereichs, den die Kamera entlang der GT-Trajektorie ueberhaupt sehen
@@ -18,7 +18,6 @@ from scipy.ndimage import distance_transform_edt
 from scipy.optimize import minimize
 from cloud_to_grid import *   # noqa: F403
 import reference_map
-from eval_trajectories import GEN, num
 
 TOL, HFOV, RANGE, CAP = 0.10, np.radians(69.0), 3.0, 1.0
 
@@ -87,13 +86,6 @@ def main():
     write_csv(SUMMARY / 'maps.csv', rows)
     pw = [dict(a=x, b=y, **metrics2d((G[x] == 100) & mask, (G[y] == 100) & mask)) for x, y in combinations(G, 2)]
     if pw: write_csv(SUMMARY / 'maps_pairwise.csv', pw)
-    by = {(r['name'], r['reference']): r for r in rows}; out = []
-    for n, e in EXPECTED.items():
-        if n == 'odometrie' or (e.get('extra') and n not in G): continue
-        if e.get('extra') and r'\midrule' not in out: out.append(r'\midrule')
-        if n not in G: out.append(rf'{e["label"]} & \multicolumn{{7}}{{c}}{{\tbd{{ERGEBNIS {n.split("_")[0].upper()} EINFÜGEN}}}} \\'); continue
-        r = by[n, 'raw']; out.append(' & '.join([e['label'], *(num(r[k]) for k in ('iou', 'precision', 'recall', 'f1', 'f1_chance', 'chamfer_m', 'f1_reg'))]) + r' \\')
-    GEN.mkdir(parents=True, exist_ok=True); (GEN / 'tab_maps.tex').write_text('% automatisch erzeugt von eval/compare_maps.py\n' + '\n'.join(out) + '\n', encoding='utf-8')
     if a.sensitivity:
         R = read_ply(RESULTS / '_reference/raw/pointcloud.ply'); rows = []
         for n, meta in methods('full'):

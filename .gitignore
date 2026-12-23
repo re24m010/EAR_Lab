@@ -35,3 +35,5 @@ slides/*.log
 /experiments/**/_tmp_*/
 /experiments_run.log
 /run_batch.sh
+paper/build.log
+slides/media/

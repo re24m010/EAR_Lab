@@ -14,11 +14,14 @@ HANDLES = [Patch(fc='black', ec='black', label='belegt'), Patch(fc='white', ec='
            Line2D([], [], color='#c1440e', lw=1, ls=(0, (4, 1.5)), label='Ground Truth'), Line2D([], [], color='#0b4f8a', lw=1.3, label='geschätzte Trajektorie')]
 
 
-def pair(ref, own, gtp, lim, asp):
-    """einspaltige Paperabbildung: Referenz ueber RTAB-Map"""
-    fig, ax = plt.subplots(2, 1, figsize=(COL, 2 * COL * asp + .55), sharex=True)
-    for a, (t, g, n, e), c in zip(ax, (ref, own), 'ab'): draw(a, g, gtp, lim, e, STYLE.get(n)); a.set_title(f'({c}) {t}', pad=3); a.set_ylabel('$y$ in m')
-    ax[1].set_xlabel('$x$ in m'); fig.tight_layout(pad=.3, h_pad=.4); save(fig, 'karten_rtabmap')
+def overlay(ref, own, gtp, name):
+    """einspaltige Paperabbildung: eigene Karte (schwarz) ueber der Referenz (hell), macht den Versatz direkt sichtbar"""
+    lo, H, W = canvas(); img = np.zeros((H, W), int); img[ref[1] == 100] = 1; img[own[1] == 100] = 2
+    lim = [(17.8, 35.2), (15.4, 24.3)]; fig, a = plt.subplots(figsize=(COL, 2.05))
+    a.imshow(img, origin='lower', extent=(lo[0], lo[0] + W * RES, lo[1], lo[1] + H * RES), cmap=ListedColormap(['#ffffff', '#f0a35e', '#000000']), vmin=0, vmax=2, interpolation='nearest')
+    a.plot(*gtp[:, :2].T, color='0.45', lw=1.0, ls=(0, (4, 1.5))); a.plot(*own[3][:, :2].T, color=STYLE[own[2]]['color'], lw=1.3)
+    a.set_xlim(lim[0]); a.set_ylim(lim[1]); a.grid(False); a.set_aspect('equal'); a.set_xlabel('$x$ in m'); a.set_ylabel('$y$ in m'); de(a)
+    save(fig, name)
 
 
 def draw(ax, g, traj, lim, est=None, style=None):
@@ -48,8 +51,7 @@ def main():
         if i % c == 0: a.set_ylabel('$y$ in m')
         if i >= len(items) - c: a.set_xlabel('$x$ in m'); a.tick_params(labelbottom=True)
     fig.tight_layout(pad=.3, h_pad=.5, w_pad=.6); save(fig, 'karten')
-    own = [i for i in items if i[2] == 'raffael_rtabmap']
-    if own: pair(items[0], own[0], gtp, lim, asp)
+    for i in items[1:]: overlay(items[0], i, gtp, f'karte_overlay_{i[2]}')
     for t, g, n, e in items:
         fig, a = plt.subplots(figsize=(COL, COL * asp + .35)); draw(a, g, gtp, lim, e, STYLE.get(n)); a.set_xlabel('$x$ in m'); a.set_ylabel('$y$ in m'); save(fig, f'karte_{n or "referenz"}')
 

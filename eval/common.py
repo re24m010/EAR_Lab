@@ -179,6 +179,8 @@ def evaluate(gt_full, est_full, dt=RPE_DT):
     A, s = align2d(g2, e2); e2a = transformed(e2, A); m = {'poses': est_full.num_poses, 'poses_matched': est.num_poses}
     ape = metrics.APE(PoseRelation.translation_part); ape.process_data((g2, e2a))
     m.update({f'ate2d_{k}_m': ape.get_statistic(v) for k, v in STATS})
+    q2 = umeyama_alignment(e2.positions_xyz[:, :2].T, g2.positions_xyz[:, :2].T, True)      # Diagnose: Rest-ATE ohne Skalenfehler
+    m['ate2d_rmse_sim2_m'] = float(np.sqrt(((q2[2] * (q2[0] @ e2.positions_xyz[:, :2].T).T + q2[1] - g2.positions_xyz[:, :2]) ** 2).sum(1).mean()))
     if np.ptp(est.positions_xyz[:, 2]) > 1e-6:       # 3D nur fuer 6-DoF-Verfahren; Hoehe gegen die ebene GT
         r, t, _ = umeyama_alignment(est.positions_xyz.T, gt.positions_xyz.T, False)
         m['ate3d_rmse_m'] = float(np.sqrt((((r @ est.positions_xyz.T).T + t - gt.positions_xyz) ** 2).sum(1).mean()))
