@@ -1,0 +1,7 @@
+{
+  "label": "DROID-SLAM",
+  "sensor": "RGB-D",
+  "frame": "base_link",
+  "member": "Raffael",
+  "note": "zusaetzliche Referenz, kein Pflichtverfahren der Gruppe"
+}

@@ -1,0 +1,44 @@
+{
+  "cafe1-1": {
+    "n_windows": 1100,
+    "n_turning": 256,
+    "rmse_all_m": {
+      "base_link": 0.061519163540111166,
+      "laser": 0.04629337392415606
+    },
+    "rmse_turning_m": {
+      "base_link": 0.0987540471183118,
+      "laser": 0.06913291342571376,
+      "optimum": 0.03368915655432024
+    },
+    "optimal_lever_arm_m": [
+      0.164,
+      0.008
+    ],
+    "bootstrap_std_m": [
+      0.007,
+      0.0
+    ]
+  },
+  "cafe1-2": {
+    "n_windows": 1759,
+    "n_turning": 283,
+    "rmse_all_m": {
+      "base_link": 0.06231332125779518,
+      "laser": 0.05445793516533648
+    },
+    "rmse_turning_m": {
+      "base_link": 0.09464720466768684,
+      "laser": 0.0753824394827809,
+      "optimum": 0.04193424601974372
+    },
+    "optimal_lever_arm_m": [
+      0.168,
+      0.027
+    ],
+    "bootstrap_std_m": [
+      0.007,
+      0.001
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "label": "RTAB-Map, Tiefe korr.",
+  "sensor": "RGB-D",
+  "frame": "base_link",
+  "note": "Diagnoselauf: Disparitaets-Offset a = 0,0254 1/m aus der Radodometrie derselben Sequenz geschaetzt, also nicht rein visuell"
+}

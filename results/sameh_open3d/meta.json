@@ -1,0 +1,7 @@
+{
+  "label": "Open3D",
+  "sensor": "RGB-D",
+  "frame": "base_link",
+  "member": "Sameh",
+  "note": "PROBELAUF 300 Frames vom 27.11.2026 (open3d_probelauf.zip); volle Sequenz fehlt noch"
+}

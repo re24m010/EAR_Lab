@@ -1,0 +1,4 @@
+a,b,iou,precision,recall,f1,chamfer_m
+raffael_rtabmap,raffael_rtabmap_corr,0.0794196,0.381119,0.423844,0.401347,0.181816
+raffael_rtabmap,raffael_droidslam,0.227552,0.766052,0.670588,0.715148,0.0888861
+raffael_rtabmap_corr,raffael_droidslam,0.131425,0.679027,0.476706,0.560157,0.113331

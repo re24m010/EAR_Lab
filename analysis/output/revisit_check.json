@@ -1,0 +1,28 @@
+{
+  "everyframe_2026-12-13_global": {
+    "links": 173,
+    "dt_median_s": 1.165588140487671,
+    "dt_max_s": 4.674522876739502,
+    "links_with_dt_over_10s": 0
+  },
+  "everyframe_2026-12-13_proximity": {
+    "links": 1676,
+    "dt_median_s": 1.0674084424972534,
+    "dt_max_s": 6.838078022003174,
+    "links_with_dt_over_10s": 0
+  },
+  "cafe1-1": {
+    "revisit_pairs_<1m_>10s": 2575,
+    "share_of_time_revisited_pct": 85.66433566433567,
+    "yaw_diff_min_deg": 121.82104469752204,
+    "yaw_diff_median_deg": 164.38696757933457,
+    "pairs_yaw_below_40deg": 0
+  },
+  "cafe1-2": {
+    "revisit_pairs_<1m_>10s": 2503,
+    "share_of_time_revisited_pct": 55.432372505543235,
+    "yaw_diff_min_deg": 54.38434990766186,
+    "yaw_diff_median_deg": 166.2919034968697,
+    "pairs_yaw_below_40deg": 0
+  }
+}

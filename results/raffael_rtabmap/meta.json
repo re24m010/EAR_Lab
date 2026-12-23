@@ -1,0 +1,6 @@
+{
+  "label": "RTAB-Map",
+  "sensor": "RGB-D",
+  "frame": "base_link",
+  "member": "Raffael"
+}

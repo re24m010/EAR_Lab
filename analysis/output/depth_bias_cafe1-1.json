@@ -1,0 +1,20 @@
+{
+  "sequence": "cafe1-1",
+  "D_floor": {
+    "slope_times_H": 0.9282,
+    "slope_times_H_std": 0.0179,
+    "intercept_per_m": 0.0307,
+    "intercept_std": 0.0061,
+    "bins": 22,
+    "implied_pitch_error_deg_if_a_wheel": 0.28
+  },
+  "A_rotation_ratio_visual_over_gyro": {
+    "f*0.9": 1.1026,
+    "f*1.0": 1.0173,
+    "f*1.1": 0.9436
+  },
+  "A_n_pairs": 100,
+  "a_wheel_per_m": 0.025376143351017295,
+  "a_gt_per_m": 0.03296068588099354,
+  "disparity_offset_px": 0.536
+}

@@ -1,0 +1,15 @@
+# Annahmen
+
+| Nr. | Annahme | Begründung / Quelle | Möglicher Einfluss |
+|---|---|---|---|
+| A1 | Die Ground Truth beschreibt den **Laser**, nicht `base_link`. | Zwei Tests: (1) Alis Kartenschärfetest; (2) `analysis/gt_frame_check.py`: Aus Radodometrie und Ground Truth folgt ein Hebelarm x = 0,164 ± 0,007 m (cafe1-1) und 0,168 ± 0,007 m (cafe1-2), der Laser liegt bei x = 0,144 m. **Nicht bestätigt ist y** (0,008 und 0,027 m statt −0,096 m). | Mit `base_link` steigt die ATE von RTAB-Map von 0,530 auf 0,586 m und jene der Radodometrie von 0,120 auf 0,229 m; die Reihenfolge der vollen Läufe bleibt. Bei Samehs 300-Frame-Lauf sinkt sie von 0,132 auf 0,119 m. Beide Werte stehen in den CSV-Dateien. |
+| A2 | Laser-Extrinsik aus corridor1-3 gilt auch für cafe1-1. | Gleiche Plattform; im PNG-Paket fehlt der Laser. Nur Ali hat die ROS-Bag gelesen. | Fehler von einigen cm im Hebelarm wirkt nur in Kurven. **Von Ali für cafe1-1 zu bestätigen.** |
+| A3 | Bewertung in der Ebene (SE(2)). | Ground Truth ist eben (z = 0). | Höhendrift geht nicht in die ATE ein; sie ist als `z_drift_range_m` ausgewiesen (RTAB-Map 0,33 m). |
+| A4 | Ausrichtung mit Umeyama ohne Skalierung. | RGB-D, LiDAR und Radodometrie sind metrisch; Skalenfehler sind echte Fehler. | Der Skalenfaktor wird nur als Diagnosewert angegeben. |
+| A5 | Schichtmitte 1,00 m, Dicke 10 cm, Zelle 5 cm. | Vorgabe des Betreuers (Dicke, Zelle); Höhe = LiDAR-Höhe, damit visuelle und LiDAR-Karten dieselben Objekte schneiden. | F1 von RTAB-Map liegt je nach Höhe zwischen 0,35 und 0,50 (`slab_sensitivity.csv`). |
+| A6 | Boden bei z = 0 unter `base_link`. | Referenzwolke zeigt den Boden im Mittel bei etwa 0 m. | Mit korrigierter Tiefe liegt er 5–8 cm zu tief. Das deutet auf einen zusätzlichen Nickwinkelfehler der Extrinsik (laut Datensatzpaper bis 2°) oder auf Grenzen des Tiefenmodells hin. |
+| A7 | Referenzkarte = Ground-Truth-Posen + Tiefenbilder. | Der Datensatz enthält keine Karte. | **Nicht unabhängig:** gleiche Kamera und gleicher Tiefenfehler wie die visuellen Verfahren. LiDAR-Karten werden gegen eine verzerrte Referenz bewertet; Personen erscheinen als Geisterpunkte. |
+| A8 | Tiefenfehler ist ein konstanter Disparitätsversatz (1/z = 1/z_mess − a). | Bei Stereokameras wirkt ein fester Disparitätsfehler als quadratisch wachsender Tiefenfehler (Schöps et al. 2020). a = 0,0254 m⁻¹ (cafe1-1) und 0,0243 m⁻¹ (cafe1-2), nur aus der Radodometrie. | Das Modell passt nicht perfekt: gemessen flacht der Fehler ab 3 m bei 10–13 % ab. Die Rustler-Studie fand für die D435 eher zu große Werte, der Versatz ist also geräte- bzw. kalibrierungsspezifisch. |
+| A9 | Radodometrie ist im Maßstab richtig. | Skalenfaktor gegen Ground Truth 1,014. | Geht in a ein: Mit Ground Truth statt Radodometrie ergibt sich a = 0,033 (cafe1-1). |
+| A10 | RPE über 1 s. | Sturm et al. 2012 empfehlen ein festes Zeitintervall; 1 s entspricht Drift pro Sekunde. | Ground-Truth-Rauschen begrenzt die RPE nach unten: Auch die Radodometrie erreicht nur 0,049 m. |
+| A11 | Laufzeiten sind Wanduhrzeiten auf einem Rechner. | – | Zwischen Teammitgliedern nur mit Hardwareangabe vergleichbar. |
