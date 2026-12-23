@@ -1,0 +1,33 @@
+{
+  "method": "RTAB-Map 0.25.1 (RGB-D, standalone, ohne ROS)",
+  "config": "default",
+  "config_note": "RTAB-Map-Standardwerte (Kartenaktualisierung 1 Hz); Zwischenknoten nur, damit jedes Frame eine Pose erhaelt",
+  "parameters_non_default": {
+    "Rtabmap/CreateIntermediateNodes": "true",
+    "RGBD/CreateOccupancyGrid": "false"
+  },
+  "disparity_offset_per_m": 0.0,
+  "sequence": "cafe1-1",
+  "frames": 1708,
+  "wall_time_s": 62.06,
+  "time_per_frame_ms": 36.33,
+  "hardware": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD | nur CPU",
+  "os": "Windows-11-10.0.26300-SP0",
+  "poses": 1708,
+  "nodes_total": 1708,
+  "nodes_keyframes": 52,
+  "odometry_resets": 0,
+  "frames_logged": 1708,
+  "inliers_median": 376.0,
+  "inliers_min": 152.0,
+  "odometry_ms_mean": 23.92,
+  "odometry_ms_std": 3.54,
+  "mapping_ms_mean_per_update": 1.1,
+  "mapping_ms_max": 50.79,
+  "odometry_keyframes": 111,
+  "loop_closures_global": 0,
+  "loop_closures_local_space": 0,
+  "loop_closures_local_time": 0,
+  "loop_links_type_t1_t2": [],
+  "tracking_losses": 0
+}
