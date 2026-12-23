@@ -1,0 +1,192 @@
+% Vergleich von vier SLAM-Verfahren auf OpenLORIS cafe1-1 (Vorlage: FH Technikum Wien / IEEEtran)
+% Bauen:  latexmk -pdf main.tex     Zahlen und Tabellen: python ../eval/paper_values.py -> generated/
+% Platzhalter fuer Teammitglieder: \tbd{...} (rot). Vor der Abgabe darf keiner mehr vorkommen.
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{newtxtext,newtxmath}
+\usepackage{cite,amsmath,graphicx,booktabs,xcolor,url,microtype}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../figures/}}
+\newcommand{\tbd}[1]{\textcolor{red}{[#1]}}
+\input{generated/werte}
+\addto\captionsngerman{\renewcommand{\figurename}{Abb.}\renewcommand{\tablename}{Tab.}}
+\makeatletter\newcommand{\tabinput}[1]{\@@input generated/#1.tex }\makeatother   % \input vor \bottomrule bricht booktabs
+\newcommand{\abb}[1]{Abb.~\ref{#1}}
+\newcommand{\tab}[1]{Tab.~\ref{#1}}
+\newcommand{\gl}[1]{(\ref{#1})}
+\hyphenation{Rad-odo-me-trie Tra-jek-to-rie Punkt-wol-ke}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+
+\begin{document}
+\bstctlcite{BSTcontrol}
+\setlength{\abovedisplayskip}{4pt plus 1pt}\setlength{\belowdisplayskip}{4pt plus 1pt}\setlength{\abovedisplayshortskip}{2pt plus 1pt}\setlength{\belowdisplayshortskip}{3pt plus 1pt}
+\title{Visuelles und LiDAR-basiertes SLAM im Innenraum:\\ Vergleich und Analyse eines Tiefenfehlers}
+\author{\IEEEauthorblockN{Raffael Schinner}\and\IEEEauthorblockN{Sameh \tbd{Nachname}}\and\IEEEauthorblockN{Ali \tbd{Nachname}}\and\IEEEauthorblockN{Stefan \tbd{Nachname}}}
+\maketitle
+
+\begin{abstract}
+Ob einem Serviceroboter im Innenraum eine Kamera genügt oder ein Laserscanner nötig ist, hängt von Verfahren und Sensorqualität ab. Diese Arbeit vergleicht zwei RGB-D-Verfahren (RTAB-Map, Open3D) und zwei LiDAR-Verfahren (MRPT ICP, Rao-Blackwellized Partikelfilter) auf derselben Café-Sequenz des Datensatzes OpenLORIS-Scene. Trajektorien und Karten werden mit einem gemeinsamen, automatisierten Ablauf gegen die Ground Truth ausgewertet. RTAB-Map verfolgt die gesamte Fahrt ohne Verlust, unterschätzt aber die zurückgelegte Strecke deutlich. Eine Messung ohne SLAM zeigt, dass die Kamera Entfernungen systematisch zu kurz angibt. Eine Korrektur aus der Radodometrie senkt den Positionsfehler auf weniger als ein Drittel und bestätigt sich auf einer zweiten Sequenz. Code, Konfigurationen und Einzelergebnisse liegen im Projekt-Repository. \tbd{Ein Satz zum Ergebnis Kamera gegen LiDAR, sobald alle Läufe vorliegen.}
+\end{abstract}
+
+\section{Einleitung}
+Simultaneous Localization and Mapping (SLAM) schätzt die Bewegung eines Roboters und zugleich eine Karte seiner Umgebung~\cite{cadena2016slam}. Ein 2D-LiDAR misst dafür Entfernungen in einer Ebene, eine RGB-D-Kamera liefert Bild und Tiefe, deren Fehler aber mit der Entfernung wächst~\cite{keselman2017realsense}.
+
+Ergebnisse verschiedener Arbeiten sind schwer vergleichbar, weil Daten und Metriken variieren. Ein Fehlerwert allein sagt zudem nicht, ob Verfahren oder Sensor die Ursache ist. Diese Arbeit untersucht deshalb: (i)~Wie genau sind vier SLAM-Verfahren auf derselben Fahrt, und (ii)~woher kommen ihre Fehler?
+
+Der Beitrag ist ein einheitlicher Auswertungsablauf für beide Sensorarten und eine Analyse, die den dominanten Fehler von RTAB-Map unabhängig vom SLAM auf die Tiefenmessung zurückführt.
+
+\section{Stand der Technik}
+Graphbasierte Verfahren trennen ein Front-End, das Relativbewegungen und Wiederbesuche bestimmt, von einem Back-End, das alle Posen optimiert~\cite{grisetti2010tutorial}. RTAB-Map~\cite{labbe2019rtabmap} und ORB-SLAM3~\cite{campos2021orbslam3} nutzen dafür Bildmerkmale, dichte Verfahren richten ganze RGB-D-Bilder aufeinander aus~\cite{park2017colored}, DROID-SLAM~\cite{teed2021droid} lernt die Zuordnung. Für 2D-LiDAR sind Scan-Matching mit ICP~\cite{besl1992icp} und Partikelfilter~\cite{grisetti2007rbpf} etabliert.
+
+Vergleichsstudien ergeben kein einheitliches Bild: In~\cite{garigipati2022} hatten visuelle Verfahren im Innenraum den kleineren relativen Fehler, LiDAR-Verfahren waren bei bewegten Objekten robuster. In~\cite{filipenko2018} überzeugten ein LiDAR-Verfahren und RTAB-Map mit Stereokamera. Auf OpenLORIS verfolgte ORB-SLAM2 mit RGB-D im Café nur 48,6\,\% der Fahrt, und die Autoren berichten von abweichenden Maßstäben der Trajektorien~\cite{shi2020openloris}. Deren Ursache bleibt dort offen; hier setzt unsere Analyse an. RTAB-Map liefert im Gegensatz zu ORB-SLAM3 eine dichte Karte und läuft ohne ROS unter Windows.
+
+\section{Material und Methoden}
+\subsection{Daten}
+Die Sequenz \emph{cafe1-1}~\cite{shi2020openloris} dauert 57\,s. Der Roboter fährt \vWegGt\,m durch ein Café mit Regalen, Fenstern und sitzenden Personen, wendet am Ende und kehrt zurück. Eine RealSense D435i liefert 1708 Bildpaare (848\,$\times$\,480, 30\,Hz). Die Ground Truth stammt aus LiDAR-SLAM~\cite{kohlbrecher2011hector} (3\,cm Fehler in einem Test in~\cite{shi2020openloris}) und ist eben. \emph{cafe1-2} dient als Kontrollsequenz.
+
+\subsection{RTAB-Map}
+RTAB-Map~0.25.1 läuft mit Standardwerten. Das \emph{Front-End} sucht je Bild bis zu 1000 Ecken~\cite{shi1994good}, beschreibt sie mit ORB~\cite{rublee2011orb} und vergleicht sie mit einer lokalen Merkmalskarte. Die Pose $\mathbf{T}$ minimiert mit RANSAC den Rückprojektionsfehler
+\begin{equation}
+\mathbf{T}^{*}=\arg\min_{\mathbf{T}}\sum_i\rho\left(\lVert\mathbf{u}_i-\pi(\mathbf{T}\,\mathbf{X}_i)\rVert^2\right),\label{eq:pnp}
+\end{equation}
+mit Bildpunkt $\mathbf{u}_i$, Kameraabbildung $\pi$, robuster Kostenfunktion $\rho$ und 3D-Punkt $\mathbf{X}_i$. $\mathbf{X}_i$ stammt aus der gemessenen Tiefe, deren Fehler sich so auf die Schrittweite überträgt. Eine \emph{Loop Closure} entsteht, wenn ein Bag-of-Words-Vergleich ein früheres Bild wiederfindet~\cite{labbe2013appearance} oder nahe Posen zusammenpassen. Das \emph{Back-End} optimiert mit g2o~\cite{kuemmerle2011g2o} den Posengraphen
+\begin{equation}
+\mathbf{x}^{*}=\arg\min_{\mathbf{x}}\sum_{(i,j)}\mathbf{e}_{ij}(\mathbf{x})^{\!\top}\boldsymbol{\Omega}_{ij}\,\mathbf{e}_{ij}(\mathbf{x}),\label{eq:graph}
+\end{equation}
+mit der Abweichung $\mathbf{e}_{ij}$ zwischen gemessener und geschätzter Relativpose und deren Informationsmatrix $\boldsymbol{\Omega}_{ij}$. Ohne Loop Closure ist der Graph eine Kette: \gl{eq:graph} hat dann den Fehler null und ändert die Odometrie nicht.
+
+\subsection{Vergleichsverfahren}
+\emph{Open3D}~\cite{zhou2018open3d} richtet RGB-D-Bilder dicht aus und minimiert $E=(1-\lambda)E_\mathrm{foto}+\lambda E_\mathrm{geo}$ aus Helligkeits- und Tiefendifferenz~\cite{park2017colored}. \emph{ICP}~\cite{besl1992icp} ordnet jedem Scanpunkt $\mathbf{p}_i$ den nächsten Kartenpunkt $\mathbf{q}_i$ zu und minimiert $\sum_i\lVert\mathbf{R}\mathbf{p}_i+\mathbf{t}-\mathbf{q}_i\rVert^2$, abwechselnd bis zur Konvergenz. Der \emph{RBPF}~\cite{grisetti2007rbpf} zerlegt $p(x_{1:t},m\mid z_{1:t},u_{1:t})$ in $p(m\mid x_{1:t},z_{1:t})\,p(x_{1:t}\mid z_{1:t},u_{1:t})$, schätzt den Pfad $x_{1:t}$ aus Messungen $z$ und Odometrie $u$ mit Partikeln und führt je Partikel eine Karte $m$. \tbd{SAMEH/ALI/STEFAN: Version und Parameter, je ein Satz.} DROID-SLAM (auf der Grafikkarte) und die Radodometrie dienen als Zusatzreferenz.
+
+\subsection{Auswertung der Trajektorien}
+Alle Posen werden in den Bezugspunkt der Ground Truth umgerechnet, in die Ebene projiziert und ohne Skalierung ausgerichtet~\cite{umeyama1991}. Als Bezugspunkt nehmen wir den Laser an; damit passt die Ground Truth in Kurven besser zur Radodometrie als mit dem deklarierten Roboterzentrum. Mit Zuordnungen $\mathbf{p}_i$ (Schätzung) und $\mathbf{g}_i$ (Ground Truth) gilt nach~\cite{sturm2012tum}
+\begin{equation}
+\mathrm{ATE}=\Bigl(\tfrac1n\sum_{i}\lVert\mathbf{S}\,\mathbf{p}_i-\mathbf{g}_i\rVert^2\Bigr)^{1/2}.
+\end{equation}
+Der RPE ist der RMSE der Relativbewegung $(\mathbf{Q}_i^{-1}\mathbf{Q}_{i+\Delta})^{-1}(\mathbf{P}_i^{-1}\mathbf{P}_{i+\Delta})$ über $\Delta=1$\,s. Der Maßstab $s$ aus einer Ähnlichkeitsausrichtung~\cite{zhang2018tutorial} dient der Diagnose; $s>1$ heißt, die Schätzung ist zu kurz. Berechnet wird mit evo~\cite{grupp2017evo}.
+
+\subsection{Auswertung der Karten}
+Aus jeder Punktwolke wird eine 10\,cm dicke Schicht in 1,0\,m Höhe, der Höhe des LiDAR, auf ein Occupancy Grid mit 5-cm-Zellen projiziert. Die Referenz entsteht aus Ground-Truth-Posen und Tiefenbildern, da der Datensatz keine Karte enthält. Präzision und Trefferquote zählen belegte Zellen mit einem Gegenstück innerhalb von 10\,cm, F1 ist ihr harmonisches Mittel. Als Zufallsniveau dient dieselbe Karte, um 1\,m verschoben.
+
+\subsection{Messung des Tiefenfehlers ohne SLAM}
+Aus Bildpaaren, deren Abstand die Radodometrie liefert, werden Punkte trianguliert. Ihre Tiefe $z_\mathrm{trian}$ wird mit der gemessenen Tiefe $z$ verglichen. Ein konstanter Disparitätsversatz der Stereokamera ergibt
+\begin{equation}
+1/z_\mathrm{trian}=1/z-a,\label{eq:offset}
+\end{equation}
+dessen relativer Fehler mit $z$ zunimmt~\cite{schoeps2020camera}.
+
+\begin{table*}[t]
+\centering
+\caption{Ergebnisse auf \emph{cafe1-1}: ATE und RPE als RMSE, Maßstab $s$, Abdeckung (Abd.) und Laufzeit der ganzen Fahrt sowie Karte gegen Referenz. Unter dem Strich: Zusatzläufe.}\label{tab:main}
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}llccccccc@{\hskip 10pt}cc@{\hskip 10pt}cc@{}}
+\toprule
+& & \multicolumn{7}{c}{ganze Fahrt} & \multicolumn{2}{c}{300 Bilder} & \multicolumn{2}{c@{}}{Karte}\\
+\cmidrule(r{8pt}){3-9}\cmidrule(r{8pt}){10-11}\cmidrule{12-13}
+Verfahren & Sensor & ATE (m) & max. (m) & RPE (m) & RPE (\textdegree) & $s$ & Abd. (\%) & Zeit (s) & ATE (m) & RPE (m) & F1 & Chamfer (m)\\
+\midrule
+\tabinput{tab_main}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics{trajektorien_full}
+\caption{Trajektorien auf \emph{cafe1-1} nach starrer Ausrichtung. RTAB-Map und DROID-SLAM wenden rechts zu früh, ihre Bahn ist zu kurz.}\label{fig:traj}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics{karte_overlay_raffael_rtabmap}
+\caption{Belegte Zellen von RTAB-Map (schwarz) über der Referenz (hell), Ground Truth gestrichelt. Rechts sind die Wände versetzt.}\label{fig:map}
+\end{figure}
+
+\section{Ergebnisse und Diskussion}
+\subsection{Trajektorien}
+RTAB-Map verfolgt alle 1708 Bilder (Median \vInlier{} Inlier) und braucht ohne Grafikkarte \vZeit\,s für 57\,s Aufnahme, also knapp keine Echtzeit. Die ATE beträgt \vAteRtab\,m, also \vProzRtab\,\% der Weglänge (\tab{tab:main}). Die Trajektorie hat die richtige Form, ist aber zu klein (\abb{fig:traj}, $s=\text{\vSkalaRtab}$). Ohne Maßstabsfehler blieben \vAteSimRtab\,m. DROID-SLAM zeigt mit derselben Tiefe denselben Effekt ($s=\text{\vSkalaDroid}$), die Radodometrie nicht (\vSkalaRad). Das deutet auf den gemeinsamen Sensor als Ursache.
+
+\subsection{Loop Closure ohne Wirkung}
+Obwohl der Roboter zum Start zurückkehrt, findet RTAB-Map keine Loop Closure. Ohne Schleifenerkennung bleibt die ATE bei \vStNoLc\,m. Bei jedem Wiederbesuch weicht nämlich die Blickrichtung um mindestens \vYawMin\textdegree{} ab, das Bildfeld umfasst aber nur 69\textdegree. Die Kamera sieht auf dem Rückweg andere Flächen, der Posengraph \gl{eq:graph} bleibt eine Kette und kann die Drift nicht korrigieren. Ein LiDAR mit bis zu 270\textdegree{} Sichtwinkel~\cite{shi2020openloris} sieht dagegen Teile derselben Wände wieder. Unsere Hypothese: ICP und RBPF driften weniger. \tbd{Mit Ergebnissen von ALI und STEFAN prüfen.}
+
+\subsection{Ursache des Maßstabsfehlers}
+\begin{figure}[t]
+\centering
+\includegraphics{tiefenfehler}
+\caption{Triangulierte gegen gemessene Tiefe, ohne SLAM bestimmt (Balken: 95-\%-Bootstrap-Intervall). Ab 2,5\,m ist die wahre Entfernung rund 10\,\% größer.}\label{fig:depth}
+\end{figure}
+\abb{fig:depth} zeigt die Messung ohne SLAM. Unter 2\,m stimmt die Tiefe (\vBiasNah\,\%), von 2,5 bis 6\,m ist die wahre \vBiasVon{} bis \vBiasBis\,\% größer. Eine falsche Brennweite scheidet aus, denn das Verhältnis von visueller zu gemessener Drehung (Gyroskop) ist \vGyroA. Aus \gl{eq:offset} folgt $a=\text{\vOffA}\,\mathrm{m}^{-1}$, also nur \vOffPx{} Pixel Disparität. Den flachen Verlauf ab 3\,m trifft dieses Modell nicht.
+
+Mit korrigierter Tiefe sinkt die ATE auf \vAteCorr\,m ($s=\text{\vSkalaCorr}$); ein Rest bleibt unerklärt. Da $a$ aus derselben Fahrt stammt, ist das allein kein unabhängiger Beleg. Derselbe Wert senkt die ATE aber auch auf \emph{cafe1-2}, von \vStStdB{} auf \vStKorrB\,m. Dazu passt: Nur mit Merkmalen bis 4\,m sinkt die ATE auf \vStVier\,m. Bei 3\,m Grenze bricht die Verfolgung nach \vStDreiAbd\,\% der Fahrt ab: Nahe Punkte sind genauer, aber seltener. Die Merkmalszahl ist zweitrangig (\tab{tab:study}). Der Fehler ist vermutlich gerätespezifisch, denn eine Vergleichsstudie fand bei der D435 eher zu große Werte~\cite{rustler2025stereo}.
+
+\subsection{Karten}
+RTAB-Map bildet die Raumform ab, versetzt aber Wände am fernen Ende (\abb{fig:map}). F1 liegt mit \vFoneRtab{} über dem Zufallsniveau (\vZufallRtab), ist aber mäßig. Eine starre Nachregistrierung hebt den Wert nur auf \vFoneRegRtab: Die Karte ist in sich verzerrt und nicht nur verschoben, wie bei einem Maßstabsfehler zu erwarten. Mit korrigierter Tiefe steigt F1 auf \vFoneCorr. Je nach Höhe und Dicke der Schicht schwankt F1 zwischen \vSlabMin{} und \vSlabMax; beide müssen für einen Vergleich gleich sein. \tbd{KARTEN VON SAMEH/ALI/STEFAN EINORDNEN}
+
+\subsection{Einschränkungen}
+Ausgewertet wurde eine kurze Fahrt. Die Referenzkarte nutzt dieselbe Kamera, ist also nicht unabhängig und bevorzugt RGB-D-Verfahren. Der Laser als Bezugspunkt ist nur in Fahrtrichtung bestätigt; mit dem deklarierten Bezugspunkt läge die ATE bei \vAteBaseRtab\,m, die Rangfolge bliebe gleich. Personen, Bewegungsunschärfe und texturarme Flächen führten nicht zum Verlust, ihr Fehleranteil ist offen.
+
+\section{Zusammenfassung und Ausblick}
+RTAB-Map verfolgt die Sequenz lückenlos. Der Hauptfehler liegt nicht im SLAM, sondern in der Tiefenmessung. Loop Closure behebt ihn hier nicht, weil die Kamera bei der Rückkehr andere Flächen sieht. \tbd{Fazit Kamera gegen LiDAR.} Die Tiefenkamera sollte vor dem Einsatz geprüft oder im Betrieb kalibriert werden~\cite{teichman2013clams}. Radodometrie als Kante im Posengraphen könnte den Maßstab stützen, denn deren Maßstab weicht nur um etwa 1\,\% ab.
+
+{\small
+\bibliographystyle{IEEEtranS}
+\bibliography{IEEEabrv,references}
+}
+
+\clearpage
+\section*{Anhang}
+\tab{tab:study} zeigt alle Konfigurationen (LC: Loop Closure), \tab{tab:maps} und \abb{fig:maps} die Karten, \tab{tab:detail} weitere Kennzahlen, \abb{fig:err} den Fehler über der Zeit und \abb{fig:traj300} den 300-Bilder-Lauf. Wird jedes Bild zum Knoten (ein Lauf), meldet RTAB-Map \vJedesLc{} globale Loop Closures. Sie verbinden Bilder mit im Median \vJedesGap\,s Abstand, also keine Wiederbesuche, und senken den Fehler nicht.
+\begin{table}[h]
+\centering\small
+\caption{Parameterstudie: Mittel über $n$ Läufe. Wiederholungen weichen um weniger als 1\,mm voneinander ab.}\label{tab:study}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Sequenz & Konfiguration & $n$ & ATE & RPE & $s$ & Abd.\\
+& & & m & m & -- & \%\\
+\midrule
+\tabinput{tab_study}
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[h]
+\centering\small
+\caption{Kartenvergleich mit der Referenz; F1$_\mathrm{reg}$ nach starrer Nachregistrierung.}\label{tab:maps}
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Verfahren & IoU & Präz. & Treffer & F1 & Zufall & Ch.\,(m) & F1$_\mathrm{reg}$\\
+\midrule
+\tabinput{tab_maps}
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table*}[h]
+\centering\small
+\caption{Weitere Trajektorienkennzahlen der ganzen Fahrt. ATE$_s$: nach Ausrichtung mit Maßstab; ATE$_b$: mit Roboterzentrum als Bezugspunkt.}\label{tab:detail}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Verfahren & Mittel (m) & Median (m) & Std. (m) & ATE 3D (m) & ATE$_s$ (m) & Höhendrift (m) & Weg (m) & ATE$_b$ (m)\\
+\midrule
+\tabinput{tab_detail}
+\bottomrule
+\end{tabular}
+\end{table*}
+\begin{figure}[h]
+\centering
+\includegraphics{fehler_zeit_full}
+\caption{Positionsfehler über der Zeit. Er ist bei Start, Wende und Ziel am größten, wie bei einem Maßstabsfehler zu erwarten.}\label{fig:err}
+\end{figure}
+\begin{figure}[h]
+\centering
+\includegraphics{trajektorien_300}
+\caption{Trajektorien der ersten 300 Bilder. Nur hier liegt bereits ein Open3D-Lauf vor.}\label{fig:traj300}
+\end{figure}
+\begin{figure*}[h]
+\centering
+\includegraphics{karten}
+\caption{Karten aller vorhandenen Verfahren in 1,0\,m Höhe; Ergebnisse der Teammitglieder erscheinen nach \texttt{eval/run\_all.py} automatisch.}\label{fig:maps}
+\end{figure*}
+\end{document}
