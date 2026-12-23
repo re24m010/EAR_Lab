@@ -1,0 +1,83 @@
+diff --git a/setup.py b/setup.py
+index 3c6b098..b864cd0 100644
+--- a/setup.py
++++ b/setup.py
+@@ -1,6 +1,7 @@
+ from setuptools import setup
+ from torch.utils.cpp_extension import BuildExtension, CUDAExtension
+ 
++import os
+ import os.path as osp
+ ROOT = osp.dirname(osp.abspath(__file__))
+ 
+@@ -8,7 +9,7 @@ setup(
+     name='droid_backends',
+     ext_modules=[
+         CUDAExtension('droid_backends',
+-            include_dirs=[osp.join(ROOT, 'thirdparty/lietorch/eigen')],
++            include_dirs=[os.environ.get('DROID_EIGEN_DIR', osp.join(ROOT, 'thirdparty/lietorch/eigen'))],  # Windows: Eigen 3.4.0
+             sources=[
+                 'src/droid.cpp', 
+                 'src/droid_kernels.cu',
+@@ -16,7 +17,7 @@ setup(
+                 'src/altcorr_kernel.cu',
+             ],
+             extra_compile_args={
+-                'cxx': ['-O3'],
++                'cxx': (['/O2', '/GL-'] if os.name == 'nt' else ['-O3']),  # Windows: no /GL (setuptools default) -> crash
+                 'nvcc': ['-O3'],
+             }),
+     ],
+diff --git a/thirdparty/lietorch/setup.py b/thirdparty/lietorch/setup.py
+index 09c8650..724397c 100644
+--- a/thirdparty/lietorch/setup.py
++++ b/thirdparty/lietorch/setup.py
+@@ -1,6 +1,7 @@
+ from setuptools import setup
+ from torch.utils.cpp_extension import BuildExtension, CUDAExtension
+ 
++import os
+ import os.path as osp
+ 
+ 
+@@ -16,19 +17,16 @@ setup(
+         CUDAExtension('lietorch_backends', 
+             include_dirs=[
+                 osp.join(ROOT, 'lietorch/include'), 
+-                osp.join(ROOT, 'eigen')],
++                os.environ.get('DROID_EIGEN_DIR', osp.join(ROOT, 'eigen'))],
+             sources=[
+                 'lietorch/src/lietorch.cpp', 
+                 'lietorch/src/lietorch_gpu.cu',
+                 'lietorch/src/lietorch_cpu.cpp'],
+             extra_compile_args={
+-                'cxx': ['-O2'], 
++                'cxx': (['/O2', '/GL-'] if os.name == 'nt' else ['-O3']),  # Windows: no /GL (setuptools default) -> crash 
+                 'nvcc': ['-O2',
+-                    '-gencode=arch=compute_60,code=sm_60', 
+-                    '-gencode=arch=compute_61,code=sm_61', 
+-                    '-gencode=arch=compute_70,code=sm_70', 
+-                    '-gencode=arch=compute_75,code=sm_75',
+-                    '-gencode=arch=compute_75,code=compute_75',
++                    '-gencode=arch=compute_86,code=sm_86',
++                    '-gencode=arch=compute_89,code=sm_89',
+                     
+                 ]
+             }),
+@@ -43,13 +41,10 @@ setup(
+                 'lietorch/extras/extras.cpp',
+             ],
+             extra_compile_args={
+-                'cxx': ['-O2'], 
++                'cxx': (['/O2', '/GL-'] if os.name == 'nt' else ['-O3']),  # Windows: no /GL (setuptools default) -> crash 
+                 'nvcc': ['-O2',
+-                    '-gencode=arch=compute_60,code=sm_60', 
+-                    '-gencode=arch=compute_61,code=sm_61', 
+-                    '-gencode=arch=compute_70,code=sm_70', 
+-                    '-gencode=arch=compute_75,code=sm_75',
+-                    '-gencode=arch=compute_75,code=compute_75',
++                    '-gencode=arch=compute_86,code=sm_86',
++                    '-gencode=arch=compute_89,code=sm_89',
+                     
+                 ]
+             }),

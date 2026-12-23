@@ -1,0 +1,88 @@
+{
+  "default": {
+    "note": "RTAB-Map-Standardwerte (Kartenaktualisierung 1 Hz); Zwischenknoten nur, damit jedes Frame eine Pose erhaelt",
+    "parameters": {
+      "Rtabmap/CreateIntermediateNodes": "true",
+      "RGBD/CreateOccupancyGrid": "false"
+    }
+  },
+  "noloop": {
+    "note": "ohne globale (Bag-of-Words) und lokale (Proximity) Loop Closures",
+    "parameters": {
+      "Rtabmap/CreateIntermediateNodes": "true",
+      "RGBD/CreateOccupancyGrid": "false",
+      "Kp/MaxFeatures": "-1",
+      "RGBD/ProximityBySpace": "false"
+    }
+  },
+  "noglobal": {
+    "note": "nur lokale Proximity-Links, keine Bag-of-Words-Loop-Closures",
+    "parameters": {
+      "Rtabmap/CreateIntermediateNodes": "true",
+      "RGBD/CreateOccupancyGrid": "false",
+      "Kp/MaxFeatures": "-1"
+    }
+  },
+  "feat500": {
+    "note": "halbe Anzahl visueller Merkmale (Standard 1000)",
+    "parameters": {
+      "Rtabmap/CreateIntermediateNodes": "true",
+      "RGBD/CreateOccupancyGrid": "false",
+      "Vis/MaxFeatures": "500"
+    }
+  },
+  "feat2000": {
+    "note": "doppelte Anzahl visueller Merkmale",
+    "parameters": {
+      "Rtabmap/CreateIntermediateNodes": "true",
+      "RGBD/CreateOccupancyGrid": "false",
+      "Vis/MaxFeatures": "2000"
+    }
+  },
+  "maxdepth4": {
+    "note": "Merkmale nur bis 4 m Tiefe",
+    "parameters": {
+      "Rtabmap/CreateIntermediateNodes": "true",
+      "RGBD/CreateOccupancyGrid": "false",
+      "Vis/MaxDepth": "4.0",
+      "Kp/MaxDepth": "4.0"
+    }
+  },
+  "maxdepth3": {
+    "note": "Merkmale nur bis 3 m Tiefe",
+    "parameters": {
+      "Rtabmap/CreateIntermediateNodes": "true",
+      "RGBD/CreateOccupancyGrid": "false",
+      "Vis/MaxDepth": "3.0",
+      "Kp/MaxDepth": "3.0"
+    }
+  },
+  "everyframe": {
+    "note": "jedes Frame ist ein Graphknoten (DetectionRate 0), wie der Lauf vom 13.12.2026",
+    "parameters": {
+      "Rtabmap/DetectionRate": "0",
+      "RGBD/LinearUpdate": "0",
+      "RGBD/AngularUpdate": "0",
+      "Mem/STMSize": "30",
+      "RGBD/CreateOccupancyGrid": "false"
+    }
+  },
+  "depthcorr": {
+    "note": "Standardwerte, Eingangstiefe mit a=0.0254 1/m korrigiert (a nur aus Radodometrie auf cafe1-1 geschaetzt, analysis/depth_bias.py)",
+    "parameters": {
+      "Rtabmap/CreateIntermediateNodes": "true",
+      "RGBD/CreateOccupancyGrid": "false"
+    },
+    "disparity_offset_per_m": 0.0254
+  },
+  "noloop_depthcorr": {
+    "note": "wie noloop, aber mit korrigierter Tiefe",
+    "parameters": {
+      "Rtabmap/CreateIntermediateNodes": "true",
+      "RGBD/CreateOccupancyGrid": "false",
+      "Kp/MaxFeatures": "-1",
+      "RGBD/ProximityBySpace": "false"
+    },
+    "disparity_offset_per_m": 0.0254
+  }
+}
