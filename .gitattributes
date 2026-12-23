@@ -1,0 +1,5 @@
+*.patch -text
+*.npy binary
+*.ply binary
+*.png binary
+*.pdf binary

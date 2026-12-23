@@ -1,0 +1,37 @@
+# Umgebungen, Builds, alte Arbeitsordner (liegen nur lokal)
+.venv/
+__pycache__/
+*.pyc
+/RTABMap_OpenLORIS_VSCode/
+/DROIDSLAM_OpenLORIS/
+/SLAM_Comparison/
+/_archive/
+# Rohdaten und vorbereitete Daten -> data/download_openloris.py
+/data/raw/
+/data/prepared/
+/data/reference_cache/
+# grosse SLAM-Ausgaben
+*.db
+*.7z
+*.zip
+/experiments/**/slam.log
+/experiments/**/cloud*.ply
+/results/*/pointcloud_raw.ply
+# LaTeX-Hilfsdateien
+*.aux
+*.log.tmp
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.blg
+*.out
+paper/*.log
+slides/*.log
+*.nav
+*.snm
+*.toc
+# in Sekunden neu erzeugbar (eval/reference_map.py)
+/results/_reference/*/pointcloud.ply
+/experiments/**/_tmp_*/
+/experiments_run.log
+/run_batch.sh
