@@ -18,3 +18,10 @@ Wiedereinstieg: diese Datei lesen, dann `.venv\Scripts\python eval\run_all.py`.
 **Phase 4 – Toolbox.** `eval/run_all.py`, ca. 20 s. Karten-F1 mit Zufallsniveau ergänzt, weil dichte Karten auch bei falscher Lage F1 ≈ 0,2 erreichen.
 
 **Ursachenanalyse.** Skalenfehler → Tiefe systematisch zu kurz, ohne SLAM nachgewiesen (`analysis/depth_bias.py`), auf `cafe1-2` bestätigt.
+
+**Phase 5 – Repo.** README, `requirements.txt`, Download-Skript (Hugging Face, weil die Google-Drive-Links nicht mehr gehen; nur die Teilabfrage ist getestet, nicht der ganze Download). Ablageformat für das Team mit synthetischen Daten in einer Kopie geprüft: Derselbe RTAB-Map-Lauf, als `d400_color` in schiefer Welt eingespeist, ergibt exakt dieselbe ATE (0,5298 m). LiDAR-Karten in verdrehter Welt werden richtig zurückgedreht (F1 = 1,00).
+
+**Phase 6 – Paper.** `paper/main.tex`, Hauptteil mit Literatur genau 3 Seiten, Anhang 2 Seiten. Alle Messwerte kommen als Makros aus `eval/paper_values.py`.
+- Formulierung korrigiert: Maßstab 1,15 heißt 13 % zu kurz (1 − 1/s), nicht 15 %. Beim Tiefenfehler ist die wahre Entfernung 10–13 % größer als die gemessene.
+
+**Phase 7 – Folien.** `slides/praesentation.pptx` (10 Folien, Notizen), erzeugt mit `slides/build_slides.py`. `slides/make_media.py` erzeugt Bilder und eine Animation der Fahrt (`slides/media/`, nicht im Repo).
