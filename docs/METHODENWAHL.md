@@ -25,4 +25,4 @@ Standardwerte von RTAB-Map, Abweichungen nur: `Rtabmap/CreateIntermediateNodes=t
 
 Ergebnisse: `results/_summary/repeats.csv`, Abbildung `figures/parameterstudie.pdf`.
 
-**Ergebnis „jedes Bild ein Graphknoten“** (ein Lauf, 1013 s): ATE 0,619 m statt 0,530 m. RTAB-Map meldet 187 globale Loop Closures. Sie verbinden Bilder mit im Median 1,2 s und höchstens 6,2 s Abstand, sind also keine Wiederbesuche. Die Zahl der Loop Closures allein ist deshalb kein Qualitätsmaß.
+**Ergebnis „jedes Bild ein Graphknoten“** (ein Lauf, 1013 s): ATE 0,619 m statt 0,530 m. RTAB-Map meldet 187 globale Loop Closures. Sie verbinden Bilder mit im Median 1,2 s und höchstens 4,7 s Abstand, sind also keine Wiederbesuche. Die Zahl der Loop Closures allein ist deshalb kein Qualitätsmaß.

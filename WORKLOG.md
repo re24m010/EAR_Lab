@@ -25,3 +25,5 @@ Wiedereinstieg: diese Datei lesen, dann `.venv\Scripts\python eval\run_all.py`.
 - Formulierung korrigiert: Maßstab 1,15 heißt 13 % zu kurz (1 − 1/s), nicht 15 %. Beim Tiefenfehler ist die wahre Entfernung 10–13 % größer als die gemessene.
 
 **Phase 7 – Folien.** `slides/praesentation.pptx` (10 Folien, Notizen), erzeugt mit `slides/build_slides.py`. `slides/make_media.py` erzeugt Bilder und eine Animation der Fahrt (`slides/media/`, nicht im Repo).
+
+**Phase 8 – Selbstkontrolle.** Frischer Klon mit neuer Umgebung: alle Tabellen exakt gleich, auch nach `--analysis`. Abbruch bei fehlendem `cafe1-2` behoben. `analysis/output/revisit_check.json` enthält zusätzlich Werte aus der alten Datenbank vom 13.12., die nicht im Repo liegt; ohne sie fehlen nur diese beiden Einträge. Ergebnis: `FINAL_REPORT.md`.

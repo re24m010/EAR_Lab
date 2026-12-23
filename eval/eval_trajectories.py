@@ -8,6 +8,8 @@ Ausgabe : results/_summary/trajectories_<tag>.csv, repeats.csv (LaTeX-Tabellen: 
 Metriken: ATE nach Sturm et al. (2012) mit evo (Grupp, 2017), RPE ueber 1 s; Definitionen in docs/METHODIK_AUSWERTUNG.md
 """
 import argparse, csv
+
+import pandas as pd
 from common import *   # noqa: F403
 from common import EXPECTED, RESULTS, ROOT, SUMMARY   # noqa: F401
 
@@ -45,6 +47,11 @@ def repeats(gt_cache):
     """Parameterstudie: experiments/<sequenz>/<config>/run*/trajectory_full.tum -> Mittelwert und Standardabweichung"""
     rows, single = [], []
     for seq in sorted((ROOT / 'experiments').glob('cafe*')) if (ROOT / 'experiments').exists() else []:
+        try: find_sequence(seq.name)
+        except FileNotFoundError:                    # z. B. nur cafe1-1 geladen: gespeicherte Werte dieser Sequenz behalten
+            old = [(L, SUMMARY / n) for L, n in ((rows, 'repeats.csv'), (single, 'repeats_single_runs.csv')) if (SUMMARY / n).exists()]
+            for L, p in old: d = pd.read_csv(p); L += d[d.sequence == seq.name].to_dict('records')
+            print(f'  [FEHLT] Datensatz {seq.name}: gespeicherte Werte der Parameterstudie bleiben unveraendert.'); continue
         gt = gt_cache.setdefault(seq.name, load_gt(seq.name)); ts = [t for t, _ in read_index(find_sequence(seq.name) / 'color.txt')]
         for cfg in sorted(p for p in seq.iterdir() if p.is_dir()):
             ms = []

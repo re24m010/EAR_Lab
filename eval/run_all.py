@@ -24,6 +24,10 @@ def step(cmd):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--analysis', action='store_true'); ap.add_argument('--paper', action='store_true'); a = ap.parse_args(); t0 = time.time(); bad = []; missing = set()
+    if a.analysis:
+        sys.path.insert(0, str(ROOT / 'data')); from openloris import find_sequence
+        try: find_sequence('cafe1-1'); find_sequence('cafe1-2')
+        except FileNotFoundError as e: sys.exit(f'--analysis braucht cafe1-1 und cafe1-2. {e}')
     for stage in (ANALYSIS if a.analysis else []) + STAGES:                    # Schritte einer Stufe sind unabhaengig -> parallel
         with ThreadPoolExecutor(4) as ex:
             for cmd, rc, out, err in ex.map(step, stage):

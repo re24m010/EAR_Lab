@@ -56,7 +56,7 @@ def main():
             if (seq, c) in R.index: x = R.loc[(seq, c)]; V[f'St{tag}{s2}'] = num(x.ate2d_rmse_m_mean); V[f'St{tag}{s2}Skala'] = num(x.scale_sim2_mean); V[f'St{tag}{s2}Abd'] = num(x.coverage_pct_mean, 0)
     V.update(WegGt=num(float(F.loc['raffael_rtabmap', 'path_gt_m']), 1), ProzRtab=num(100 * F.loc['raffael_rtabmap', 'ate2d_rmse_m'] / F.loc['raffael_rtabmap', 'path_gt_m'], 1),
              Zeit=num(info['wall_time_s'], 0), ZeitBild=num(info['time_per_frame_ms'], 0), Inlier=num(info['inliers_median'], 0), InlierMin=num(info['inliers_min'], 0), Knoten=str(info['nodes_keyframes']), Verluste=str(info['tracking_losses']),
-             LoopGlobal=str(info['loop_closures_global']), LoopLokal=str(info['loop_closures_local_space']), OffA=num(A['cafe1-1']['a_wheel_per_m'], 4), OffB=num(A['cafe1-2']['a_wheel_per_m'], 4), OffPx=num(A['cafe1-1']['disparity_offset_px']),
+             LoopGlobal=str(info['loop_closures_global']), LoopLokal=str(info['loop_closures_local_space']), OffA=num(A['cafe1-1']['a_wheel_per_m'], 4), OffB=num(A['cafe1-2']['a_wheel_per_m'], 4), OffGt=num(A['cafe1-1']['a_gt_per_m'], 3), OffPx=num(A['cafe1-1']['disparity_offset_px']),
              GyroA=num(A['cafe1-1']['A_rotation_ratio_visual_over_gyro']['f*1.0']), GyroB=num(A['cafe1-2']['A_rotation_ratio_visual_over_gyro']['f*1.0']),
              YawMin=num(rv['cafe1-1']['yaw_diff_min_deg'], 0), YawMed=num(rv['cafe1-1']['yaw_diff_median_deg'], 0))
     if len(sl): q = sl[sl['name'] == 'raffael_rtabmap']; V.update(SlabMin=num(q.f1.min()), SlabMax=num(q.f1.max()))

@@ -15,7 +15,7 @@ py -3.12 -m venv .venv
 ```
 
 - Der Download umfasst 7,5 GB. Liegt `cafe1-1` schon auf dem Desktop, wird es dort gefunden; ein anderer Ort geht mit `$env:OPENLORIS_DIR = "D:\daten"` (Ordner, der `cafe1-1` enthält).
-- `run_all.py` erzeugt alle Tabellen und Abbildungen neu (ca. 20 s). Mit `--analysis` rechnet es auch die Ursachenanalysen neu, mit `--paper` das PDF.
+- `run_all.py` erzeugt alle Tabellen und Abbildungen neu (ca. 30 s). Mit `--analysis` rechnet es auch die Ursachenanalysen neu (braucht zusätzlich `cafe1-2`), mit `--paper` das PDF (braucht LaTeX mit `latexmk`).
 
 SLAM selbst ausführen: [slam/raffael_rtabmap/README.md](slam/raffael_rtabmap/README.md).
 

@@ -137,7 +137,7 @@ RTAB-Map verfolgt die Sequenz lückenlos. Der Hauptfehler liegt nicht im SLAM, s
 
 \clearpage
 \section*{Anhang}
-\tab{tab:study} zeigt alle Konfigurationen (LC: Loop Closure), \tab{tab:maps} und \abb{fig:maps} die Karten, \tab{tab:detail} weitere Kennzahlen, \abb{fig:err} den Fehler über der Zeit und \abb{fig:traj300} den 300-Bilder-Lauf. Wird jedes Bild zum Knoten (ein Lauf), meldet RTAB-Map \vJedesLc{} globale Loop Closures. Sie verbinden Bilder mit im Median \vJedesGap\,s Abstand, also keine Wiederbesuche, und senken den Fehler nicht.
+\tab{tab:study} zeigt alle Konfigurationen (LC: Loop Closure), \tab{tab:maps} und \abb{fig:maps} die Karten, \tab{tab:detail} weitere Kennzahlen, \abb{fig:err} den Fehler über der Zeit und \abb{fig:traj300} den 300-Bilder-Lauf. Wird jedes Bild zum Knoten (ein Lauf), meldet RTAB-Map \vJedesLc{} globale Loop Closures. Sie verbinden Bilder mit im Median \vJedesGap\,s Abstand, also keine Wiederbesuche, und senken den Fehler nicht. Der Versatz $a$ hängt von der Bewegungsreferenz ab: Mit Ground Truth statt Radodometrie ergibt sich \text{\vOffGt}\,m$^{-1}$. Vorzeichen und Größenordnung sind also gesichert, der genaue Wert nicht.
 \begin{table}[h]
 \centering\small
 \caption{Parameterstudie: Mittel über $n$ Läufe. Wiederholungen weichen um weniger als 1\,mm voneinander ab.}\label{tab:study}
@@ -187,6 +187,6 @@ Verfahren & Mittel (m) & Median (m) & Std. (m) & ATE 3D (m) & ATE$_s$ (m) & Höh
 \begin{figure*}[h]
 \centering
 \includegraphics{karten}
-\caption{Karten aller vorhandenen Verfahren in 1,0\,m Höhe; Ergebnisse der Teammitglieder erscheinen nach \texttt{eval/run\_all.py} automatisch.}\label{fig:maps}
+\caption{Karten aller vorhandenen Verfahren in 1,0\,m Höhe: schwarz belegt, weiß frei, grau unbekannt. Die Ground Truth ist gestrichelt.}\label{fig:maps}
 \end{figure*}
 \end{document}
