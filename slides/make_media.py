@@ -3,7 +3,8 @@
 
   python slides/make_media.py     Ausgabe: slides/media/   (CC BY-ND 4.0: Quelle auf der Folie nennen)
 """
-import sys
+import os, sys
+os.environ['FIG_TARGET'] = 'folien'      # deutsche Beschriftung
 from pathlib import Path
 import cv2
 from PIL import Image

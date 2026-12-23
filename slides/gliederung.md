@@ -67,7 +67,7 @@ Automatisch erzeugt von `slides/build_slides.py`; Zeiten stehen in den Notizen. 
 
 ## 7. RTAB-Map hält die Spur, schätzt den Weg aber 13 % zu kurz
 **Inhalt:** Trajektorien, ATE je Verfahren, Platzhalter für das Team.  
-**Abbildung:** figures/trajektorien_full.png
+**Abbildung:** figures/folien/trajektorien_full.png
 
 **Sprechernotizen:**
 
@@ -90,7 +90,7 @@ Automatisch erzeugt von `slides/build_slides.py`; Zeiten stehen in den Notizen. 
 
 ## 9. Die Ursache ist der Sensor: Die Kamera misst zu kurz
 **Inhalt:** Tiefenmessung ohne SLAM, Korrektur, Kontrolle auf zweiter Sequenz.  
-**Abbildung:** figures/tiefenfehler.png
+**Abbildung:** figures/folien/tiefenfehler.png
 
 **Sprechernotizen:**
 
@@ -102,7 +102,7 @@ Automatisch erzeugt von `slides/build_slides.py`; Zeiten stehen in den Notizen. 
 
 ## 10. Fazit: Erst den Sensor prüfen, dann das Verfahren
 **Inhalt:** Karte, drei Kernaussagen, Platzhalter für Kamera gegen LiDAR, Ausblick.  
-**Abbildung:** figures/karte_overlay_raffael_rtabmap.png
+**Abbildung:** figures/folien/karte_overlay_raffael_rtabmap.png
 
 **Sprechernotizen:**
 

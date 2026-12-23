@@ -40,7 +40,7 @@ def run_one(path, meta, gt_all, tag, target='laser'):
 
 
 def num(x, n=2):
-    return f'{x:.{n}f}'.replace('.', ',')
+    return f'{x:.{n}f}'.replace('.', tx(',', '.'))
 
 
 def repeats(gt_cache):

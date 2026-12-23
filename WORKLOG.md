@@ -27,3 +27,5 @@ Wiedereinstieg: diese Datei lesen, dann `.venv\Scripts\python eval\run_all.py`.
 **Phase 7 – Folien.** `slides/praesentation.pptx` (10 Folien, Notizen), erzeugt mit `slides/build_slides.py`. `slides/make_media.py` erzeugt Bilder und eine Animation der Fahrt (`slides/media/`, nicht im Repo).
 
 **Phase 8 – Selbstkontrolle.** Frischer Klon mit neuer Umgebung: alle Tabellen exakt gleich, auch nach `--analysis`. Abbruch bei fehlendem `cafe1-2` behoben. `analysis/output/revisit_check.json` enthält zusätzlich Werte aus der alten Datenbank vom 13.12., die nicht im Repo liegt; ohne sie fehlen nur diese beiden Einträge. Ergebnis: `FINAL_REPORT.md`.
+
+**Nachtrag – Paper auf Englisch.** Text, Tabellen und Abbildungen umgestellt, RTAB-Map als Hauptverfahren begründet, DROID-SLAM nur noch in Tabelle I und zwei Textstellen. Messwerte unverändert. `FIG_TARGET=folien` erzeugt die deutschen Abbildungen in `figures/folien/`; die Folien selbst sind unverändert. Die deutsche Paper-Fassung liegt in der Git-Historie (`git show 5f922b0:paper/main.tex`).

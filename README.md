@@ -55,8 +55,8 @@ Ordner anlegen: `results/sameh_open3d/`, `results/ali_mrpt_icp/` oder `results/s
 | `analysis/` | Ursachenanalysen: Tiefenfehler, Ground-Truth-Frame, Wiederbesuche |
 | `results/` | Ergebnisse je Verfahren; `_summary/` CSV-Tabellen, `_reference/` Referenzkarte |
 | `eval/` | Auswertungs-Toolbox, Einstieg `run_all.py` |
-| `figures/` | alle Abbildungen als PDF und PNG (300 dpi) |
-| `paper/`, `slides/` | LaTeX-Paper, Präsentation |
+| `figures/` | Abbildungen für das englische Paper (PDF, PNG, 300 dpi); `figures/folien/` dieselben auf Deutsch für die Folien |
+| `paper/`, `slides/` | LaTeX-Paper (Englisch), Präsentation (Deutsch) |
 | `docs/` | Annahmen, Methodenwahl, Auswertungsmethodik, Literatur |
 | `_archive/` | überholte Versuche (nicht im Repo) |
 

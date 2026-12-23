@@ -9,8 +9,8 @@
 | 3 SLAM | RTAB-Map auf ganzer Fahrt und 300 Bildern, 23 gültige Studienläufe auf zwei Sequenzen (`experiments/`), DROID-SLAM als Zusatzvergleich |
 | 4 Auswertung | `eval/run_all.py` (ca. 30 s), Methodik in [docs/METHODIK_AUSWERTUNG.md](docs/METHODIK_AUSWERTUNG.md) |
 | 5 Repo | [README.md](README.md) mit Ablageformat für das Team |
-| 6 Paper | [paper/main.pdf](paper/main.pdf): 3 Seiten mit Literatur, 2 Seiten Anhang |
-| 7 Folien | `slides/praesentation.pptx` (10 Folien, Notizen, geplant 9,5 min), [slides/gliederung.md](slides/gliederung.md), Animation der Fahrt in `slides/media/` |
+| 6 Paper | [paper/main.pdf](paper/main.pdf): Englisch, 3 Seiten mit Literatur, 2 Seiten Anhang. Hauptverfahren ist RTAB-Map (mit Begründung), DROID-SLAM steht nur als Referenz in Tabelle I |
+| 7 Folien | `slides/praesentation.pptx` (Deutsch, 10 Folien, Notizen, geplant 9,5 min), [slides/gliederung.md](slides/gliederung.md), Animation der Fahrt in `slides/media/` |
 
 Alles ist lokal auf dem Branch `raffael-paper` committet, nichts gepusht.
 
@@ -70,7 +70,7 @@ ALI (results/ali_mrpt_icp) und STEFAN (results/stefan_rbpf): zusätzlich grid_fu
 
 ALI: Bitte aus der cafe1-1-Bag die Position des Lasers zu base_link schicken. Ich verwende bisher die Werte aus corridor1-3.
 
-Fürs Paper von jedem: Nachname, 1 Satz zu Version und Parametern, 2 Sätze: Was war das größte Problem, und warum passiert das laut Theorie? Mehr passt nicht auf die 3 Seiten.
+Fürs Paper von jedem, bitte auf ENGLISCH: Nachname, 1 Satz zu Version und Parametern, 2 Sätze: Was war das größte Problem, und warum passiert das laut Theorie? Mehr passt nicht auf die 3 Seiten.
 Für die Folien: 1-2 Sätze zu eurem Ergebnis.
 Format mit Beispiel steht im README.
 ```

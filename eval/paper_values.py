@@ -15,13 +15,13 @@ read = lambda n: pd.read_csv(SUMMARY / n) if (SUMMARY / n).exists() else pd.Data
 def write(name, lines): GEN.mkdir(parents=True, exist_ok=True); (GEN / name).write_text(HEAD + '\n'.join(lines) + '\n', encoding='utf-8'); print(f'  paper/generated/{name}')
 
 
-def rows(have, n_cols, cells, skip=()):
+def rows(have, n_cols, cells, skip=(), table_only=False):
     out = []
     for n, e in EXPECTED.items():
-        if n in skip or (e.get('extra') and n not in have): continue
+        if n in skip or (n in TABLE_ONLY and not table_only) or (e.get('extra') and n not in have): continue
         if e.get('extra') and r'\midrule' not in out: out.append(r'\midrule')
         if n in have: out.append(e['label'] + ' & ' + ' & '.join(cells(n)) + r' \\')
-        else: out.append(rf'{e["label"]} & \multicolumn{{{n_cols}}}{{c}}{{\tbd{{ERGEBNIS {n.split("_")[0].upper()} EINFÜGEN}}}} \\')
+        else: out.append(rf'{e["label"]} & \multicolumn{{{n_cols}}}{{c}}{{\tbd{{INSERT RESULT: {n.split("_")[0].upper()}}}}} \\')
     return out
 
 
@@ -32,9 +32,9 @@ def main():
 
     def main_cells(n):
         full = [g(F, n, k, d) for k, d in (('ate2d_rmse_m', 2), ('ate2d_max_m', 2), ('rpe_t_rmse_m', 3), ('rpe_r_rmse_deg', 2), ('scale_sim2', 2), ('coverage_pct', 0), ('runtime_s', 0))]
-        if n not in F.index and not EXPECTED[n].get('extra'): full = [rf'\multicolumn{{7}}{{c}}{{\tbd{{ERGEBNIS {n.split("_")[0].upper()} EINFÜGEN}}}}']
+        if n not in F.index and not EXPECTED[n].get('extra'): full = [rf'\multicolumn{{7}}{{c}}{{\tbd{{INSERT RESULT: {n.split("_")[0].upper()}}}}}']
         return [EXPECTED[n]['sensor'], *full, g(S, n, 'ate2d_rmse_m'), g(S, n, 'rpe_t_rmse_m', 3), g(M, n, 'f1'), g(M, n, 'chamfer_m')]
-    write('tab_main.tex', rows(set(F.index) | set(S.index), 12, main_cells))
+    write('tab_main.tex', rows(set(F.index) | set(S.index), 12, main_cells, table_only=True))
     write('tab_detail.tex', rows(set(F.index), 8, lambda n: [g(F, n, k, d) for k, d in (('ate2d_mean_m', 3), ('ate2d_median_m', 3), ('ate2d_std_m', 3), ('ate3d_rmse_m', 3), ('ate2d_rmse_sim2_m', 3), ('z_drift_range_m', 2), ('path_est_m', 1), ('ate2d_rmse_if_gt_is_base_link_m', 3))]))
     write('tab_maps.tex', rows(set(M.index), 7, lambda n: [g(M, n, k) for k in ('iou', 'precision', 'recall', 'f1', 'f1_chance', 'chamfer_m', 'f1_reg')], ('odometrie',)))
     out = []
@@ -63,7 +63,7 @@ def main():
     d = pd.read_csv(ROOT / 'analysis/output/depth_bias_cafe1-1.csv'); V['BiasNah'] = num(100 * (d.B_wheel.iloc[0] - 1), 0); q = d[(d.z_lo >= 2.5) & (d.z_hi <= 6)]; V['BiasVon'], V['BiasBis'] = num(100 * (q.B_wheel.min() - 1), 0), num(100 * (q.B_wheel.max() - 1), 0)
     ef = ROOT / 'experiments/cafe1-1/everyframe/run1/run_info_full.json'
     if ef.exists():
-        r = json.loads(ef.read_text(encoding='utf-8')); gap = [abs(a - b) for t, a, b in r['loop_links_type_t1_t2'] if t == 1]; V['JedesLc'] = str(r['loop_closures_global']); V['JedesGap'] = f'{np.median(gap):.1f}'.replace('.', ',')
+        r = json.loads(ef.read_text(encoding='utf-8')); gap = [abs(a - b) for t, a, b in r['loop_links_type_t1_t2'] if t == 1]; V['JedesLc'] = str(r['loop_closures_global']); V['JedesGap'] = num(np.median(gap), 1)
     write('werte.tex', [rf'\newcommand{{\v{k}}}{{{v}}}' for k, v in V.items()])
 
 

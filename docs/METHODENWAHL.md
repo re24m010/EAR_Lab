@@ -26,3 +26,9 @@ Standardwerte von RTAB-Map, Abweichungen nur: `Rtabmap/CreateIntermediateNodes=t
 Ergebnisse: `results/_summary/repeats.csv`, Abbildung `figures/parameterstudie.pdf`.
 
 **Ergebnis „jedes Bild ein Graphknoten“** (ein Lauf, 1013 s): ATE 0,619 m statt 0,530 m. RTAB-Map meldet 187 globale Loop Closures. Sie verbinden Bilder mit im Median 1,2 s und höchstens 4,7 s Abstand, sind also keine Wiederbesuche. Die Zahl der Loop Closures allein ist deshalb kein Qualitätsmaß.
+
+## RTAB-Map oder DROID-SLAM?
+Entscheidung: **RTAB-Map** ist das Hauptverfahren, DROID-SLAM nur Referenz (eine Zeile in Tabelle I des Papers).
+- Für DROID-SLAM spricht die Genauigkeit auf `cafe1-1`: ATE 0,378 statt 0,530 m, Karten-F1 0,53 statt 0,42.
+- Für RTAB-Map sprechen: Lauf auf der CPU, einzeln prüfbare Stufen (Merkmale, PnP, Loop Closure, Posengraph) und damit eine belegbare Fehlerursache.
+- Nicht verglichen: DROID-SLAM mit korrigierter Tiefe. Die 0,151 m von RTAB-Map mit Korrektur zeigen daher nicht, dass RTAB-Map genauer wäre.

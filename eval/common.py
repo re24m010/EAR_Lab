@@ -9,6 +9,7 @@ Bezugsrahmen
     waagrecht gestellt (gilt fuer jede Weltkonvention) und danach in der Ebene mit Umeyama ohne Skalierung ausgerichtet.
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -36,15 +37,24 @@ T_BASE_LASER[:3, :3] = Rotation.from_euler('xyz', [0.91, 2.10, 0.11], degrees=Tr
 T_BASE_LASER[:3, 3] = [0.1435, -0.0964, 0.9980]
 LASER_HEIGHT = 0.998     # m ueber base_link-Ursprung (= Boden, siehe docs/ANNAHMEN.md)
 
+# Ziel der Abbildungen: 'paper' = Englisch, ohne DROID-SLAM (nur Tabellenzeile) -> figures/
+#                       'folien' = Deutsch, mit allen Verfahren -> figures/folien/     (Umgebungsvariable FIG_TARGET)
+TARGET = os.environ.get('FIG_TARGET', 'paper')
+TABLE_ONLY = {'raffael_droidslam'} if TARGET == 'paper' else set()
+
+
+def tx(de_text, en_text): return en_text if TARGET == 'paper' else de_text
+
+
 # Erwartete Verfahren in fester Reihenfolge -> feste Linienstile. Weitere Ordner werden automatisch angehaengt.
 EXPECTED = {
     'raffael_rtabmap': dict(label='RTAB-Map', sensor='RGB-D'),
     'sameh_open3d': dict(label='Open3D', sensor='RGB-D'),
     'ali_mrpt_icp': dict(label='MRPT ICP', sensor='2D-LiDAR'),
     'stefan_rbpf': dict(label='RBPF', sensor='2D-LiDAR'),
-    'raffael_rtabmap_corr': dict(label='RTAB-Map, Tiefe korr.', sensor='RGB-D', extra=True),
+    'raffael_rtabmap_corr': dict(label=tx('RTAB-Map, Tiefe korr.', 'RTAB-Map, depth corr.'), sensor='RGB-D', extra=True),
     'raffael_droidslam': dict(label='DROID-SLAM', sensor='RGB-D', extra=True),
-    'odometrie': dict(label='Radodometrie', sensor='Encoder+IMU', extra=True),
+    'odometrie': dict(label=tx('Radodometrie', 'Wheel odometry'), sensor='Encoder+IMU', extra=True),
 }
 STYLE = {
     'raffael_rtabmap': dict(color='#0b4f8a', ls='-', marker='o'),
@@ -68,17 +78,17 @@ def paper_style(size=10):
 
 
 def save(fig, name):
-    FIGURES.mkdir(exist_ok=True)
+    out = FIGURES if TARGET == 'paper' else FIGURES / TARGET; out.mkdir(parents=True, exist_ok=True)
     for ext in ('pdf', 'png'):
-        fig.savefig(FIGURES / f'{name}.{ext}', bbox_inches='tight', pad_inches=0.02)
+        fig.savefig(out / f'{name}.{ext}', bbox_inches='tight', pad_inches=0.02)
     plt.close(fig)
-    print(f'  Abbildung: figures/{name}.pdf / .png')
+    print(f'  Abbildung: {out.relative_to(ROOT).as_posix()}/{name}.pdf / .png')
 
 
 def de(ax, axes='xy'):
-    """Dezimalkomma auf den Achsen (deutsches Paper)"""
+    """Dezimalzeichen der Achsen: Punkt im englischen Paper, Komma auf den deutschen Folien"""
     from matplotlib.ticker import FuncFormatter
-    f = FuncFormatter(lambda v, _: f'{v:g}'.replace('.', ',').replace('-', '\u2212'))
+    f = FuncFormatter(lambda v, _: f'{v:g}'.replace('.', tx(',', '.')).replace('-', '\u2212'))
     for a in axes: getattr(ax, f'{a}axis').set_major_formatter(f)
 
 
@@ -95,6 +105,7 @@ def methods(tag=None):
         meta = dict(frame='base_link', **EXPECTED.get(n, dict(label=n, sensor='?')))
         if (d / 'meta.json').exists():
             meta.update(json.loads((d / 'meta.json').read_text(encoding='utf-8')))
+        if n in EXPECTED: meta['label'] = EXPECTED[n]['label']      # Sprache wie FIG_TARGET
         if tag and not (d / f'trajectory_{tag}.tum').exists():
             if n != 'odometrie':
                 print(f'  [FEHLT] {meta["label"]}: results/{n}/trajectory_{tag}.tum nicht vorhanden - wird uebersprungen.')

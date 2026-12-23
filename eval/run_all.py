@@ -12,12 +12,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STAGES = [['eval/reference_map.py', 'eval/eval_trajectories.py'], ['eval/cloud_to_grid.py'], ['eval/compare_maps.py --sensitivity'],
-          ['eval/plot_trajectories.py', 'eval/plot_maps.py', 'eval/plot_analysis.py', 'eval/paper_values.py']]
+          ['eval/plot_trajectories.py', 'eval/plot_maps.py', 'eval/plot_analysis.py', 'eval/paper_values.py',
+           *(f'FIG_TARGET=folien eval/plot_{p}.py' for p in ('trajectories', 'maps', 'analysis'))]]
 ANALYSIS = [['analysis/depth_bias.py --sequence cafe1-1', 'analysis/depth_bias.py --sequence cafe1-2', 'analysis/gt_frame_check.py', 'analysis/revisit_check.py']]
 
 
 def step(cmd):
-    r = subprocess.run([sys.executable, *cmd.split()], cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace', env={**os.environ, 'PYTHONIOENCODING': 'utf-8'})
+    words = cmd.split(); extra = dict(w.split('=') for w in words if '=' in w); words = [w for w in words if '=' not in w]
+    r = subprocess.run([sys.executable, *words], cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace', env={**os.environ, 'PYTHONIOENCODING': 'utf-8', **extra})
     return cmd, r.returncode, r.stdout, r.stderr
 
 
