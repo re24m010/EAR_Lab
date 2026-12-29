@@ -78,17 +78,17 @@ Bei Build-Fehlern: [bekannte Probleme und Lösungen](slam/raffael_rtabmap/README
 .venv\Scripts\python slides\build_slides.py
 .venv\Scripts\python slides\build_rtabmap.py
 
-# Visualizer mit Kamerabildern erzeugen (ca. 10 s, braucht den Datensatz)
+# Visualizer neu erzeugen (ca. 10 s, braucht den Datensatz)
 .venv\Scripts\python visualizer\build_visualizer.py
 ```
 Mit `eval\run_all.py --paper` wird zusätzlich das PDF gebaut.
 
 ## Visualizer
-Spielt die Fahrt ab und zeigt, wie RTAB-Map die 3D-Karte aufbaut. Nach dem Klonen einfach `visualizer\rtabmap_visualizer_ohne_bilder.html` per Doppelklick in Edge oder Chrome öffnen, ohne Installation und ohne Datensatz. Ohne Klon: [Datei öffnen](visualizer/rtabmap_visualizer_ohne_bilder.html), herunterladen und lokal öffnen (GitHub selbst zeigt sie nicht an).
+Spielt die Fahrt ab und zeigt, wie RTAB-Map die 3D-Karte aufbaut. Nach dem Klonen einfach `visualizer\rtabmap_visualizer.html` per Doppelklick in Edge oder Chrome öffnen, ohne Installation und ohne Datensatz. Ohne Klon: [Datei öffnen](visualizer/rtabmap_visualizer.html), herunterladen und lokal öffnen (GitHub selbst zeigt sie nicht an).
 
 Leertaste: Start/Pause, `1`–`4`: Ansicht, `K`: Originaltiefe/korrigierte Tiefe, `F`: Vollbild, Maus: drehen und zoomen.
 
-Die Kamerabilder fehlen hier wegen der Lizenz des Datensatzes (CC BY-ND 4.0). Die Version mit Bildern erzeugt der Befehl oben.
+Kamerabilder: OpenLORIS-Scene, `cafe1-1` (Shi et al., 2020), [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/), nur verkleinert.
 
 ## Ergebnisse
 | Lauf | ATE (m) | RPE (m je 1 s) | Maßstab |

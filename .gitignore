@@ -38,7 +38,7 @@ slides/*.log
 /run_batch.sh
 paper/build.log
 slides/media/
-# enthaelt Bilder des Datensatzes, neu erzeugbar (visualizer/build_visualizer.py); ins Repo kommt nur die Version ohne Bilder
+# neu erzeugbar; ins Repo kommt nur der fertige Visualizer
 /visualizer/*.html
 !/visualizer/template*.html
-!/visualizer/rtabmap_visualizer_ohne_bilder.html
+!/visualizer/rtabmap_visualizer.html

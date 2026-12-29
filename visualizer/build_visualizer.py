@@ -2,12 +2,12 @@
 """3D-Wiedergabe des RTAB-Map-Laufs auf cafe1-1: Karte, Bahn und Kamerabild laufen synchron zur Fahrt.
 
   python visualizer/build_visualizer.py     -> visualizer/rtabmap_visualizer.html (eine Datei, per Doppelklick oeffnen, offline)
-  python visualizer/build_visualizer.py --ohne-bilder     -> visualizer/rtabmap_visualizer_ohne_bilder.html (ohne Kamerabilder, fuer das Repo)
+  python visualizer/build_visualizer.py --ohne-bilder     -> visualizer/rtabmap_visualizer_ohne_bilder.html (ohne Kamerabilder, kleiner)
 
 Gezeigt wird die ECHTE Ergebniskarte (results/<lauf>/pointcloud.ply). Jeder Punkt erscheint bei dem Bild, in dem ihn die
 Kamera zum ersten Mal sieht: Er wird mit der geschaetzten Pose ins Tiefenbild projiziert und gilt als gesehen, wenn die
 gemessene Tiefe dort passt. Das ist zulaessig, weil der Lauf keine Loop Closure hatte, Posen also nie nachtraeglich
-verschoben wurden. Die Version mit Bildern enthaelt Bilder aus OpenLORIS-Scene (CC BY-ND 4.0) und gehoert nicht ins Repo.
+verschoben wurden. Die Kamerabilder stammen aus OpenLORIS-Scene (Shi et al., 2020, CC BY-ND 4.0) und sind nur verkleinert.
 """
 import base64, re, sys
 from concurrent.futures import ThreadPoolExecutor

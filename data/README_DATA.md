@@ -1,6 +1,6 @@
 # Datensatz: OpenLORIS-Scene, Sequenz `cafe1-1`
 
-Quelle: Shi et al., „Are We Ready for Service Robots? The OpenLORIS-Scene Datasets for Lifelong SLAM“, ICRA 2020 (DOI 10.1109/ICRA40945.2020.9196638, arXiv 1911.05603). Lizenz CC BY-ND 4.0: Daten nicht ins Repo legen, keine veränderten Datensätze verbreiten.
+Quelle: Shi et al., „Are We Ready for Service Robots? The OpenLORIS-Scene Datasets for Lifelong SLAM“, ICRA 2020 (DOI 10.1109/ICRA40945.2020.9196638, arXiv 1911.05603). Lizenz CC BY-ND 4.0: Rohdaten nicht ins Repo legen, keine veränderten Datensätze verbreiten. Der Visualizer enthält verkleinerte Kamerabilder mit Quellenangabe.
 
 **Download:** `python data/download_openloris.py` (Hugging Face, 7,5 GB; Google-Drive-Links sind laut offizieller Seite seit Dezember 2025 ungültig).
 
