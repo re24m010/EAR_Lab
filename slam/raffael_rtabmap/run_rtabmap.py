@@ -24,7 +24,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
 from data.openloris import find_sequence, read_index, T_base_color   # noqa: E402
 
-BIN_CANDIDATES = [os.environ.get('RTABMAP_BIN', ''), str(ROOT / 'RTABMap_OpenLORIS_VSCode/build/bin')]
+BIN_CANDIDATES = [os.environ.get('RTABMAP_BIN', ''), str(ROOT / 'rtabmap_build/build/bin')]
 
 
 def find_bin():

@@ -4,25 +4,57 @@ RTAB-Map 0.25.1 (RGB-D), nativ unter Windows und ohne ROS.
 
 ## Voraussetzungen
 - Windows 10/11, 64 Bit (getestet mit Windows 11, Ryzen 7 7800X3D; keine GPU nötig)
-- Python 3.12
-- Git, CMake, Visual Studio 2022 Build Tools mit C++ (nur zum Bauen von RTAB-Map)
+- Git
+- Python 3.12, entweder normal installiert oder über [uv](https://docs.astral.sh/uv/)
+- CMake und Visual Studio 2022 Build Tools mit C++ (nur zum Bauen von RTAB-Map)
 - Rund 7,5 GB Download für den Datensatz
 - Optional: LaTeX mit `latexmk` für das Paper
 
 Python-Pakete stehen in [requirements.txt](requirements.txt).
 
-## Installation
-Alle Befehle in PowerShell im Projektordner.
+## Was wo liegen muss
+Der Klon kann überall liegen, zum Beispiel auf dem Desktop. Diese drei Teile sind **nicht im Repo** und kommen bei der Installation dazu:
 
-**1. Python-Umgebung und Datensatz**
+```
+Desktop\EAR_Lab\                     <- Projektordner (Klon, Branch raffael)
+├── .venv\                           <- Python-Umgebung            (Schritt 2)
+├── data\raw\cafe1-1\                <- Datensatz                  (Schritt 3)
+│   ├── color\  aligned_depth\
+│   ├── color.txt  aligned_depth.txt
+│   ├── groundtruth.txt  odom.txt
+│   └── sensors.yaml  trans_matrix.yaml
+└── rtabmap_build\build\bin\         <- gebautes RTAB-Map          (Schritt 4)
+    ├── rtabmap-rgbd_dataset.exe
+    ├── rtabmap-export.exe
+    └── alle .dll-Dateien
+```
+
+Der Datensatz darf stattdessen auch direkt auf dem Desktop liegen (`Desktop\cafe1-1\`), er wird dort automatisch gefunden. Für jeden anderen Ort: `$env:OPENLORIS_DIR = "D:\daten"` (Ordner, der `cafe1-1` enthält).
+
+## Installation
+Alle Befehle in PowerShell.
+
+**1. Klonen**
+```powershell
+cd $HOME\Desktop
+git clone -b raffael https://github.com/re24m010/EAR_Lab.git
+cd EAR_Lab
+```
+
+**2. Python-Umgebung**
 ```powershell
 py -3.12 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
+```
+Falls `py` nicht gefunden wird, die erste Zeile durch `uv venv --python 3.12 --seed .venv` ersetzen.
+
+**3. Datensatz** (entfällt, wenn er schon da ist)
+```powershell
 .venv\Scripts\python data\download_openloris.py
 ```
-Liegt der Datensatz schon woanders: `$env:OPENLORIS_DIR = "D:\daten"` (Ordner, der `cafe1-1` enthält).
+Prüfen, ob alles vollständig ist: `.venv\Scripts\python data\download_openloris.py --check`
 
-**2. RTAB-Map bauen** (einmalig; der erste Build dauert lange, weil vcpkg viele Bibliotheken baut)
+**4. RTAB-Map bauen** (einmalig; der erste Build dauert lange, weil vcpkg viele Bibliotheken baut)
 ```powershell
 mkdir rtabmap_build\scripts
 git clone https://github.com/introlab/rtabmap.git rtabmap_build\rtabmap
@@ -30,19 +62,22 @@ git -C rtabmap_build\rtabmap checkout 018eeb2b3dac94ffc5d162f718d15affb594d21b
 git -C rtabmap_build\rtabmap apply --ignore-whitespace (Resolve-Path slam\raffael_rtabmap\patches\rtabmap_018eeb2_windows_openloris.patch)
 copy slam\raffael_rtabmap\build_windows\*.ps1 rtabmap_build\scripts\
 powershell -ExecutionPolicy Bypass -File rtabmap_build\scripts\build.ps1
-$env:RTABMAP_BIN = "$PWD\rtabmap_build\build\bin"
 ```
-Bei Build-Fehlern: [bekannte Probleme und Lösungen](slam/raffael_rtabmap/README.md#probleme-unter-windows-und-lösungen).
+Bei Build-Fehlern: [bekannte Probleme und Lösungen](slam/raffael_rtabmap/README.md#probleme-unter-windows-und-lösungen). Schritt 4 ist nur nötig, um SLAM neu zu rechnen; die Auswertung läuft auch mit den gespeicherten Ergebnissen.
 
 ## Ausführen
 ```powershell
-# SLAM rechnen (ca. 70 s)
+# SLAM rechnen (ca. 70 s), überschreibt die Ergebnisse in results\raffael_rtabmap
 .venv\Scripts\python slam\raffael_rtabmap\run_rtabmap.py --out results\raffael_rtabmap --tag full
 
 # Auswerten: alle Tabellen und Abbildungen (ca. 30 s)
 .venv\Scripts\python eval\run_all.py
+
+# Folien neu erzeugen, überschreibt slides\praesentation.pptx
+.venv\Scripts\python slides\make_media.py
+.venv\Scripts\python slides\build_slides.py
 ```
-Die Auswertung läuft auch ohne gebautes RTAB-Map, weil die SLAM-Ergebnisse im Repo liegen. Mit `--paper` wird zusätzlich das PDF gebaut.
+Mit `eval\run_all.py --paper` wird zusätzlich das PDF gebaut.
 
 ## Ergebnisse
 | Lauf | ATE (m) | RPE (m je 1 s) | Maßstab |

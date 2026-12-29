@@ -19,10 +19,9 @@ git -C rtabmap_build\rtabmap checkout 018eeb2b3dac94ffc5d162f718d15affb594d21b
 git -C rtabmap_build\rtabmap apply --ignore-whitespace (Resolve-Path slam\raffael_rtabmap\patches\rtabmap_018eeb2_windows_openloris.patch)
 copy slam\raffael_rtabmap\build_windows\*.ps1 rtabmap_build\scripts\
 powershell -ExecutionPolicy Bypass -File rtabmap_build\scripts\build.ps1
-$env:RTABMAP_BIN = "$PWD\rtabmap_build\build\bin"
 ```
 
-`RTABMAP_BIN` muss auf den Ordner mit `rtabmap-rgbd_dataset.exe` und `rtabmap-export.exe` zeigen. Ohne die Variable wird `RTABMap_OpenLORIS_VSCode/build/bin` verwendet.
+Die Programme `rtabmap-rgbd_dataset.exe` und `rtabmap-export.exe` werden in `rtabmap_build/build/bin` gesucht. Für einen anderen Ordner die Umgebungsvariable `RTABMAP_BIN` setzen.
 
 Geprüft: Der Patch lässt sich auf den genannten Commit anwenden. Die vorhandenen Programme wurden mit denselben Skripten gebaut. Ein vollständiger Neubau auf einem leeren Rechner wurde **nicht** getestet.
 
