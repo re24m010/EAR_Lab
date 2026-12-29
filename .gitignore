@@ -2,6 +2,7 @@
 .venv/
 __pycache__/
 *.pyc
+/rtabmap_build/
 /RTABMap_OpenLORIS_VSCode/
 /DROIDSLAM_OpenLORIS/
 /SLAM_Comparison/
