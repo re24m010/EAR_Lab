@@ -14,7 +14,6 @@ Alle Einträge wurden über Crossref oder arXiv abgefragt (23.12.2026). Schlüss
 | grisetti2007rbpf, doucet2000rbpf | Rao-Blackwellisiertes Partikelfilter für Grid-SLAM (Stefan). |
 | besl1992icp | Iterative Closest Point (Ali). |
 | steinbruecker2011rgbd, park2017colored, choi2015robust, zhou2018open3d | Dichte RGB-D-Odometrie, farbige Registrierung, robuste Fragmentoptimierung, Bibliothek (Sameh). |
-| teed2021droid | DROID-SLAM, zweites visuelles Verfahren mit derselben Tiefe. |
 | murartal2017orbslam2, campos2021orbslam3 | Verworfene Alternativen; ORB-SLAM2 liefert Vergleichswerte im Datensatzpaper. |
 | kohlbrecher2011hector | LiDAR-SLAM, auf dem die Ground Truth im Café beruht. |
 | sturm2012tum, umeyama1991, zhang2018tutorial, grupp2017evo | ATE und RPE, starre Ausrichtung, Empfehlungen zur Auswertung, Software. |

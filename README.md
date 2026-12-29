@@ -1,11 +1,57 @@
-# EAR Lab: Vergleich von vier SLAM-Verfahren auf OpenLORIS `cafe1-1`
+# EAR Lab: RTAB-Map auf OpenLORIS-Scene `cafe1-1`
 
-Vergleich von RTAB-Map (Raffael), Open3D (Sameh), MRPT ICP (Ali) und RBPF (Stefan) auf derselben Sequenz: Trajektorie gegen Ground Truth, Karte gegen Referenzkarte, Interpretation im Kontext der Theorie.
+Teil von Raffael Schinner im Gruppenvergleich von vier SLAM-Verfahren auf derselben Sequenz: RTAB-Map (Raffael), Open3D (Sameh), MRPT ICP (Ali), RBPF (Stefan).
+Einsatz Autonomer Robotersysteme Lab, FH Technikum Wien. Betreuer: Simon Schwaiger.
 
-**Stand:** RTAB-Map vollständig. Von Open3D liegt ein 300-Frame-Lauf vor, MRPT ICP und RBPF fehlen noch. Die Auswertung läuft auch ohne diese Daten.
+**Ergebnis in einem Satz:** RTAB-Map verfolgt die ganze Fahrt ohne Verlust, schätzt den Weg aber 13 % zu kurz. Hauptursache ist nicht das SLAM-Verfahren, sondern die Tiefenkamera, die zu kurze Entfernungen misst.
 
-## Schnellstart (Windows, PowerShell, im Projektordner)
-Voraussetzung: Python 3.12.
+| Abgabe | Datei |
+|---|---|
+| Paper (Englisch, 3 Seiten + Anhang) | [paper/main.pdf](paper/main.pdf) |
+| Folien (Deutsch, mit Sprechernotizen) | [slides/praesentation.pptx](slides/praesentation.pptx) |
+| Installation und Ausführung | [unten](#installation-und-ausführung) |
+| Vorgehen, Probleme, Lösungen | [docs/ARBEITSPROTOKOLL.md](docs/ARBEITSPROTOKOLL.md) |
+
+**Stand:** Der Teil RTAB-Map ist vollständig. Von Open3D liegt ein Lauf über 300 Bilder vor, MRPT ICP und RBPF fehlen noch. Ihre Stellen sind in Paper und Folien markiert.
+
+## Vorgehen
+1. **Verfahren wählen.** RTAB-Map liefert eine dichte Karte, läuft auf der CPU und ohne ROS, und seine Stufen lassen sich einzeln prüfen. → [docs/METHODENWAHL.md](docs/METHODENWAHL.md)
+2. **Unter Windows bauen.** RTAB-Map 0.25.1 mit eigenem Patch für OpenLORIS und mehreren Build-Korrekturen. → [slam/raffael_rtabmap/README.md](slam/raffael_rtabmap/README.md)
+3. **Datensatz prüfen.** Zeitstempel, Tiefenskala, Rauschen und Bezugspunkt der Ground Truth. → [data/README_DATA.md](data/README_DATA.md)
+4. **SLAM rechnen.** Hauptlauf mit Standardwerten, danach Parameterstudie mit Wiederholungen und Kontrolle auf `cafe1-2`. → [experiments/](experiments/)
+5. **Einheitlich auswerten.** ATE, RPE und Karten-F1 nach gleichen Regeln für alle Verfahren. → [docs/METHODIK_AUSWERTUNG.md](docs/METHODIK_AUSWERTUNG.md), Annahmen in [docs/ANNAHMEN.md](docs/ANNAHMEN.md)
+6. **Fehlerursache suchen.** Tiefe ohne SLAM gemessen, korrigiert und auf der zweiten Fahrt gegengeprüft. → [analysis/](analysis/)
+
+## Ergebnisse
+Ganze Fahrt, 1708 Bilder, 26,8 m:
+
+| Lauf | ATE (m) | RPE (m je 1 s) | Maßstab s | Abdeckung | Laufzeit | Karten-F1 |
+|---|---|---|---|---|---|---|
+| RTAB-Map, Standardwerte | 0,530 | 0,078 | 1,152 | 100 % | 69 s | 0,42 |
+| RTAB-Map, Tiefe korrigiert | 0,151 | 0,038 | 1,032 | 100 % | 66 s | 0,59 |
+| Radodometrie (Vergleichswert ohne SLAM) | 0,120 | 0,049 | 1,014 | 100 % | – | – |
+
+s > 1 heißt: geschätzte Bahn zu kurz. Zufallsniveau des Karten-F1: rund 0,2. Alle Werte: [results/_summary/](results/_summary/).
+
+![Trajektorien von RTAB-Map, RTAB-Map mit korrigierter Tiefe und Radodometrie über der Ground Truth](figures/folien/trajektorien_full.png)
+
+*Trajektorien nach starrer Ausrichtung. RTAB-Map wendet rechts zu früh, die Bahn ist zu kurz.*
+
+![Karte von RTAB-Map über der Referenzkarte](figures/folien/karte_overlay_raffael_rtabmap.png)
+
+*Belegte Zellen von RTAB-Map (schwarz) über der Referenz (hell). Die Wände am rechten Ende sind verschoben.*
+
+### Woher kommt der Fehler?
+![Tiefenfehler über der Entfernung, gemessen ohne SLAM](figures/folien/tiefenfehler.png)
+
+*Triangulierte gegen gemessene Tiefe, ohne SLAM. Zwischen 2,5 und 6 m ist die wahre Entfernung 10–13 % größer als die gemessene.*
+
+- **Tiefe:** Ein Korrekturwert, geschätzt aus der Radodometrie auf `cafe1-1`, senkt die ATE von 0,530 auf 0,151 m. Derselbe Wert wirkt auch auf `cafe1-2` (0,483 → 0,160 m).
+- **Loop Closure greift hier nicht:** Beim Wiederbesuch blickt die Kamera mindestens 122° anders, das Bildfeld umfasst nur 69°.
+- **Grenzen:** eine kurze Fahrt, und die Referenzkarte nutzt dieselbe Kamera. Das Tiefenmodell ist eine Näherung.
+
+## Installation und Ausführung
+Voraussetzung: Windows, Python 3.12. Befehle in PowerShell im Projektordner.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -15,52 +61,28 @@ py -3.12 -m venv .venv
 ```
 
 - Der Download umfasst 7,5 GB. Liegt `cafe1-1` schon auf dem Desktop, wird es dort gefunden; ein anderer Ort geht mit `$env:OPENLORIS_DIR = "D:\daten"` (Ordner, der `cafe1-1` enthält).
-- `run_all.py` erzeugt alle Tabellen und Abbildungen neu (ca. 30 s). Mit `--analysis` rechnet es auch die Ursachenanalysen neu (braucht zusätzlich `cafe1-2`), mit `--paper` das PDF (braucht LaTeX mit `latexmk`).
+- `run_all.py` erzeugt alle Tabellen und Abbildungen aus den gespeicherten SLAM-Ergebnissen (ca. 30 s). Mit `--analysis` rechnet es auch die Ursachenanalyse neu (braucht zusätzlich `cafe1-2`), mit `--paper` das PDF (braucht LaTeX mit `latexmk`).
 
-SLAM selbst ausführen: [slam/raffael_rtabmap/README.md](slam/raffael_rtabmap/README.md).
+SLAM selbst rechnen (RTAB-Map muss vorher [gebaut](slam/raffael_rtabmap/README.md) sein):
 
-## So legt ihr eure Ergebnisse ab
-Ordner anlegen: `results/sameh_open3d/`, `results/ali_mrpt_icp/` oder `results/stefan_rbpf/`. **Nur Dateien ablegen, nichts am Code ändern.**
-
-| Datei | Pflicht | Inhalt |
-|---|---|---|
-| `trajectory_full.tum` | ja | ganze Sequenz `cafe1-1`, eine Zeile je Pose: `t x y z qx qy qz qw`, Leerzeichen, **Originalzeitstempel** (1560004885,4… s), Meter, kein Kopf oder mit `#` |
-| `trajectory_300.tum` | ja | dasselbe für die ersten 300 Farbbilder (t ≤ 1560004895,41) |
-| `pointcloud.ply` | Open3D | Punktwolke im **selben Weltrahmen** wie `trajectory_full.tum`, Meter |
-| `grid_full.png` + `grid_full.yaml` | LiDAR | Occupancy Grid im ROS-`map_server`-Format, 5 cm, im selben Weltrahmen wie die Trajektorie |
-| `meta.json` | ja | siehe unten |
-
-```json
-{
-  "label": "MRPT ICP",
-  "sensor": "2D-LiDAR",
-  "frame": "laser",
-  "runtime_s": 123.4,
-  "hardware": "CPU-Modell, Kerne",
-  "tracking_losses": 0,
-  "note": "Version und wichtigste Parameter"
-}
+```powershell
+.venv\Scripts\python slam\raffael_rtabmap\run_rtabmap.py --out results\raffael_rtabmap --tag full
 ```
-
-- **`frame`** sagt, wessen Pose ihr gespeichert habt: `base_link` (Roboter), `laser` oder `d400_color` (Farbkamera, z nach vorne). Ein falscher Eintrag verfälscht die ATE um mehrere Zentimeter.
-- Der Weltursprung ist egal, die Auswertung richtet selbst aus. Bitte **nicht** selbst skalieren oder ausrichten.
-- Danach `.venv\Scripts\python eval\run_all.py`: Tabellen, Abbildungen und Paper übernehmen eure Werte automatisch.
 
 ## Ordner
 | Ordner | Inhalt |
 |---|---|
+| `slam/raffael_rtabmap/` | Laufskripte, Konfigurationen, Patch und Build-Skripte |
 | `data/` | Datensatzbeschreibung, Download, Lesefunktionen (Rohdaten nicht im Repo) |
-| `slam/` | SLAM-Code je Verfahren: `raffael_rtabmap/`, `raffael_droidslam/` (Zusatzvergleich) |
 | `experiments/` | Einzelläufe der Parameterstudie |
-| `analysis/` | Ursachenanalysen: Tiefenfehler, Ground-Truth-Frame, Wiederbesuche |
-| `results/` | Ergebnisse je Verfahren; `_summary/` CSV-Tabellen, `_reference/` Referenzkarte |
-| `eval/` | Auswertungs-Toolbox, Einstieg `run_all.py` |
-| `figures/` | Abbildungen für das englische Paper (PDF, PNG, 300 dpi); `figures/folien/` dieselben auf Deutsch für die Folien |
-| `paper/`, `slides/` | LaTeX-Paper (Englisch), Präsentation (Deutsch) |
-| `docs/` | Annahmen, Methodenwahl, Auswertungsmethodik, Literatur |
-| `_archive/` | überholte Versuche (nicht im Repo) |
+| `eval/` | Auswertung, Einstieg `run_all.py` |
+| `analysis/` | Ursachenanalyse: Tiefenfehler, Bezugspunkt der Ground Truth, Wiederbesuche |
+| `results/` | Trajektorien, Karten, Logs; `_summary/` Tabellen, `_reference/` Referenzkarte |
+| `figures/` | Abbildungen für das Paper (Englisch), `figures/folien/` für die Folien (Deutsch) |
+| `paper/`, `slides/` | Paper (LaTeX) und Präsentation |
+| `docs/` | Arbeitsprotokoll, Methodenwahl, Annahmen, Auswertungsmethodik, Literatur |
 
-Nicht im Repo, nur lokal: `RTABMap_OpenLORIS_VSCode/` (gebautes RTAB-Map), `DROIDSLAM_OpenLORIS/`, `SLAM_Comparison/` (alter Stand).
+Für das Team: So werden eigene Ergebnisse abgelegt → [docs/ERGEBNISSE_ABLEGEN.md](docs/ERGEBNISSE_ABLEGEN.md)
 
 ## Lizenzen
-Datensatz: CC BY-ND 4.0. RTAB-Map und DROID-SLAM: BSD-3-Klausel. Der Patch in `slam/raffael_rtabmap/patches/` steht unter der Lizenz von RTAB-Map.
+Datensatz OpenLORIS-Scene: CC BY-ND 4.0, Rohdaten liegen nicht im Repo. RTAB-Map: BSD-3-Klausel; der Patch steht unter derselben Lizenz.

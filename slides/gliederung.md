@@ -73,7 +73,7 @@ Automatisch erzeugt von `slides/build_slides.py`; Zeiten stehen in den Notizen. 
 
 > Kein einziges Bild verloren, trotz Gegenlicht und Personen. (70 s)  
 > Die ATE ist 0,53 m. Die Form stimmt, aber die Bahn ist zu klein. Ohne Maßstabsfehler blieben nur 0,15 m.  
-> DROID-SLAM macht mit derselben Tiefe denselben Fehler. Die Radodometrie macht ihn nicht. Das ist der Hinweis auf den Sensor.  
+> Die Radodometrie macht diesen Fehler nicht, also liegt er nicht an der Ground Truth. Ob Verfahren oder Sensor schuld ist, zeigen wir auf Folie 9.  
 > [SAMEH, ALI, STEFAN: je ein Satz zum eigenen Ergebnis]  
 
 ## 8. Derselbe Ort, anderer Blick: Loop Closure kann nicht greifen

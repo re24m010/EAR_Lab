@@ -1,7 +1,0 @@
-image: grid.png
-resolution: 0.05
-origin: [15.900, 13.300, 0.0]
-negate: 0
-occupied_thresh: 0.65
-free_thresh: 0.196
-# Schicht 0.998 m, Dicke 0.10 m, min. 2 Punkte

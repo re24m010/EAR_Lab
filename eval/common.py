@@ -37,10 +37,8 @@ T_BASE_LASER[:3, :3] = Rotation.from_euler('xyz', [0.91, 2.10, 0.11], degrees=Tr
 T_BASE_LASER[:3, 3] = [0.1435, -0.0964, 0.9980]
 LASER_HEIGHT = 0.998     # m ueber base_link-Ursprung (= Boden, siehe docs/ANNAHMEN.md)
 
-# Ziel der Abbildungen: 'paper' = Englisch, ohne DROID-SLAM (nur Tabellenzeile) -> figures/
-#                       'folien' = Deutsch, mit allen Verfahren -> figures/folien/     (Umgebungsvariable FIG_TARGET)
+# Ziel der Abbildungen (Umgebungsvariable FIG_TARGET): 'paper' = Englisch -> figures/, 'folien' = Deutsch -> figures/folien/
 TARGET = os.environ.get('FIG_TARGET', 'paper')
-TABLE_ONLY = {'raffael_droidslam'} if TARGET == 'paper' else set()
 
 
 def tx(de_text, en_text): return en_text if TARGET == 'paper' else de_text
@@ -53,7 +51,6 @@ EXPECTED = {
     'ali_mrpt_icp': dict(label='MRPT ICP', sensor='2D-LiDAR'),
     'stefan_rbpf': dict(label='RBPF', sensor='2D-LiDAR'),
     'raffael_rtabmap_corr': dict(label=tx('RTAB-Map, Tiefe korr.', 'RTAB-Map, depth corr.'), sensor='RGB-D', extra=True),
-    'raffael_droidslam': dict(label='DROID-SLAM', sensor='RGB-D', extra=True),
     'odometrie': dict(label=tx('Radodometrie', 'Wheel odometry'), sensor='Encoder+IMU', extra=True),
 }
 STYLE = {
@@ -62,7 +59,6 @@ STYLE = {
     'ali_mrpt_icp': dict(color='#1b9e6b', ls='-.', marker='^'),
     'stefan_rbpf': dict(color='#c2478f', ls=(0, (5, 1, 1, 1, 1, 1)), marker='D'),
     'raffael_rtabmap_corr': dict(color='#5aa0d6', ls=(0, (6, 2)), marker='P'),
-    'raffael_droidslam': dict(color='#8c7a6b', ls=(0, (3, 1)), marker='v'),
     'odometrie': dict(color='#333333', ls=':', marker='x'),
 }
 

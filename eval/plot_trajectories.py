@@ -11,7 +11,6 @@ import argparse
 def plot(tag, gt):
     runs = []
     for n, meta in methods(tag):
-        if n in TABLE_ONLY: continue
         _, s = run_one(RESULTS / n / f'trajectory_{tag}.tum', meta, gt, tag); runs.append((n, meta, s))
     if not runs: return print(f'  keine Trajektorien fuer "{tag}"')
     paper_style(); fig, ax = plt.subplots(figsize=(COL, 3.4))

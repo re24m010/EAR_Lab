@@ -37,7 +37,7 @@ Results from different papers are hard to compare because data and metrics vary.
 Our contribution is a uniform evaluation pipeline for both sensor types and an analysis that, independently of SLAM, traces the dominant error of RTAB-Map back to the depth measurement.
 
 \section{Related Work}
-Graph-based methods separate a front end, which determines relative motions and revisits, from a back end, which optimizes all poses~\cite{grisetti2010tutorial}. RTAB-Map~\cite{labbe2019rtabmap} and ORB-SLAM3~\cite{campos2021orbslam3} use image features for this purpose, dense methods align entire RGB-D images~\cite{park2017colored}, and DROID-SLAM~\cite{teed2021droid} learns the matching. For 2D LiDAR, scan matching with ICP~\cite{besl1992icp} and particle filters~\cite{grisetti2007rbpf} are established.
+Graph-based methods separate a front end, which determines relative motions and revisits, from a back end, which optimizes all poses~\cite{grisetti2010tutorial}. RTAB-Map~\cite{labbe2019rtabmap} and ORB-SLAM3~\cite{campos2021orbslam3} use image features for this purpose, whereas dense methods align entire RGB-D images~\cite{park2017colored}. For 2D LiDAR, scan matching with ICP~\cite{besl1992icp} and particle filters~\cite{grisetti2007rbpf} are established.
 
 Comparative studies do not give a uniform picture: in~\cite{garigipati2022}, visual methods had the smaller relative error indoors, while LiDAR methods were more robust to moving objects. In~\cite{filipenko2018}, a LiDAR method and RTAB-Map with a stereo camera performed convincingly. On OpenLORIS, ORB-SLAM2 with RGB-D tracked only 48.6\% in the café, and the authors report deviating trajectory scales~\cite{shi2020openloris}. They leave the cause open; this is where our analysis starts.
 
@@ -46,7 +46,7 @@ Comparative studies do not give a uniform picture: in~\cite{garigipati2022}, vis
 The sequence \emph{cafe1-1}~\cite{shi2020openloris} lasts 57\,s. The robot drives \vWegGt\,m through a café with shelves, windows, and seated people, turns around at the end, and returns. A RealSense D435i provides 1708 image pairs (848\,$\times$\,480, 30\,Hz). The ground truth comes from LiDAR SLAM~\cite{kohlbrecher2011hector} (3\,cm error in a test in~\cite{shi2020openloris}) and is planar. \emph{cafe1-2} serves as a control sequence.
 
 \subsection{RTAB-Map}
-We chose RTAB-Map as the feature-based RGB-D method for three reasons. It provides a dense map, unlike ORB-SLAM3. It runs on the CPU and without ROS under Windows. Its stages can be inspected and switched separately, so errors can be traced to a cause. The learned DROID-SLAM was more accurate in our test (\tab{tab:main}), but it ran on a graphics card and its matching is hard to interpret. We therefore use it only as a reference.
+We chose RTAB-Map as the feature-based RGB-D method for three reasons. It provides a dense map, unlike ORB-SLAM3. It runs on the CPU and without ROS under Windows. Its stages can be inspected and switched separately, so errors can be traced to a cause.
 
 RTAB-Map~0.25.1 runs with default parameters. The \emph{front end} detects up to 1000 corners per image~\cite{shi1994good}, describes them with ORB~\cite{rublee2011orb}, and matches them against a local feature map. Using RANSAC, the pose $\mathbf{T}$ minimizes the reprojection error
 \begin{equation}
@@ -107,12 +107,12 @@ Method & Sensor & ATE (m) & Max. (m) & RPE (m) & RPE (\textdegree) & $s$ & Cov. 
 
 \section{Results and Discussion}
 \subsection{Trajectories}
-RTAB-Map tracks all 1708 images (median of \vInlier{} inliers) and needs \vZeit\,s on the CPU for a 57\,s recording, so it narrowly misses real time. The ATE is \vAteRtab\,m, or \vProzRtab\% of the path length (\tab{tab:main}). The trajectory has the correct shape but is too small (\fig{fig:traj}, $s=\vSkalaRtab$). Without the scale error, \vAteSimRtab\,m would remain. DROID-SLAM shows the same effect with the same depth images ($s=\vSkalaDroid$), whereas wheel odometry does not (\vSkalaRad). This points to the shared sensor as the cause.
+RTAB-Map tracks all 1708 images (median of \vInlier{} inliers) and needs \vZeit\,s on the CPU for a 57\,s recording, so it narrowly misses real time. The ATE is \vAteRtab\,m, or \vProzRtab\% of the path length (\tab{tab:main}). The trajectory has the correct shape but is too small (\fig{fig:traj}, $s=\vSkalaRtab$). Without the scale error, \vAteSimRtab\,m would remain. Wheel odometry does not show this effect ($s=\vSkalaRad$), so the ground truth is not the cause. Whether the method or the sensor is responsible is examined in Section~\ref{sec:cause}.
 
 \subsection{Loop Closure Without Effect}
 Although the robot returns to its starting point, RTAB-Map finds no loop closure. With loop closure disabled, the ATE remains \vStNoLc\,m. At every revisit, the viewing direction differs by at least \vYawMin\textdegree, while the field of view covers only 69\textdegree. On the way back, the camera sees different surfaces, the pose graph \eq{eq:graph} remains a chain, and drift cannot be corrected. A LiDAR with a field of view of up to 270\textdegree~\cite{shi2020openloris}, by contrast, sees parts of the same walls again. Our hypothesis is that ICP and RBPF drift less. \tbd{Check with the results of ALI and STEFAN.}
 
-\subsection{Cause of the Scale Error}
+\subsection{Cause of the Scale Error}\label{sec:cause}
 \begin{figure}[t]
 \centering
 \includegraphics{tiefenfehler}

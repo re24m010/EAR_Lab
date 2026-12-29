@@ -111,10 +111,6 @@ X.~Shi \emph{et~al.}, ``Are we ready for service robots? {The}
 J.~Sturm \emph{et~al.}, ``A benchmark for the evaluation of {RGB-D} {SLAM}
   systems,'' in \emph{Proc. IROS}, 2012, pp. 573--580.
 
-\bibitem{teed2021droid}
-Z.~Teed and J.~Deng, ``{DROID-SLAM}: Deep visual {SLAM} for monocular, stereo,
-  and {RGB-D} cameras,'' in \emph{Proc. NeurIPS}, 2021, arXiv:2108.10869.
-
 \bibitem{teichman2013clams}
 A.~Teichman, S.~Miller, and S.~Thrun, ``Unsupervised intrinsic calibration of
   depth sensors via {SLAM},'' in \emph{Proc. RSS}, 2013.

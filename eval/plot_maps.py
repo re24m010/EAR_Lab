@@ -36,7 +36,6 @@ def main():
     print('== Kartenplots'); paper_style(); gt = load_gt(); gtp = crop_gt(gt, SEQ_T0, SEQ_T1).positions_xyz; lo, H, W = canvas()
     items = [(tx('Referenz (GT-Posen + Tiefe)', 'Reference (GT poses + depth)'), np.load(RESULTS / '_reference/raw/grid.npy'), None, None)]
     for n, meta in methods():
-        if n in TABLE_ONLY: continue
         if (RESULTS / n / 'grid.npy').exists():
             _, s = run_one(RESULTS / n / 'trajectory_full.tum', meta, gt, 'full'); items.append((meta['label'], np.load(RESULTS / n / 'grid.npy'), n, s['est'].positions_xyz))
         elif n != 'odometrie': print(f'  [FEHLT] {meta["label"]}: keine Karte')

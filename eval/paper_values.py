@@ -15,10 +15,10 @@ read = lambda n: pd.read_csv(SUMMARY / n) if (SUMMARY / n).exists() else pd.Data
 def write(name, lines): GEN.mkdir(parents=True, exist_ok=True); (GEN / name).write_text(HEAD + '\n'.join(lines) + '\n', encoding='utf-8'); print(f'  paper/generated/{name}')
 
 
-def rows(have, n_cols, cells, skip=(), table_only=False):
+def rows(have, n_cols, cells, skip=()):
     out = []
     for n, e in EXPECTED.items():
-        if n in skip or (n in TABLE_ONLY and not table_only) or (e.get('extra') and n not in have): continue
+        if n in skip or (e.get('extra') and n not in have): continue
         if e.get('extra') and r'\midrule' not in out: out.append(r'\midrule')
         if n in have: out.append(e['label'] + ' & ' + ' & '.join(cells(n)) + r' \\')
         else: out.append(rf'{e["label"]} & \multicolumn{{{n_cols}}}{{c}}{{\tbd{{INSERT RESULT: {n.split("_")[0].upper()}}}}} \\')
@@ -34,7 +34,7 @@ def main():
         full = [g(F, n, k, d) for k, d in (('ate2d_rmse_m', 2), ('ate2d_max_m', 2), ('rpe_t_rmse_m', 3), ('rpe_r_rmse_deg', 2), ('scale_sim2', 2), ('coverage_pct', 0), ('runtime_s', 0))]
         if n not in F.index and not EXPECTED[n].get('extra'): full = [rf'\multicolumn{{7}}{{c}}{{\tbd{{INSERT RESULT: {n.split("_")[0].upper()}}}}}']
         return [EXPECTED[n]['sensor'], *full, g(S, n, 'ate2d_rmse_m'), g(S, n, 'rpe_t_rmse_m', 3), g(M, n, 'f1'), g(M, n, 'chamfer_m')]
-    write('tab_main.tex', rows(set(F.index) | set(S.index), 12, main_cells, table_only=True))
+    write('tab_main.tex', rows(set(F.index) | set(S.index), 12, main_cells))
     write('tab_detail.tex', rows(set(F.index), 8, lambda n: [g(F, n, k, d) for k, d in (('ate2d_mean_m', 3), ('ate2d_median_m', 3), ('ate2d_std_m', 3), ('ate3d_rmse_m', 3), ('ate2d_rmse_sim2_m', 3), ('z_drift_range_m', 2), ('path_est_m', 1), ('ate2d_rmse_if_gt_is_base_link_m', 3))]))
     write('tab_maps.tex', rows(set(M.index), 7, lambda n: [g(M, n, k) for k in ('iou', 'precision', 'recall', 'f1', 'f1_chance', 'chamfer_m', 'f1_reg')], ('odometrie',)))
     out = []
@@ -46,7 +46,7 @@ def main():
     write('tab_study.tex', out)
     V = {}; A = {q: json.loads((ROOT / f'analysis/output/depth_bias_{q}.json').read_text()) for q in ('cafe1-1', 'cafe1-2')}; rv = json.loads((ROOT / 'analysis/output/revisit_check.json').read_text())
     info = json.loads((RESULTS / 'raffael_rtabmap/run_info_full.json').read_text()); sl = read('slab_sensitivity.csv')
-    for tag, n in (('Rtab', 'raffael_rtabmap'), ('Corr', 'raffael_rtabmap_corr'), ('Droid', 'raffael_droidslam'), ('Rad', 'odometrie'), ('Open', 'sameh_open3d')):
+    for tag, n in (('Rtab', 'raffael_rtabmap'), ('Corr', 'raffael_rtabmap_corr'), ('Rad', 'odometrie'), ('Open', 'sameh_open3d')):
         for T, suf in ((F, ''), (S, 'Kurz')):
             for k, key, d in (('Ate', 'ate2d_rmse_m', 2), ('AteMax', 'ate2d_max_m', 2), ('AteSim', 'ate2d_rmse_sim2_m', 2), ('AteBase', 'ate2d_rmse_if_gt_is_base_link_m', 2), ('Rpe', 'rpe_t_rmse_m', 3), ('RpeR', 'rpe_r_rmse_deg', 2), ('Skala', 'scale_sim2', 2), ('Weg', 'path_est_m', 1), ('Zdrift', 'z_drift_range_m', 2)):
                 V[k + tag + suf] = g(T, n, key, d)
