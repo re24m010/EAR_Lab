@@ -73,11 +73,22 @@ Bei Build-Fehlern: [bekannte Probleme und Lösungen](slam/raffael_rtabmap/README
 # Auswerten: alle Tabellen und Abbildungen (ca. 30 s)
 .venv\Scripts\python eval\run_all.py
 
-# Folien neu erzeugen, überschreibt slides\praesentation.pptx
+# Folien neu erzeugen, überschreibt die .pptx-Dateien in slides\
 .venv\Scripts\python slides\make_media.py
 .venv\Scripts\python slides\build_slides.py
+.venv\Scripts\python slides\build_rtabmap.py
+
+# Visualizer mit Kamerabildern erzeugen (ca. 10 s, braucht den Datensatz)
+.venv\Scripts\python visualizer\build_visualizer.py
 ```
 Mit `eval\run_all.py --paper` wird zusätzlich das PDF gebaut.
+
+## Visualizer
+Spielt die Fahrt ab und zeigt, wie RTAB-Map die 3D-Karte aufbaut. Nach dem Klonen einfach `visualizer\rtabmap_visualizer_ohne_bilder.html` per Doppelklick in Edge oder Chrome öffnen, ohne Installation und ohne Datensatz. Ohne Klon: [Datei öffnen](visualizer/rtabmap_visualizer_ohne_bilder.html), herunterladen und lokal öffnen (GitHub selbst zeigt sie nicht an).
+
+Leertaste: Start/Pause, `1`–`4`: Ansicht, `K`: Originaltiefe/korrigierte Tiefe, `F`: Vollbild, Maus: drehen und zoomen.
+
+Die Kamerabilder fehlen hier wegen der Lizenz des Datensatzes (CC BY-ND 4.0). Die Version mit Bildern erzeugt der Befehl oben.
 
 ## Ergebnisse
 | Lauf | ATE (m) | RPE (m je 1 s) | Maßstab |
@@ -89,4 +100,4 @@ Alle 1708 Bilder verfolgt. Der Weg ist rund 13 % zu kurz, hauptsächlich weil di
 
 ![Trajektorien](figures/folien/trajektorien_full.png)
 
-Mehr dazu: [Paper](paper/main.pdf), [Folien](slides/praesentation.pptx), alle Werte in [results/_summary/](results/_summary/).
+Mehr dazu: [Paper](paper/main.pdf), [Folien](slides/praesentation.pptx), [Folien nur zu RTAB-Map (Entwurf)](slides/praesentation_rtabmap.pptx), alle Werte in [results/_summary/](results/_summary/).

@@ -39,7 +39,7 @@ Der volle Lauf braucht auf einem Ryzen 7 7800X3D 69 s (40 ms je Bild) ohne GPU.
 | vcpkg-Bootstrap findet `powershell.exe` nicht | Pfad nur für den Build-Prozess ergänzt |
 | `psapi.lib` nicht gefunden | MSVC-Umgebung über `VsDevCmd.bat` laden, direkt gegen `Psapi.lib` linken |
 | CMake lehnt den Export der vcpkg-Pfade ab | `INSTALL_INTERFACE` der Abhängigkeiten entfernt |
-| Werkzeug kennt nur TUM/EuRoC-Kalibrierungen | OpenLORIS-Intrinsik, `--max_frames`, `--openloris_local_transform` ergänzt |
+| Werkzeug kennt nur TUM- und Bonn-Kalibrierungen | OpenLORIS-Intrinsik, `--max_frames`, `--openloris_local_transform` ergänzt |
 | Absturz `0xC00000FD` beim Graph-Export mit über 1000 Knoten | Windows reserviert 1 MB Stack (Linux 8 MB); Kopie der EXE mit 64 MB Stack-Reserve |
 | Exportierte Posen gedreht | `rgbd_dataset` schreibt Format 1 in Kamerakonvention; Drehung wird exakt zurückgerechnet |
 | Konsolenlog endet vor dem letzten Bild | Kennzahlen kommen aus der Datenbank |

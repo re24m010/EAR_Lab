@@ -3,7 +3,7 @@
 Was wurde in welcher Reihenfolge gemacht, was ging schief, und wie wurde es gelöst. Entscheidungen stehen ausführlich in [METHODENWAHL.md](METHODENWAHL.md), Annahmen in [ANNAHMEN.md](ANNAHMEN.md).
 
 ## 1. RTAB-Map unter Windows zum Laufen bringen (bis 13.12.2026)
-Ziel war ein nativer Lauf ohne ROS mit dem Kommandozeilenwerkzeug `rgbd_dataset`. Es kennt nur TUM- und EuRoC-Daten und wurde für OpenLORIS erweitert (Intrinsik, Extrinsik, Bildanzahl).
+Ziel war ein nativer Lauf ohne ROS mit dem Kommandozeilenwerkzeug `rgbd_dataset`. Es kennt nur TUM- und Bonn-Daten und wurde für OpenLORIS erweitert (Intrinsik, Extrinsik, Bildanzahl).
 
 | Problem | Ursache | Lösung |
 |---|---|---|

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RTAB-Map: Karte im Aufbau</title>
+<style>
+:root{--ink:#0e252d;--panel:#14323cE8;--line:#2f525d;--text:#eef6f6;--mute:#a9c3c8;--teal:#5cc9cb;--orange:#ff8a3d;--gt:#d3dee0}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--ink);color:var(--text);font:16px/1.4 Calibri,"Segoe UI",Arial,sans-serif;overflow:hidden}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}#gl:active{cursor:grabbing}
+.p{position:fixed;background:var(--panel);border-radius:10px;padding:12px 14px}
+#left{left:16px;top:16px;width:372px}h1{font-size:22px;line-height:1.2;margin:0 0 10px}.cap{color:var(--mute);font-size:14px;margin:6px 0 0}
+#img,#map{display:block;width:100%;border-radius:6px;background:#0a1b21}#map{image-rendering:pixelated}
+#right{right:16px;top:16px;width:372px}dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:12px 0 0}dt{color:var(--mute)}dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+#bar{left:16px;right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+button,select{font:inherit;color:var(--text);background:#1f444f;border:1px solid var(--line);border-radius:7px;padding:7px 12px;cursor:pointer}button:hover{background:#2a5661}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}button[aria-pressed=true]{background:var(--teal);color:#06262b;border-color:var(--teal);font-weight:700}
+#play{min-width:104px;background:var(--orange);border-color:var(--orange);color:#2a1200;font-weight:700}#seek{flex:1 1 260px;accent-color:var(--orange);height:24px}
+.g{display:flex;gap:6px;align-items:center}.g>span{color:var(--mute);font-size:14px;margin-right:2px}#time{font-variant-numeric:tabular-nums;min-width:112px;text-align:right}
+.key{display:flex;gap:16px;margin-top:10px;font-size:14px}.key i{display:inline-block;width:20px;height:5px;border-radius:3px;margin-right:6px;vertical-align:middle}
+#msg{position:fixed;inset:0;display:grid;place-items:center;font-size:20px;text-align:center;padding:24px;background:var(--ink);z-index:5}
+body.clean .p{display:none}@media(max-width:1000px){#left,#right{width:250px}h1{font-size:17px}}@media(max-width:640px){#right{display:none}#left{width:200px}}
+@media(max-height:560px){.cap,.key{display:none}#left{width:240px}#right{width:240px}}
+</style></head><body>
+<canvas id="gl" aria-label="3D-Karte von RTAB-Map im Aufbau"></canvas>
+<section class="p" id="left"><h1>RTAB-Map baut die Karte auf</h1><canvas id="img" width="480" height="272" aria-label="Kamerabild des Roboters"></canvas><p class="cap" id="src">Kamerabild: OpenLORIS-Scene, cafe1-1 (Shi et al., 2020)</p></section>
+<section class="p" id="right"><canvas id="map" aria-label="2D-Karte in 1 m Höhe"></canvas><p class="cap">2D-Karte: Schnitt in 1 m Höhe, 5-cm-Zellen</p>
+<dl><dt>Bild</dt><dd id="s1"></dd><dt>Kartenpunkte</dt><dd id="s2"></dd><dt>Passende Merkmale</dt><dd id="s3"></dd><dt>Abstand zur Ground Truth</dt><dd id="s4"></dd><dt>ATE der ganzen Fahrt</dt><dd id="s5"></dd></dl>
+<div class="key"><span><i style="background:var(--orange)"></i>RTAB-Map</span><span><i style="background:var(--gt)"></i>Ground Truth</span></div></section>
+<section class="p" id="bar"><button id="play">Start</button><input id="seek" type="range" min="0" step="0.01" value="0" aria-label="Zeitpunkt der Fahrt"><span id="time"></span>
+<div class="g"><span>Tempo</span><select id="speed" aria-label="Tempo"><option value="0.5">0,5×</option><option value="1" selected>1× (Echtzeit)</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></div>
+<div class="g" id="views"><span>Ansicht</span></div><div class="g" id="runs"><span>Tiefe</span></div></section>
+<div id="msg">Karte wird geladen …</div>
+<script id="data" type="text/plain">/*DATA*/</script>
+<script>
+const H=/*HEAD*/;
+const $=i=>document.getElementById(i),fail=t=>{$('msg').style.display='grid';$('msg').textContent=t};
+setTimeout(()=>{try{main()}catch(e){fail('Fehler: '+e.message);throw e}},30);
+function main(){
+const s=atob($('data').textContent),B=new Uint8Array(s.length);for(let i=0;i<s.length;i++)B[i]=s.charCodeAt(i);$('data').remove();
+const F=a=>new Float32Array(B.buffer,a[0],a[1]),U32=a=>new Uint32Array(B.buffer,a[0],a[1]),U16=a=>new Uint16Array(B.buffer,a[0],a[1]),U8=a=>new Uint8Array(B.buffer,a[0],a[1]);
+const N=H.frames,TT=F(H.t),END=TT[N-1],R=H.runs.map(r=>({...r,pos:U16(r.pos),col:U8(r.col),cnt:U32(r.cnt),cam:F(r.cam),est:F(r.est),gt:F(r.gt),err:F(r.err),inl:F(r.inl)}));
+const de=(v,d)=>v.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const cv=$('gl'),gl=cv.getContext('webgl2',{antialias:true});if(!gl)return fail('Dieser Browser unterstützt kein WebGL 2. Bitte in Chrome oder Edge öffnen.');
+// ---------- Shader
+function prog(v,f){const p=gl.createProgram();for(const[t,c]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,'#version 300 es\nprecision highp float;\n'+c);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return new Proxy({p},{get:(o,k)=>k=='p'?p:(o[k]??=gl.getUniformLocation(p,k))})}
+const PP=prog(`layout(location=0)in vec3 a;layout(location=1)in vec3 c;uniform mat4 M;uniform vec3 lo,hi;uniform float px,n0,n1,top;out vec3 v;
+void main(){vec3 p=mix(lo,hi,a);gl_Position=p.z>top?vec4(2.,2.,2.,1.):M*vec4(p,1.);gl_PointSize=clamp(px*.034/gl_Position.w,2.,30.);float g=clamp((float(gl_VertexID)-n0)/max(n1-n0,1.),0.,1.);v=mix(pow(c,vec3(.8))*1.08,vec3(.45,1.,.95),g*.6);}`,`in vec3 v;out vec4 o;void main(){vec2 d=gl_PointCoord-.5;if(dot(d,d)>.25)discard;o=vec4(v,1.);}`);
+const LP=prog(`layout(location=0)in vec3 a;layout(location=1)in vec3 b;uniform mat4 M;uniform vec2 vp;uniform float w;
+void main(){vec4 A=M*vec4(a,1.),Z=M*vec4(b,1.);const float e=.05;if(A.w<e&&Z.w<e){gl_Position=vec4(2.,2.,2.,1.);return;}if(A.w<e)A=mix(A,Z,(e-A.w)/(Z.w-A.w));if(Z.w<e)Z=mix(Z,A,(e-Z.w)/(A.w-Z.w));
+int i=gl_VertexID;float t=(i==1||i==2||i==4)?1.:0.,s=(i==2||i==4||i==5)?1.:-1.;vec2 pa=A.xy/A.w*vp,pb=Z.xy/Z.w*vp,d=pb-pa;d=length(d)<1e-4?vec2(1.,0.):normalize(d);vec4 q=mix(A,Z,t);vec2 o=(vec2(-d.y,d.x)*s+d*(t*2.-1.)*.5)*w/vp;gl_Position=q+vec4(o*q.w,0.,0.);}`,`uniform vec3 col;out vec4 o;void main(){o=vec4(col,1.);}`);
+const buf=(d,u=gl.STATIC_DRAW)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,u);return b};
+const lineVao=b=>{const a=gl.createVertexArray();gl.bindVertexArray(a);gl.bindBuffer(gl.ARRAY_BUFFER,b);for(const i of[0,1]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,12,i*12);gl.vertexAttribDivisor(i,1)}gl.bindVertexArray(null);return a};
+const path=xy=>{const o=new Float32Array(3*(N+1));for(let i=0;i<=N;i++){const k=Math.min(i,N-1);o[3*i]=xy[2*k];o[3*i+1]=xy[2*k+1];o[3*i+2]=.05}return lineVao(buf(o))};
+for(const r of R){r.vao=gl.createVertexArray();gl.bindVertexArray(r.vao);buf(r.pos);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.UNSIGNED_SHORT,true,0,0);buf(r.col);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.UNSIGNED_BYTE,true,0,0);gl.bindVertexArray(null);r.pe=path(r.est);r.pg=path(r.gt)}
+const dyn=buf(new Float32Array(400),gl.DYNAMIC_DRAW),dv=gl.createVertexArray();gl.bindVertexArray(dv);gl.bindBuffer(gl.ARRAY_BUFFER,dyn);for(const i of[0,1]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,24,i*12);gl.vertexAttribDivisor(i,1)}gl.bindVertexArray(null);
+// ---------- Mathematik
+const mul=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)o[4*c+r]+=a[4*k+r]*b[4*c+k];return o};
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],norm=a=>{const l=Math.hypot(...a);return a.map(v=>v/l)},lerp=(a,b,t)=>a+(b-a)*t;
+const persp=(f,as,n,z)=>new Float32Array([f/as,0,0,0,0,f,0,0,0,0,(z+n)/(n-z),-1,0,0,2*z*n/(n-z),0]);
+const look=(e,x,y,z)=>new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,e),-dot(y,e),-dot(z,e),1]);
+const axes=q=>{const[x,y,z,w]=q;return[[1-2*(y*y+z*z),2*(x*y+z*w),2*(x*z-y*w)],[2*(x*y-z*w),1-2*(x*x+z*z),2*(y*z+x*w)],[2*(x*z+y*w),2*(y*z-x*w),1-2*(x*x+y*y)]]};
+// ---------- Zustand
+let yawT=-1,run=0,t=0,play=false,view='over',last=0,dirty=true;const mid=[26.4,19.6,.7],cam={yaw:-1.5708,pitch:.95,dist:15,at:[...mid]};let goal={...cam,at:[...mid]};
+const VIEWS={over:'Übersicht',follow:'Folgen',eye:'Kamera',top:'Von oben'};
+const frameAt=t=>{let a=0,b=N-1;while(a<b){const m=(a+b+1)>>1;TT[m]<=t?a=m:b=m-1}return a};
+function pose(r,t){const i=frameAt(t),j=Math.min(i+1,N-1),f=j>i?Math.min(1,(t-TT[i])/(TT[j]-TT[i])):0,g=(a,n,k)=>lerp(a[n*i+k],a[n*j+k],f),p=[0,1,2].map(k=>g(r.cam,7,k));let q=[3,4,5,6].map(k=>r.cam[7*i+k]),q2=[3,4,5,6].map(k=>r.cam[7*j+k]);if(q[0]*q2[0]+q[1]*q2[1]+q[2]*q2[2]+q[3]*q2[3]<0)q2=q2.map(v=>-v);
+ q=q.map((v,k)=>lerp(v,q2[k],f));const l=Math.hypot(...q);return{i,p,ax:axes(q.map(v=>v/l)),e:[g(r.est,2,0),g(r.est,2,1)],g:[g(r.gt,2,0),g(r.gt,2,1)]}}
+function setView(v){view=v;const w=innerWidth/innerHeight;if(v=='over')goal={yaw:-1.5708,pitch:.95,dist:Math.max(11.2,20/w),at:[...mid]};if(v=='top')goal={yaw:-1.5708,pitch:1.5607,dist:Math.max(11.5,20.5/w),at:[26.4,19.4,0]};if(v=='follow'){goal.pitch=.5;goal.dist=4.6;yawT=-1}for(const b of $('views').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v==v);dirty=true}
+function setRun(k){run=k;resetGrid();for(const b of $('runs').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.k==k);dirty=true}
+function setPlay(p){if(p&&t>=END)t=0;play=p;$('play').textContent=p?'Pause':t>=END?'Von vorne':t>0?'Weiter':'Start';dirty=true}
+for(const[k,l]of Object.entries(VIEWS)){const b=document.createElement('button');b.textContent=l;b.dataset.v=k;b.onclick=()=>setView(k);$('views').append(b)}
+R.forEach((r,k)=>{const b=document.createElement('button');b.textContent=r.label;b.dataset.k=k;b.onclick=()=>setRun(k);$('runs').append(b)});
+$('seek').max=END;$('seek').oninput=e=>{t=+e.target.value;if(!play)setPlay(false);dirty=true};$('play').onclick=()=>setPlay(!play);
+addEventListener('keydown',e=>{if(e.target.tagName=='SELECT'||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;if(k==' '){e.preventDefault();setPlay(!play)}else if(k=='ArrowRight'||k=='ArrowLeft'){e.preventDefault();t=Math.min(END,Math.max(0,t+(k=='ArrowRight'?2:-2)));if(!play)setPlay(false);dirty=true}else if('1234'.includes(k))setView(Object.keys(VIEWS)[k-1]);else if(k=='k'||k=='K')setRun(1-run);else if(k=='h'||k=='H'){document.body.classList.toggle('clean')}else if(k=='f'||k=='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+document.querySelectorAll('button').forEach(b=>b.addEventListener('keydown',e=>{if(e.key==' ')e.preventDefault()}));document.querySelectorAll('button').forEach(b=>b.addEventListener('keyup',e=>{if(e.key==' ')e.preventDefault()}));
+const pt=new Map();let pinch=0;cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);pinch=0};cv.onpointerup=cv.onpointercancel=e=>{pt.delete(e.pointerId);pinch=0};
+const free=()=>{if(view=='eye')setView('follow');else if(view=='over'||view=='top'){view='free';for(const b of $('views').querySelectorAll('button'))b.setAttribute('aria-pressed',false)}};
+cv.onpointermove=e=>{const o=pt.get(e.pointerId);if(!o)return;const dx=e.clientX-o[0],dy=e.clientY-o[1];pt.set(e.pointerId,[e.clientX,e.clientY]);if(Math.abs(dx)+Math.abs(dy)<1)return;free();if(pt.size==2){const[a,b]=[...pt.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)goal.dist=Math.min(40,Math.max(1,goal.dist*pinch/d));pinch=d}
+ else if((e.buttons&2)||e.shiftKey){const s=goal.dist/innerHeight,c=Math.cos(goal.yaw),n=Math.sin(goal.yaw);goal.at[0]+=(n*dx-c*dy)*s;goal.at[1]+=(-c*dx-n*dy)*s}else{goal.yaw-=dx*.006;goal.pitch=Math.min(1.56,Math.max(.03,goal.pitch+dy*.006))}cam.yaw=goal.yaw;cam.pitch=goal.pitch;dirty=true};
+cv.oncontextmenu=e=>e.preventDefault();cv.addEventListener('wheel',e=>{e.preventDefault();free();goal.dist=Math.min(40,Math.max(1,goal.dist*Math.exp(e.deltaY*.001)));dirty=true},{passive:false});
+// ---------- Kamerabild
+const iL=U32(H.imgLen),iB=U8(H.img),iO=new Uint32Array(iL.length+1);iL.forEach((l,i)=>iO[i+1]=iO[i]+l);const ic=$('img').getContext('2d');let want=-1,shown=-1,busy=false;
+if(!iL.length){$('img').remove();$('src').textContent='Aufnahme: OpenLORIS-Scene, cafe1-1 (Shi et al., 2020)'}
+async function image(k){if(!iL.length)return;want=k;if(busy||want==shown)return;busy=true;while(want!=shown){const w=want,b=await createImageBitmap(new Blob([iB.subarray(iO[w],iO[w+1])],{type:'image/jpeg'}));ic.drawImage(b,0,0);b.close();shown=w}busy=false}
+// ---------- 2D-Karte: gleiche Regeln wie eval/cloud_to_grid.py
+const[gx,gy,GW,GH,GR]=H.canvas,X0=Math.round((17.8-gx)/GR),Y0=Math.round((15.4-gy)/GR),MW=348,MH=178,mc=$('map');mc.width=MW;mc.height=MH;const mx=mc.getContext('2d'),occ=new Uint16Array(GW*GH),fre=new Uint8Array(GW*GH),im=mx.createImageData(MW,MH);let done=0;
+function resetGrid(){occ.fill(0);fre.fill(0);done=0;for(let i=0;i<MW*MH;i++)im.data.set([56,84,94,255],4*i)}
+function grid(r,n){if(n<done)resetGrid();const[h,th,mp,fl]=H.slice,S=k=>(H.hi[k]-H.lo[k])/65535,sx=S(0),sy=S(1),sz=S(2);for(let i=done;i<n;i++){const z=H.lo[2]+r.pos[3*i+2]*sz,s=Math.abs(z-h)<=th/2,f=Math.abs(z)<=fl;if(!s&&!f)continue;const x=Math.floor((H.lo[0]+r.pos[3*i]*sx-gx)/GR),y=Math.floor((H.lo[1]+r.pos[3*i+1]*sy-gy)/GR);if(x<0||y<0||x>=GW||y>=GH)continue;const c=y*GW+x;if(s)occ[c]++;else fre[c]=1;const u=x-X0,v=MH-1-(y-Y0);if(u>=0&&v>=0&&u<MW&&v<MH)im.data.set(occ[c]>=mp?[10,20,24,255]:fre[c]?[244,248,248,255]:[56,84,94,255],4*(v*MW+u))}done=n}
+function drawMap(r,q,n){grid(r,n);mx.putImageData(im,0,0);const m=(x,y)=>[(x-gx)/GR-X0,MH-((y-gy)/GR-Y0)];for(const[a,c,w,e]of[[r.gt,'#8fa3a8',4,q.g],[r.est,'#e06a10',2,q.e]]){mx.strokeStyle=c;mx.lineWidth=w;mx.lineJoin='round';mx.beginPath();for(let i=0;i<=q.i;i+=4)mx.lineTo(...m(a[2*i],a[2*i+1]));mx.lineTo(...m(...e));mx.stroke()}mx.fillStyle='#e06a10';mx.beginPath();mx.arc(...m(...q.e),4,0,7);mx.fill()}
+// ---------- Zeichnen
+let lastI=-1,lastR=-1;
+function draw(now){requestAnimationFrame(draw);const dt=Math.min(.1,(now-last)/1000||0);last=now;if(play){t+=dt*$('speed').value;if(t>=END){t=END;setPlay(false)}dirty=true}
+ const r=R[run],q=pose(r,t);if(view=='follow'){goal.at=[q.p[0]+q.ax[2][0]*.8,q.p[1]+q.ax[2][1]*.8,.8];if(!pt.size&&t!=yawT){yawT=t;goal.yaw=Math.atan2(-q.ax[2][1],-q.ax[2][0])}}
+ let mv=0;const k=1-Math.exp(-dt*(view=='follow'?2.2:5));for(const a of['yaw','pitch','dist']){let d=goal[a]-cam[a];if(a=='yaw')d=Math.atan2(Math.sin(d),Math.cos(d));cam[a]+=d*k;mv+=Math.abs(d)}for(let i=0;i<3;i++){const d=goal.at[i]-cam.at[i];cam.at[i]+=d*k;mv+=Math.abs(d)}
+ const dpr=Math.min(2,devicePixelRatio||1),W=Math.round(innerWidth*dpr),Hh=Math.round(innerHeight*dpr);if(cv.width!=W||cv.height!=Hh){cv.width=W;cv.height=Hh;dirty=true}if(!dirty&&mv<1e-3)return;dirty=false;
+ let f=1.9,V;if(view=='eye'){const[x,y,z]=q.ax;f=2*H.K[1]/480*.8;V=look(q.p,x,y.map(v=>-v),z.map(v=>-v))}else{const c=Math.cos(cam.pitch),z=[Math.cos(cam.yaw)*c,Math.sin(cam.yaw)*c,Math.sin(cam.pitch)],e=cam.at.map((v,i)=>v+z[i]*cam.dist),x=norm(cross([0,0,1],z));V=look(e,x,cross(z,x),z)}
+ const M=mul(persp(f,W/Hh,.05,80),V);gl.viewport(0,0,W,Hh);gl.clearColor(.055,.145,.176,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);const n=r.cnt[q.i],n0=r.cnt[Math.max(0,q.i-20)];
+ gl.useProgram(PP.p);gl.uniformMatrix4fv(PP.M,false,M);gl.uniform3fv(PP.lo,H.lo);gl.uniform3fv(PP.hi,H.hi);gl.uniform1f(PP.px,f*Hh/2);gl.uniform1f(PP.n0,play?n0:n);gl.uniform1f(PP.n1,play?n:n+1);gl.uniform1f(PP.top,view=='eye'?9:2.1);gl.bindVertexArray(r.vao);gl.drawArrays(gl.POINTS,0,n);
+ gl.disable(gl.DEPTH_TEST);gl.useProgram(LP.p);gl.uniformMatrix4fv(LP.M,false,M);gl.uniform2f(LP.vp,W,Hh);const L=(vao,m,c,w)=>{gl.uniform3fv(LP.col,c);gl.uniform1f(LP.w,w*dpr*2);gl.bindVertexArray(vao);gl.drawArraysInstanced(gl.TRIANGLES,0,6,m)};
+ const OR=[1,.54,.24],GT=[.83,.87,.88];if(view!='eye'){L(r.pg,q.i,GT,3.5);L(r.pe,q.i,OR,2);
+  const D=[],ln=(a,b)=>D.push(...a,...b),[x,y,z]=q.ax,c=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>q.p.map((v,i)=>v+.75*(z[i]+a*.69*x[i]+b*.39*y[i])));for(let i=0;i<4;i++){ln(q.p,c[i]);ln(c[i],c[(i+1)%4])}ln(q.p,[q.e[0],q.e[1],.05]);const m1=D.length/6;
+  const ring=(o,rad)=>{for(let i=0;i<20;i++){const a=i*Math.PI/10,b=a+Math.PI/10;ln([o[0]+rad*Math.cos(a),o[1]+rad*Math.sin(a),.05],[o[0]+rad*Math.cos(b),o[1]+rad*Math.sin(b),.05])}};ring(q.e,.22);const m2=D.length/6;
+  gl.bindBuffer(gl.ARRAY_BUFFER,dyn);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(D),gl.DYNAMIC_DRAW);L(dv,m2,OR,1.6);
+  const G=D.length=0;ring(q.g,.22);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(D),gl.DYNAMIC_DRAW);L(dv,20,GT,1.6)}
+ if(q.i!=lastI||run!=lastR){lastI=q.i;lastR=run;image(Math.min(iL.length-1,Math.floor(q.i/H.imgStep)));$('s1').textContent=`${q.i+1} von ${N}`;$('s2').textContent=de(n,0);$('s3').textContent=r.inl[q.i]?de(r.inl[q.i],0):'–';$('s4').textContent=de(r.err[q.i],2)+' m';$('s5').textContent=de(r.ate,2)+' m'}
+ drawMap(r,q,n);$('seek').value=t;$('time').textContent=`${de(t,1)} / ${de(END,1)} s`}
+resetGrid();setRun(0);setView('over');cam.dist=goal.dist;setPlay(false);$('msg').style.display='none';requestAnimationFrame(draw);
+window.viz={seek:v=>{t=Math.min(END,v);dirty=true},setView,setRun,setPlay,grid:()=>{grid(R[run],R[run].cnt[frameAt(t)]);return{occ:Array.from(occ),fre:Array.from(fre)}},END,state:()=>({t,run,view,n:R[run].cnt[frameAt(t)]})};
+}
+</script></body></html>
