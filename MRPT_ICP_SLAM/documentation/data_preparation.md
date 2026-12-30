@@ -5,11 +5,6 @@ Stand: 09.10.2026. Alle Zahlen stammen aus `results/checks/data_checks.json` bzw
 In diesem Dokument werden **Beobachtungen** (direkt gemessen) und **Schlussfolgerungen**
 (Interpretation, ggf. mit Literaturbezug) ausdrücklich getrennt.
 
-> **Hinweis (öffentliches Gruppen-Repository):** Wegen der Datensatzlizenz CC BY-ND 4.0 sind `results/data/*`,
-> `results/checks/revisit.npz` und die in Abschnitt 10 genannten Abbildungen (`plots/`) hier **nicht enthalten**. Sie werden
-> lokal mit `src/extract_data.py`, `src/check_data.py` und `src/plot_data.py` aus der Originaldatei erzeugt.
-> Enthalten ist der aggregierte Prüfbericht `results/checks/data_checks.json` / `.md`.
-
 ## 1. Eingangsdaten und Provenienz
 
 | Eigenschaft | Wert |

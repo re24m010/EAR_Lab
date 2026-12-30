@@ -1,0 +1,344 @@
+{
+  "A_unsere_gegen_original": [
+    {
+      "bereich": "Trajektorie full",
+      "kennzahl": "poses",
+      "unsere": 2277,
+      "original": 2277.0
+    },
+    {
+      "bereich": "Trajektorie full",
+      "kennzahl": "poses_matched",
+      "unsere": 2277,
+      "original": 2277.0
+    },
+    {
+      "bereich": "Trajektorie full",
+      "kennzahl": "ate2d_rmse_m",
+      "unsere": 0.06280809715323914,
+      "original": 0.0628081
+    },
+    {
+      "bereich": "Trajektorie full",
+      "kennzahl": "ate2d_mean_m",
+      "unsere": 0.05531278150129932,
+      "original": 0.0553128
+    },
+    {
+      "bereich": "Trajektorie full",
+      "kennzahl": "ate2d_median_m",
+      "unsere": 0.05522386308355208,
+      "original": 0.0552239
+    },
+    {
+      "bereich": "Trajektorie full",
+      "kennzahl": "ate2d_std_m",
+      "unsere": 0.029754886499535595,
+      "original": 0.0297549
+    },
+    {
+      "bereich": "Trajektorie full",
+      "kennzahl": "ate2d_max_m",
+      "unsere": 0.16490162014949492,
+      "original": 0.164902
+    },
+    {
+      "bereich": "Trajektorie full",
+      "kennzahl": "rpe_pairs",
+      "unsere": 2236,
+      "original": 2236.0
+    },
+    {
+      "bereich": "Trajektorie full",
+      "kennzahl": "rpe_t_rmse_m",
+      "unsere": 0.0339098399431717,
+      "original": 0.0339098
+    },
+    {
+      "bereich": "Trajektorie full",
+      "kennzahl": "rpe_t_median_m",
+      "unsere": 0.02185928762517264,
+      "original": 0.0218593
+    },
+    {
+      "bereich": "Trajektorie full",
+      "kennzahl": "rpe_r_rmse_deg",
+      "unsere": 0.5647977677295314,
+      "original": 0.564798
+    },
+    {
+      "bereich": "Trajektorie full",
+      "kennzahl": "rpe_r_median_deg",
+      "unsere": 0.2798495292469123,
+      "original": 0.27985
+    },
+    {
+      "bereich": "Trajektorie full",
+      "kennzahl": "scale_sim2",
+      "unsere": 0.9936555619158942,
+      "original": 0.993656
+    },
+    {
+      "bereich": "Trajektorie full",
+      "kennzahl": "coverage_pct",
+      "unsere": 100.0,
+      "original": 100.0
+    },
+    {
+      "bereich": "Trajektorie full",
+      "kennzahl": "path_est_m",
+      "unsere": 26.6950006463096,
+      "original": 26.695
+    },
+    {
+      "bereich": "Trajektorie full",
+      "kennzahl": "path_gt_m",
+      "unsere": 26.829188363799474,
+      "original": 26.8292
+    },
+    {
+      "bereich": "Trajektorie full",
+      "kennzahl": "ate2d_rmse_if_gt_is_base_link_m",
+      "unsere": 0.2075773882374021,
+      "original": 0.207577
+    },
+    {
+      "bereich": "Trajektorie 300",
+      "kennzahl": "poses",
+      "unsere": 399,
+      "original": 399.0
+    },
+    {
+      "bereich": "Trajektorie 300",
+      "kennzahl": "poses_matched",
+      "unsere": 399,
+      "original": 399.0
+    },
+    {
+      "bereich": "Trajektorie 300",
+      "kennzahl": "ate2d_rmse_m",
+      "unsere": 0.016752708629225285,
+      "original": 0.0167527
+    },
+    {
+      "bereich": "Trajektorie 300",
+      "kennzahl": "ate2d_mean_m",
+      "unsere": 0.01420038410558174,
+      "original": 0.0142004
+    },
+    {
+      "bereich": "Trajektorie 300",
+      "kennzahl": "ate2d_median_m",
+      "unsere": 0.011714186271961073,
+      "original": 0.0117142
+    },
+    {
+      "bereich": "Trajektorie 300",
+      "kennzahl": "ate2d_std_m",
+      "unsere": 0.00888832592053536,
+      "original": 0.00888833
+    },
+    {
+      "bereich": "Trajektorie 300",
+      "kennzahl": "ate2d_max_m",
+      "unsere": 0.05407161439564629,
+      "original": 0.0540716
+    },
+    {
+      "bereich": "Trajektorie 300",
+      "kennzahl": "rpe_pairs",
+      "unsere": 358,
+      "original": 358.0
+    },
+    {
+      "bereich": "Trajektorie 300",
+      "kennzahl": "rpe_t_rmse_m",
+      "unsere": 0.02152029739853963,
+      "original": 0.0215203
+    },
+    {
+      "bereich": "Trajektorie 300",
+      "kennzahl": "rpe_t_median_m",
+      "unsere": 0.01380756383085728,
+      "original": 0.0138076
+    },
+    {
+      "bereich": "Trajektorie 300",
+      "kennzahl": "rpe_r_rmse_deg",
+      "unsere": 0.2461347247859425,
+      "original": 0.246135
+    },
+    {
+      "bereich": "Trajektorie 300",
+      "kennzahl": "rpe_r_median_deg",
+      "unsere": 0.15322508069942847,
+      "original": 0.153225
+    },
+    {
+      "bereich": "Trajektorie 300",
+      "kennzahl": "scale_sim2",
+      "unsere": 1.0051233644718018,
+      "original": 1.00512
+    },
+    {
+      "bereich": "Trajektorie 300",
+      "kennzahl": "coverage_pct",
+      "unsere": 100.0,
+      "original": 100.0
+    },
+    {
+      "bereich": "Trajektorie 300",
+      "kennzahl": "path_est_m",
+      "unsere": 3.605637814758654,
+      "original": 3.60564
+    },
+    {
+      "bereich": "Trajektorie 300",
+      "kennzahl": "path_gt_m",
+      "unsere": 3.6750909326055914,
+      "original": 3.67509
+    },
+    {
+      "bereich": "Trajektorie 300",
+      "kennzahl": "ate2d_rmse_if_gt_is_base_link_m",
+      "unsere": 0.05425031208333165,
+      "original": 0.0542503
+    },
+    {
+      "bereich": "Karte raw",
+      "kennzahl": "occupied",
+      "unsere": 1327,
+      "original": 1327.0
+    },
+    {
+      "bereich": "Karte raw",
+      "kennzahl": "occupied_ref",
+      "unsere": 4262,
+      "original": 4262.0
+    },
+    {
+      "bereich": "Karte raw",
+      "kennzahl": "iou",
+      "unsere": 0.08650855365474339,
+      "original": 0.0865086
+    },
+    {
+      "bereich": "Karte raw",
+      "kennzahl": "precision",
+      "unsere": 0.7445365486058779,
+      "original": 0.744537
+    },
+    {
+      "bereich": "Karte raw",
+      "kennzahl": "recall",
+      "unsere": 0.40990145471609574,
+      "original": 0.409901
+    },
+    {
+      "bereich": "Karte raw",
+      "kennzahl": "f1",
+      "unsere": 0.5287189324756381,
+      "original": 0.528719
+    },
+    {
+      "bereich": "Karte raw",
+      "kennzahl": "chamfer_m",
+      "unsere": 0.1264570653438568,
+      "original": 0.126457
+    },
+    {
+      "bereich": "Karte raw",
+      "kennzahl": "f1_chance",
+      "unsere": 0.17544999719694632,
+      "original": 0.17545
+    },
+    {
+      "bereich": "Karte corr",
+      "kennzahl": "occupied",
+      "unsere": 1327,
+      "original": 1327.0
+    },
+    {
+      "bereich": "Karte corr",
+      "kennzahl": "occupied_ref",
+      "unsere": 3861,
+      "original": 3861.0
+    },
+    {
+      "bereich": "Karte corr",
+      "kennzahl": "iou",
+      "unsere": 0.20567046246804555,
+      "original": 0.20567
+    },
+    {
+      "bereich": "Karte corr",
+      "kennzahl": "precision",
+      "unsere": 0.8786737000753579,
+      "original": 0.878674
+    },
+    {
+      "bereich": "Karte corr",
+      "kennzahl": "recall",
+      "unsere": 0.6464646464646465,
+      "original": 0.646465
+    },
+    {
+      "bereich": "Karte corr",
+      "kennzahl": "f1",
+      "unsere": 0.744891745939849,
+      "original": 0.744892
+    },
+    {
+      "bereich": "Karte corr",
+      "kennzahl": "chamfer_m",
+      "unsere": 0.07824474573135376,
+      "original": 0.0782447
+    },
+    {
+      "bereich": "Karte corr",
+      "kennzahl": "f1_chance",
+      "unsere": 0.19589997119697752,
+      "original": 0.1959
+    }
+  ],
+  "A_abweichungen": 0,
+  "A_max_rel": 3.3473334545382942e-06,
+  "B_verglichen": 1036,
+  "B_abweichungen": [],
+  "C_eingangsdaten": {
+    "groundtruth.txt": {
+      "zeilen_paket": 2281,
+      "zeilen_bag": 2281,
+      "max_dt_s": 0.0,
+      "max_dpose": 4.999982650133461e-10
+    },
+    "odom.txt": {
+      "zeilen_paket": 1140,
+      "zeilen_bag": 1140,
+      "max_dt_s": 0.0,
+      "max_dpose": 5.000000413701855e-10
+    }
+  },
+  "nur_original": {
+    "raw": {
+      "iou_reg": 0.108557,
+      "precision_reg": 0.771629,
+      "recall_reg": 0.419287,
+      "f1_reg": 0.543336,
+      "chamfer_m_reg": 0.120692,
+      "reg_dx_m": -0.071653,
+      "reg_dy_m": -0.0360578,
+      "reg_yaw_deg": 0.31808
+    },
+    "corr": {
+      "iou_reg": 0.20726,
+      "precision_reg": 0.885626,
+      "recall_reg": 0.628594,
+      "f1_reg": 0.735295,
+      "chamfer_m_reg": 0.0788185,
+      "reg_dx_m": -0.049984,
+      "reg_dy_m": -8.24641e-05,
+      "reg_yaw_deg": -0.000132689
+    }
+  }
+}

@@ -1,0 +1,38 @@
+% MRPT ICP contributions for the joint paper (raffael branch, paper/main.tex).
+% Each block names the \tbd placeholder or section it belongs to. Citation keys as in references.bib,
+% except mrpt (entry at the end of this file).
+
+% --- Author: Ali Bagheri
+
+% --- Abstract: "One sentence on camera versus LiDAR" (update when Open3D and RBPF are available)
+On the same run, LiDAR-based ICP reaches an ATE of 0.063\,m, compared with 0.530\,m for RTAB-Map with the original depth and 0.151\,m with corrected depth, although the ground truth comes from the same laser and therefore favors the LiDAR methods.
+
+% --- Materials and Methods, Compared Methods: "ALI: version and parameters"
+We use the \texttt{icp-slam} application of MRPT~2.14.12~\cite{mrpt} with its official example configuration and an additional occupancy grid with 5\,cm cells. Wheel odometry provides the initial guess. After every 0.2\,m or 5\textdegree{} of motion, every fifth scan point is aligned to the accumulated point map, and scans are added to the map every 1.2\,m or 45\textdegree. There is no loop closure. The scans recorded in the sequence contain 720 beams at 40\,Hz and cover 180\textdegree{} ($-90$\textdegree{} to $+89.75$\textdegree), not the 270\textdegree{} stated for the sensor in~\cite{shi2020openloris}.
+
+% --- Results, Trajectories (new paragraph)
+MRPT ICP provides a pose for all 2277 processed scans and reaches an ATE of 0.063\,m, about half that of wheel odometry (0.120\,m), and an RPE of 0.034\,m. The largest position error, 0.165\,m, coincides with a jump of 9\,cm within 25\,ms in the ground truth; outside this event it is 0.138\,m. Over the first 300 images, the ATE is 0.017\,m. The scale is nearly correct ($s=0.994$). Three repeated runs were identical, so the method is deterministic. Processing takes 0.2\,ms per scan on average and 8.4\,ms at most, well below the scan interval of 25\,ms. Part of the lead over RTAB-Map must be attributed to the setup: the ground truth was computed from the same laser, and MRPT uses wheel odometry whereas RTAB-Map does not.
+
+% --- Results, Parameter study (appendix or results)
+We varied one ICP parameter at a time. Aligning every 0.05\,m instead of 0.2\,m, or halving the matching threshold to 0.15\,m, doubled the ATE to 0.128\,m, about the level of wheel odometry. The other eight variants, including alignment to the occupancy grid, reached 0.047 to 0.060\,m. These differences are smaller than the reported ground-truth error of 3\,cm~\cite{shi2020openloris}, so we keep the default parameters and do not claim a better setting.
+
+% --- Results, Loop Closure: replaces "Our hypothesis is that ICP and RBPF drift less. \tbd{...}"
+% Please also change "a field of view of up to 270 degrees": the scans in the bag cover only 180 degrees.
+The recorded LiDAR scans cover 180\textdegree. At the median revisit, where the heading differs by 164\textdegree, the fields of view of the two passes therefore overlap by only about 16\textdegree. Nevertheless, 28\% of the 0.25\,m cells hit by the laser are observed again after a gap of at least 10\,s. MRPT ICP can use such cells because it aligns each scan to the accumulated map, although it has no explicit loop closure. Its lower drift is consistent with our hypothesis, but we did not test the cause separately.
+
+% --- Results, Maps: "DISCUSS THE MAPS OF ... ALI"
+Within the area visible to the camera, the MRPT map reaches an F1 of 0.53 against the reference built from the original depth and 0.74 against the reference with corrected depth (chance level 0.18 and 0.20). The higher agreement with the corrected reference comes from a different sensor and thus supports the depth error found in Section~\ref{sec:cause}. It is not fully independent evidence, because the ground-truth poses of the reference also originate from the laser. Rigid re-registration changes F1 only slightly (0.54 and 0.74), so the map is already correctly placed by the trajectory alignment. Recall is limited, as a 2D scan covers a single plane whereas the reference uses a 10\,cm slice.
+
+% --- Limitations (add)
+The ground truth was computed by LiDAR SLAM from the laser of the same robot. It is therefore not an independent reference: errors common to both laser-based estimates remain invisible, and LiDAR methods are favored over visual ones. Its reported accuracy of about 3\,cm also limits the interpretation of small differences. In addition, the reference point is inferred. With the laser as reference point, the ATE of MRPT ICP is 0.063\,m; with the declared robot center, it would be 0.208\,m, still below RTAB-Map (0.586\,m) and RTAB-Map with corrected depth (0.279\,m). Identical repetitions show determinism, not statistical certainty, and runtimes were measured on different computers.
+
+% --- Conclusion: "Conclusion on camera versus LiDAR" (update when Open3D and RBPF are available)
+On this sequence, LiDAR-based ICP was more accurate than RTAB-Map, even with corrected depth. How much of this advantage is due to the sensor, the use of wheel odometry, or the laser-based ground truth cannot be separated with the available data.
+
+% --- references.bib
+% @misc{mrpt,
+%   author = {{MRPT contributors}},
+%   title  = {Mobile Robot Programming Toolkit ({MRPT}), version 2.14.12},
+%   howpublished = {\url{https://github.com/MRPT/mrpt}},
+%   year   = {2025}
+% }

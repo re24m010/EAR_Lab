@@ -27,13 +27,28 @@ dataset/
 # --- Dataset licence CC BY-ND 4.0: no derivative datasets in this PUBLIC repo
 # Whitelist: everything under results/ is ignored except the reviewed
 # aggregate statistics reports. New result files require an explicit decision.
-/results/*
-!/results/checks/
-/results/checks/*
+/results/**
+!/results/**/
 !/results/checks/data_checks.json
 !/results/checks/data_checks.md
+!/results/cafe1-1/checks/data_checks.json
+!/results/cafe1-1/checks/data_checks.md
+!/results/cafe1-1/auswertung_baseline.json
+!/results/cafe1-1/gegenpruefung/vergleich.json
+!/results/cafe1-1/parameterstudie/parameterstudie.json
+!/results/cafe1-1/parameterstudie/parameterstudie.md
+!/results/icp_slam/auswertung_obs2801/auswertung.md
+!/results/icp_slam/compare_obs2801_A_vs_B/comparison.md
 # Figures are regenerated locally with src/plot_data.py (not published for now)
 /plots/
+/praesentation/
+# Visualizer: nur die leere Vorlage; die erzeugte Datei enthaelt Scans und Trajektorien
+/visualizer/*
+!/visualizer/vorlage.html
+/uebergabe/
+*.tum
+*.png
+*.pptx
 # Numpy arrays may contain extracted scans / trajectories
 *.npz
 *.npy

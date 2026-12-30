@@ -1,152 +1,45 @@
-# EAR-LAB-MRPT-ICP-SLAM
+# MRPT ICP-SLAM auf OpenLORIS-Scene
 
-*Evaluation of MRPT ICP-SLAM using 2D LiDAR data from the OpenLORIS-Scene Corridor dataset on Windows.*
+Teilprojekt von Ali Bagheri im EAR-LAB (FH Technikum Wien), Gruppen-Repository `re24m010/EAR_Lab`, Branch `Ali`.
+2D-LiDAR-SLAM mit MRPT 2.14.12, nativ unter Windows 11, ohne ROS und ohne WSL.
 
-Masterlaborprojekt im Modul **Einsatz Autonomer Robotersysteme Lab (EAR-LAB)**, FH Technikum Wien.
-Teilprojekt: Evaluierung von **MRPT ICP-SLAM** mit 2D-LiDAR-Scans der OpenLORIS-Scene-Sequenz **corridor1-3**,
-nativ unter **Windows 11, ohne ROS, Ubuntu oder WSL**.
+## Ergebnis auf cafe1-1 (gemeinsame Sequenz)
 
-Dieser Ordner `MRPT_ICP_SLAM/` ist das Teilprojekt von Ali Bagheri im gemeinsamen Gruppen-Repository
-[`re24m010/EAR_Lab`](https://github.com/re24m010/EAR_Lab), Branch `Ali`.
+| Verfahren | ATE RMSE [m] | RPE je 1 s [m] | Maßstab s |
+|---|---|---|---|
+| **MRPT ICP** | **0,063** | **0,034** | 0,994 |
+| Radodometrie | 0,120 | 0,049 | 1,014 |
+| RTAB-Map (Raffael) | 0,530 | 0,078 | 1,152 |
+| RTAB-Map, Tiefe korrigiert (Raffael) | 0,151 | 0,038 | 1,032 |
 
-> **Hinweis zu den Daten:** Der OpenLORIS-Scene-Datensatz steht unter **CC BY-ND 4.0**. Dieses öffentliche Repository
-> enthält deshalb **keine** Rohdaten und **keine** daraus abgeleiteten Datensätze (extrahierte Scans, Posen, Rawlogs).
-> Sie werden lokal mit den Skripten aus der Originaldatei erzeugt. Siehe [Datensatz-Lizenz](#datensatz-lizenz-und-veröffentlichte-inhalte).
+Methodik: Raffaels gemeinsame Auswertung (Branch `raffael`), SE(2)-Ausrichtung ohne Skalierung, RPE über 1 s, Karten mit 0,05 m.
+Mit der unveränderten Originalsoftware gegengeprüft: [Prüfbericht](documentation/pruefbericht_cafe1-1.md).
 
----
+**Beim Lesen beachten**
 
-## Inhalt
+* **Ground Truth aus demselben Laser:** Sie ist keine unabhängige Referenz und begünstigt LiDAR-Verfahren. Genauigkeit laut Paper rund 3 cm.
+* **Laser-Sichtwinkel 180°:** Die Bag enthält 720 Strahlen von −90° bis +89,75°, nicht die 270° aus dem Datensatzpaper.
+* MRPT nutzt die Radodometrie als Startwert, RTAB-Map nicht.
 
-1. [Projektbeschreibung](#projektbeschreibung)
-2. [Ziele und Aufgabenstellung](#ziele-und-aufgabenstellung)
-3. [Methode: MRPT ICP-SLAM](#methode-mrpt-icp-slam)
-4. [Datensatz: OpenLORIS-Scene corridor1-3](#datensatz-openloris-scene-corridor1-3)
-5. [Datensatz-Lizenz und veröffentlichte Inhalte](#datensatz-lizenz-und-veröffentlichte-inhalte)
-6. [Windows-Entwicklungsumgebung ohne ROS](#windows-entwicklungsumgebung-ohne-ros)
-7. [Projektstatus](#projektstatus)
-8. [Installation](#installation)
-9. [Ausführung](#ausführung)
-10. [Projektstruktur](#projektstruktur)
-11. [Wichtige Befunde der Datenprüfung](#wichtige-befunde-der-datenprüfung)
-12. [Reproduzierbarkeit](#reproduzierbarkeit)
-13. [Bekannte Einschränkungen](#bekannte-einschränkungen)
-14. [Wissenschaftliche Quellen](#wissenschaftliche-quellen)
-
----
-
-## Projektbeschreibung
-
-Eine vierköpfige Gruppe vergleicht mehrere SLAM-Verfahren auf einer gemeinsamen Sequenz des OpenLORIS-Scene-Datensatzes.
-Dieses Repository enthält das Teilprojekt **2D-LiDAR-SLAM mit dem ICP-basierten Kartierungsverfahren der
-Mobile Robot Programming Toolkit (MRPT)**. Die anderen Gruppenmitglieder untersuchen RGB-D-Verfahren (Open3D, RTAB-Map).
-
-Die Implementierung liest die ROS-Bag-Datei ohne ROS-Laufzeitumgebung, prüft die Sensordaten systematisch,
-bereitet sie für MRPT auf und wird die geschätzte Trajektorie und Karte gegen die Ground Truth evaluieren.
-
-## Ziele und Aufgabenstellung
-
-Aufgabenstellung laut Lehrveranstaltung:
-
-1. Mehrere SLAM-Implementierungen untersuchen und evaluieren (hier: MRPT ICP-SLAM).
-2. Einen gemeinsamen Datensatz verwenden (OpenLORIS-Scene, voraussichtlich `corridor1-3`).
-3. Trajektorien und Karten vergleichen.
-4. Eine quantitative und qualitative wissenschaftliche Analyse durchführen.
-5. Methodische Entscheidungen begründen.
-6. Einen dreiseitigen wissenschaftlichen Bericht nach IMRAD-Struktur verfassen.
-
-Geplante Metriken für dieses Teilprojekt:
-
-| Metrik | Zweck |
-|---|---|
-| Absolute Pose Error (APE/ATE), RMSE | globale Genauigkeit der Trajektorie |
-| Relative Pose Error (RPE) | lokale Drift, unabhängig von akkumulierten Fehlern |
-| Laufzeit und Speicherbedarf | Rechenaufwand pro Scan |
-| Tracking-Abdeckung, Ausfälle | Robustheit |
-| Kartenqualität | geometrische Konsistenz der 2D-Belegungskarte |
-
-Zuerst werden die dokumentierten MRPT-Standardparameter verwendet, danach werden ausgewählte ICP-Parameter systematisch variiert.
-
-## Methode: MRPT ICP-SLAM
-
-**Theorie.** Der *Iterative Closest Point*-Algorithmus (Besl & McKay, 1992) schätzt die Starrkörpertransformation zwischen
-zwei Punktmengen. Er wechselt dabei zwischen der Zuordnung nächster Nachbarn und der Lösung des Ausrichtungsproblems in geschlossener Form.
-Für 2D-Laserscans mobiler Roboter wurde das Verfahren u. a. von Martínez et al. (2006) untersucht.
-
-**MRPT-Implementierung.** Die Anwendung `icp-slam` (MRPT 2.14.12) baut inkrementell eine metrische Karte auf
-(`mrpt::slam::CMetricMapBuilderICP`). Jeder neue Scan wird per ICP gegen die bisher aufgebaute Karte ausgerichtet;
-die Odometrie dient als Startschätzung. Scans werden in die Karte eingefügt, sobald sich der Roboter um mehr als
-konfigurierbare Schwellen bewegt hat. Eine explizite Schleifenschluss- bzw. globale Graphoptimierung ist in
-`icp-slam` nicht enthalten. Die konkreten Parameter werden aus der offiziellen Beispielkonfiguration
-`icp-slam_demo_classic.ini` übernommen und hier dokumentiert, sobald sie eingesetzt werden.
-
-**Eigene Ergebnisse.** Es liegen bisher **noch keine ICP-SLAM-Ergebnisse** vor (siehe [Projektstatus](#projektstatus)).
-
-## Datensatz: OpenLORIS-Scene corridor1-3
-
-Quelle: Shi et al. (2020) [1], Download über https://huggingface.co/datasets/shixuesong/openloris-scene
-(Archiv `corridor1-3_5-rosbag.tar`). Die Rohdaten sind **nicht** Teil dieses Repositorys.
-
-Aus der Bag-Datei gemessene Eigenschaften (Details: [documentation/data_preparation.md](documentation/data_preparation.md)):
-
-| Eigenschaft | Wert |
-|---|---|
-| Dauer | 70,0 s, 81 641 Nachrichten, 2,82 GB |
-| 2D-LiDAR `/scan` | Hokuyo UTM-30LX, 40 Hz, **720 Strahlen, −90° bis +89,75°, 0,25° (≈ 180°)**, max. 60 m |
-| Radodometrie `/odom` | 20 Hz, `base_odom → base_link`, ohne Kovarianzen |
-| Ground Truth `/gt` | 40 Hz, `gt_map → base_link`, laserbasiert (Variante von hector_mapping laut Paper) |
-| Extrinsik `/tf_static` | `base_link → laser`: (0,144; −0,096; 0,998) m, Gierwinkel 0,11° |
-| Trajektorie | ca. 71–75 m, Wende mit ca. 10 m Rückfahrt, keine geschlossene Schleife |
-
-Das Paper nennt für den Laser 270° und 1080 Messwerte; in der Bag ist der Scan auf die vorderen 180° beschnitten.
+Details, Karten- und Parameterstudie: [documentation/cafe1-1.md](documentation/cafe1-1.md).
+Frühere Baseline auf corridor1-3: [documentation/ergebnisbericht_baseline.md](documentation/ergebnisbericht_baseline.md).
 
 ## Datensatz-Lizenz und veröffentlichte Inhalte
 
-Die OpenLORIS-Scene-Datensätze werden laut Datensatzseite unter der Lizenz
-[**Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0)**](https://creativecommons.org/licenses/by-nd/4.0/)
-bereitgestellt. Die Nutzung ist erlaubt, **die Weitergabe abgeleiteter Datensätze jedoch nicht** (Anfragen dazu laut
-Datensatzseite an die Autoren). Die Autoren bitten, das zugehörige Paper zu zitieren [1].
+OpenLORIS-Scene steht unter [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/). Dieses öffentliche Repository enthält deshalb
+nur Code, Konfiguration, Dokumentation und aggregierte Kennzahlen.
 
-Für dieses **öffentliche** Repository gilt deshalb:
-
-| Inhalt | Im Repository? | Begründung |
-|---|---|---|
-| Originaldatei `corridor1-3.bag` | nein | Rohdaten; Bezug über die Datensatzseite |
-| `results/data/` (extrahierte Scans, GT-/Odometrie-Posen, TUM-Dateien, Extrinsik) | nein | abgeleiteter Datensatz |
-| `results/checks/revisit.npz` (GT-Trajektorie, Abstandsreihen) | nein | abgeleiteter Datensatz |
-| künftige Rawlogs/CARMEN-Logs | nein | abgeleiteter Datensatz |
-| Abbildungen `plots/` | vorerst nein | werden lokal mit `src/plot_data.py` erzeugt |
-| `results/checks/data_checks.json` / `.md` | ja | aggregierte Kennzahlen (z. B. Raten, Gültigkeitsanteile, 13 Ausreißer-Ereignisse); aus ihnen lassen sich weder Scans noch Trajektorien rekonstruieren |
-| Code, Tests, Konfiguration, Dokumentation | ja | eigene Arbeit; zitiert einzelne Kennwerte des Datensatzes (z. B. Sensor-Extrinsik) zur Beschreibung |
-
-Die `.gitignore` in diesem Ordner setzt das technisch um: Unter `results/` sind nur die beiden geprüften Statistikberichte
-zugelassen (Positivliste); `*.npz`, `*.rawlog`, `*.log`, `dataset/` und `plots/` sind ausgeschlossen.
-
-## Windows-Entwicklungsumgebung ohne ROS
-
-| Komponente | Lösung |
+| Nicht enthalten | Bezug |
 |---|---|
-| ROS-Bag lesen | [`rosbags`](https://gitlab.com/ternaris/rosbags) (reines Python), streamend, read-only |
-| Windows-Inkompatibilität von rosbags 0.11.6 | isolierter Laufzeit-Workaround in `src/rosbags_compat.py` (`PosixPath` → `PurePosixPath`), mit Selbsttest |
-| SLAM | offizieller MRPT-Windows-Build 2.14.12 (lokal unter `tools/MRPT`, nicht versioniert) |
-| Rawlog-Erzeugung | geplant: CARMEN-Textdatei aus Python → offizieller RawLogViewer-Import (`carmen2rawlog.exe` fehlt im Windows-Build) |
-| Auswertung | Python (numpy, pandas, matplotlib) |
+| Bag-Dateien, extrahierte Scans und Posen, Rawlogs | Originaldatei laden, Skripte ausführen |
+| geschätzte Trajektorien, Karten, Abbildungen, Folien, fertiger Visualizer | entstehen lokal mit den Skripten; Weitergabe in der Gruppe intern |
+| Laufprotokolle (`run_meta.json`, Konsolenausgaben) | entstehen beim Lauf |
 
-Die Abweichung von der in der Lehrveranstaltung genannten ROS-Umgebung ist mit dem Lektor abzustimmen.
-
-## Projektstatus
-
-| Phase | Inhalt | Status |
-|---|---|---|
-| A | Bestandsaufnahme, Machbarkeit | abgeschlossen |
-| C.1–C.3 | Datenextraktion, Datenprüfung, Visualisierung | **implementiert und getestet** (17 Tests) |
-| B | MRPT-Installer geprüft (2.14.12, SHA-256 verifiziert), Installation vorbereitet | Installation ausstehend |
-| C.4 | Rawlog-Konvertierung über RawLogViewer-CARMEN-Import | untersucht, noch nicht implementiert |
-| C.5–C.7 | ICP-SLAM-Testlauf (200 Scans), vollständige Sequenz | geplant |
-| D | ATE/RPE, Laufzeit, Kartenqualität, Parameterstudie | geplant |
+Einige Dokumente verweisen auf solche lokalen Dateien.
 
 ## Installation
 
-**Voraussetzungen:** Windows 11, Python 3.12, Git.
+Voraussetzungen: Windows 11, Python 3.12, Git, rund 10 GB freier Speicher.
 
 ```powershell
 git clone --branch Ali https://github.com/re24m010/EAR_Lab.git
@@ -155,95 +48,38 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-**Datensatz:** `corridor1-3_5-rosbag.tar` von der Datensatzseite laden und `corridor1-3.bag` nach
-`MRPT_ICP_SLAM\dataset\` entpacken (der Ordner ist durch `.gitignore` ausgeschlossen).
-Integritätsprüfung:
-
-```powershell
-Get-FileHash dataset\corridor1-3.bag -Algorithm SHA256
-# erwartet: 1D20391F7A21D2B63C399FFA4D0CD11FE2665696891E988561F9C73C1D5732C5
-```
-
-**MRPT (für die SLAM-Phasen):** Installer `mrpt-branch-develop.exe` (MRPT 2.14.12) aus
-https://github.com/MRPT/mrpt/releases/tag/Windows-nightly-builds. Prüfsumme, Installationsoptionen (kein PATH, keine
-Verknüpfungen, ohne Quellcode-Komponenten) und Zielordner `tools\MRPT`: siehe [documentation/mrpt_setup.md](documentation/mrpt_setup.md).
+* **Datensatz:** `rosbag/cafe1-1_2-rosbag.tar` von https://huggingface.co/datasets/shixuesong/openloris-scene laden und `cafe1-1.bag` nach
+  `dataset\` entpacken. SHA-256 der Bag: `8ff8baf39a7a4ed95423a086d68612a61f94e9a8c4b83a5eaedcae13b1351deb`.
+* **MRPT 2.14.12:** nach `tools\MRPT` installieren, siehe [documentation/mrpt_setup.md](documentation/mrpt_setup.md).
 
 ## Ausführung
 
-Aus dem Ordner `MRPT_ICP_SLAM` (PowerShell). Die Schritte erzeugen `results/data/` und `plots/` lokal; beide werden
-wegen der Datensatzlizenz nicht versioniert.
+Alle Befehle für cafe1-1 stehen in [documentation/cafe1-1.md, Abschnitt 7](documentation/cafe1-1.md#7-reproduktion). Tests:
 
 ```powershell
-.\.venv\Scripts\python.exe src\extract_data.py      # Bag -> results/data (ca. 1,5 min, ein Streaming-Durchlauf)
-.\.venv\Scripts\python.exe src\check_data.py        # Prüfungen -> results/checks/data_checks.md
-.\.venv\Scripts\python.exe src\plot_data.py         # Abbildungen -> plots/data_preparation/
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m unittest discover -s tests
 ```
 
-`extract_data.py --skip-hash` überspringt die SHA-256-Berechnung der Bag. Alle Parameter stehen in `config/dataset.json`.
-Ohne Bag-Datei laufen 13 der 17 Tests; die 4 Bag-Integrationstests werden dann übersprungen.
+Ohne Bag-Datei werden die Bag-Integrationstests übersprungen.
 
-## Projektstruktur
+Nach einem vollständigen Lauf zusätzlich möglich:
 
-```
-EAR_Lab/                        gemeinsames Gruppen-Repository
-└── MRPT_ICP_SLAM/              dieses Teilprojekt
-├── config/
-│   └── dataset.json           Pfade, Topics, Frames, Prüfparameter, GT-Frame-Interpretation
-├── src/
-│   ├── rosbags_compat.py      isolierter Windows-Workaround für rosbags 0.11.6
-│   ├── bag_io.py              streamender, read-only ROS1-Bag-Reader
-│   ├── transforms.py          Quaternionen, SE(2), Interpolation, Umeyama-2D
-│   ├── dataset.py             Lader für results/data, statische TF, Scan-Geometrie
-│   ├── project_config.py      Pfade und Konfiguration
-│   ├── extract_data.py        Bag -> results/data
-│   ├── check_data.py          Zeit-, Frame-, Quaternion- und Plausibilitätsprüfungen
-│   └── plot_data.py           Abbildungen
-├── tests/                     unittest (Standardbibliothek)
-├── results/
-│   └── checks/                aggregierte Prüfberichte (data_checks.json, data_checks.md)
-├── documentation/
-│   ├── data_preparation.md    Datenaufbereitung und -prüfung
-│   └── mrpt_setup.md          Installer-Prüfung, Installationsanleitung, Konvertierungsweg
-├── requirements.txt           exakte Python-Paketversionen
-├── .gitignore / .gitattributes
-└── README.md
+| Skript | Ergebnis | braucht außerdem |
+|---|---|---|
+| `src/visualizer_erstellen.py` | `visualizer/cafe1-1_mrpt_icp.html`: animierte Fahrt mit Scans, Kartenaufbau und Bahnen | – |
+| `src/eval_gruppe.py`, `src/cafe_studie.py`, `src/cafe_abbildungen.py` | Kennzahlen und Abbildungen | Klon des Branches `raffael` als `EAR_Lab_raffael` neben diesem Projektordner |
+| `src/cafe_folien.ps1` | deutsche Folien | PowerPoint |
 
-Nur lokal (nicht versioniert): dataset/ (Bag), .venv/, tools/ (MRPT-Installer, -Installation),
-results/data/ und results/checks/*.npz (abgeleitete Datensätze, CC BY-ND), plots/ (lokal erzeugte Abbildungen)
-```
+## Aufbau
 
-## Wichtige Befunde der Datenprüfung
-
-Details, Messwerte und die Trennung von Beobachtung und Schlussfolgerung: [documentation/data_preparation.md](documentation/data_preparation.md).
-
-* **Laserscan:** 720 Strahlen, ≈ 180° Sichtfeld (nicht 270°/1080 wie im Paper).
-* **GT-Frame:** `/gt` ist als `base_link` deklariert. Zwei unabhängige Prüfungen (Kartenschärfe, Odometrie-Kinematik in Kurven)
-  zeigen, dass die Posen dem **Laser-Frame** entsprechen. Einstellbar über `ground_truth.child_frame_interpretation`.
-* **GT-Erzeugung:** Jede GT-Pose trägt den Zeitstempel eines Scans; laut Paper wurde die GT mit einer Variante von hector_mapping
-  aus denselben Laserdaten erzeugt. Das ist eine methodische Abhängigkeit, die bei der Bewertung zu berücksichtigen ist.
-* **Trajektorie:** keine geschlossene Schleife, aber eine Wende mit ca. 10 m Rückfahrt (Revisit bis 0,35 m).
-* **GT-Ausreißer:** 13 physikalisch unplausible Sprünge (bis 18 cm in 25 ms), vor allem auf der Rückfahrt.
-* **Odometrie-Referenz:** Positions-RMSE 1,90 m (Ausrichtung an der Startpose) bzw. 0,22 m (SE(2)-Least-Squares).
-
-## Reproduzierbarkeit
-
-* Die Originaldaten werden nur gelesen; Größe, Änderungszeit und SHA-256 werden vor und nach der Extraktion geprüft.
-* Paketversionen sind fest in `requirements.txt`; die lokal erzeugte `results/data/dataset_info.json` protokolliert
-  Software-Versionen und die SHA-256 der Bag.
-* Zeitstempel werden als ganzzahlige Nanosekunden gespeichert.
-* Ein vollständiger zweiter Durchlauf der Pipeline lieferte bitidentische Ergebnisdateien.
-* `results/**` wird ohne Zeilenende-Konvertierung versioniert (`.gitattributes`), damit Prüfsummen auch nach dem Klonen gelten.
-* Dieser Stand wurde als bereinigter Snapshot aus dem lokalen Entwicklungs-Repository übernommen (Quell-Commit `b803ba3`),
-  ohne dessen Git-Historie, damit keine abgeleiteten Datensätze über die Historie veröffentlicht werden.
-
-## Bekannte Einschränkungen
-
-* rosbags 0.11.6 ist unter Windows nur mit dem Workaround in `src/rosbags_compat.py` lauffähig.
-* Die Höhe von `base_link` über dem Boden ist unbekannt; mögliche Bodentreffer der leicht geneigten Scanebene (≈ 2°) sind nicht verifiziert.
-* Die GT-Frame-Interpretation ist eine datenbasierte Schlussfolgerung und muss in der Gruppe abgestimmt werden.
-* Die GT ist laserbasiert und lokal auf einige Zentimeter (Ausreißer bis ca. 18 cm) unsicher.
-* Die Nutzung von Windows ohne ROS muss vom Lektor bestätigt werden.
+| Ordner | Inhalt |
+|---|---|
+| `src/` | Datenaufbereitung, Rawlog-Writer, Start und Prüfung von `icp-slam`, Auswertung (`cafe_*.py`, `eval_gruppe.py` für cafe1-1) |
+| `config/` | Datensatzpfade und alle `icp-slam`-Konfigurationen |
+| `tests/` | unittest |
+| `visualizer/` | leere Vorlage des Visualizers ohne Daten |
+| `documentation/` | Methodik, Ergebnisse, MRPT-Einrichtung, englische Paper-Texte |
+| `results/` | aggregierte Kennzahlen und Prüfberichte |
 
 ## Wissenschaftliche Quellen
 
@@ -281,7 +117,3 @@ BibTeX für den Datensatz [1]:
   archivePrefix = {arXiv}
 }
 ```
-
----
-
-*Projektstatus und Ergebnisse werden fortlaufend aktualisiert. Es liegen noch keine SLAM-Ergebnisse vor.*

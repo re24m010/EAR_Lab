@@ -1,6 +1,6 @@
 {
   "sequence": "corridor1-3",
-  "config": "D:\\Meine Studium\\Semester_3\\EAR_LAB\\config\\dataset.json",
+  "config": "config\\dataset.json",
   "timing": {
     "scan": {
       "count": 2802,
