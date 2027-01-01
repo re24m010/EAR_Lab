@@ -37,6 +37,16 @@ For Open3D, a repeated run gave an ATE of 0.378\,m instead of 0.370\,m, since RA
 Open3D is an offline method and was run on a different computer than the other methods, so runtimes are not directly comparable.
 ```
 
+## Abstract – ein Satz
+```latex
+Open3D also tracks the entire run and underestimates the distance; the same correction reduces its error by a similar factor.
+```
+
+## Conclusion – Satz zum Ergebnis
+```latex
+The main error lies not in SLAM but in the depth measurement: with corrected depth, the ATE of Open3D also drops, from 0.37 to 0.11\,m.
+```
+
 ## Folien (Deutsch)
 - **Ergebnis:** Open3D verliert kein Bild und erreicht 0,37 m ATE. Der Weg ist rund 10 % zu kurz, mit korrigierter Tiefe sinkt der Fehler auf 0,11 m.
 - **Größtes technisches Problem:** Die Posen lagen im Kamera-Frame statt in `base_link`. Gelöst durch die vollständige Umrechnung `T_bc · T · T_bc⁻¹`; seitdem startet die Bahn bei null und der Boden liegt ungefähr bei z = 0.
