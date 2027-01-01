@@ -1,0 +1,9 @@
+# Python 3.12; eigene Umgebung, weil die Auswertung OpenCV 5 und der Open3D-Lauf OpenCV < 5 braucht
+open3d==0.19.0
+opencv-python<5
+numpy
+scipy
+matplotlib
+joblib
+tqdm
+PyYAML

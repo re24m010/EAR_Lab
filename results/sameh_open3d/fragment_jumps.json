@@ -1,0 +1,31 @@
+{
+  "n_frames_per_fragment": 100,
+  "boundaries": 17,
+  "step_median_inside_m": 0.015753007972077685,
+  "step_max_inside_m": 0.03465528168980914,
+  "step_median_boundary_m": 0.03941710402858169,
+  "step_max_boundary_m": 0.23621525510432215,
+  "t_max_boundary_s": 3.3356170654296875,
+  "rot_median_inside_deg": 0.36523986565690486,
+  "rot_max_boundary_deg": 5.3501097973484715,
+  "boundaries_above_max_inside": 9,
+  "step_boundary_m": [
+    0.2362,
+    0.0309,
+    0.0303,
+    0.0883,
+    0.0394,
+    0.0415,
+    0.0259,
+    0.0206,
+    0.0532,
+    0.0136,
+    0.0775,
+    0.049,
+    0.0257,
+    0.0551,
+    0.1668,
+    0.003,
+    0.0082
+  ]
+}

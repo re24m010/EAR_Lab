@@ -1,2 +1,7 @@
 a,b,iou,precision,recall,f1,chamfer_m
+raffael_rtabmap,sameh_open3d,0.117906,0.574062,0.396142,0.468788,0.189324
 raffael_rtabmap,raffael_rtabmap_corr,0.0794196,0.381119,0.423844,0.401347,0.181816
+raffael_rtabmap,sameh_open3d_corr,0.112049,0.491418,0.347919,0.407401,0.231052
+sameh_open3d,raffael_rtabmap_corr,0.0728477,0.302378,0.500399,0.376965,0.223582
+sameh_open3d,sameh_open3d_corr,0.127466,0.509421,0.532876,0.520885,0.136209
+raffael_rtabmap_corr,sameh_open3d_corr,0.109354,0.613238,0.379376,0.468757,0.187181

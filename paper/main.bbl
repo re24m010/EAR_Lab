@@ -36,6 +36,10 @@ C.~Campos \emph{et~al.}, ``{ORB-SLAM3}: An accurate open-source library for
   visual, visual-inertial, and multimap {SLAM},'' \emph{{IEEE} Trans. Robot.},
   vol.~37, no.~6, pp. 1874--1890, 2021.
 
+\bibitem{choi2015robust}
+S.~Choi, Q.-Y. Zhou, and V.~Koltun, ``Robust reconstruction of indoor scenes,''
+  in \emph{Proc. CVPR}, 2015, pp. 5556--5565.
+
 \bibitem{filipenko2018}
 M.~Filipenko and I.~Afanasyev, ``Comparison of various {SLAM} systems for
   mobile robot in an indoor environment,'' in \emph{Proc. Int. Conf. Intell.

@@ -1,0 +1,27 @@
+{
+  "default": {
+    "note": "Hauptlauf. Open3D-Standardwerte, ausser: depth_max 3,5 m (Standard 3,0), TSDF-Voxel 1,2 cm (tsdf_cubic_size 6,0 statt 3,0) und Kantenfilter 3 % gegen fliegende Pixel; festgelegt am 27.11.2026 nach dem 300-Bilder-Probelauf anhand des Kartenrauschens, vor dem vollen Lauf",
+    "open3d": {"depth_max": 3.5, "tsdf_cubic_size": 6.0},
+    "edge_filter": 0.03
+  },
+  "noloop": {
+    "note": "wie default, aber ohne Loop-Closure-Kanten zwischen nicht benachbarten Fragmenten",
+    "open3d": {"depth_max": 3.5, "tsdf_cubic_size": 6.0},
+    "edge_filter": 0.03, "scene_loop_closure": false, "reuse_fragments_of": "default"
+  },
+  "frag50": {
+    "note": "halbe Fragmentlaenge (50 statt 100 Bilder)",
+    "open3d": {"depth_max": 3.5, "tsdf_cubic_size": 6.0, "n_frames_per_fragment": 50},
+    "edge_filter": 0.03
+  },
+  "color": {
+    "note": "RGB-D-Odometrie nur photometrisch (ColorTerm) statt hybrid photometrisch-geometrisch",
+    "open3d": {"depth_max": 3.5, "tsdf_cubic_size": 6.0},
+    "edge_filter": 0.03, "odometry_term": "Color"
+  },
+  "depthcorr": {
+    "note": "wie default, Eingangstiefe mit a = 0,0254 1/m korrigiert (Wert von Raffael, analysis/depth_bias.py, aus der Radodometrie von cafe1-1)",
+    "open3d": {"depth_max": 3.5, "tsdf_cubic_size": 6.0},
+    "edge_filter": 0.03, "disparity_offset_per_m": 0.0254
+  }
+}

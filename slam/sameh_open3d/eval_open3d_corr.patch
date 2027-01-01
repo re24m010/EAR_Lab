@@ -1,0 +1,20 @@
+diff --git a/eval/common.py b/eval/common.py
+index 4ceb1c9..477a058 100644
+--- a/eval/common.py
++++ b/eval/common.py
+@@ -51,6 +51,7 @@ EXPECTED = {
+     'ali_mrpt_icp': dict(label='MRPT ICP', sensor='2D-LiDAR'),
+     'stefan_rbpf': dict(label='RBPF', sensor='2D-LiDAR'),
+     'raffael_rtabmap_corr': dict(label=tx('RTAB-Map, Tiefe korr.', 'RTAB-Map, depth corr.'), sensor='RGB-D', extra=True),
++    'sameh_open3d_corr': dict(label=tx('Open3D, Tiefe korr.', 'Open3D, depth corr.'), sensor='RGB-D', extra=True),
+     'odometrie': dict(label=tx('Radodometrie', 'Wheel odometry'), sensor='Encoder+IMU', extra=True),
+ }
+ STYLE = {
+@@ -59,6 +60,7 @@ STYLE = {
+     'ali_mrpt_icp': dict(color='#1b9e6b', ls='-.', marker='^'),
+     'stefan_rbpf': dict(color='#c2478f', ls=(0, (5, 1, 1, 1, 1, 1)), marker='D'),
+     'raffael_rtabmap_corr': dict(color='#5aa0d6', ls=(0, (6, 2)), marker='P'),
++    'sameh_open3d_corr': dict(color='#f2a365', ls=(0, (6, 2)), marker='v'),
+     'odometrie': dict(color='#333333', ls=':', marker='x'),
+ }
+ 

@@ -90,7 +90,17 @@ Leertaste: Start/Pause, `1`–`4`: Ansicht, `K`: Originaltiefe/korrigierte Tiefe
 
 Kamerabilder: OpenLORIS-Scene, `cafe1-1` (Shi et al., 2020), [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/), nur verkleinert.
 
-## Ergebnisse
+## Open3D (Sameh Arafa)
+Open3D 0.19.0 Reconstruction System auf derselben Fahrt, alle 1708 Bilder, kein Ausfall. Installation und Ausführung: [slam/sameh_open3d/README.md](slam/sameh_open3d/README.md). Mehr dazu: [Arbeitsprotokoll](slam/sameh_open3d/docs/ARBEITSPROTOKOLL.md), [Paper- und Folientexte](slam/sameh_open3d/docs/PAPER_TEXTE.md), [Parameterstudie](experiments_sameh/study.md).
+
+| Lauf | ATE (m) | RPE (m je 1 s) | Maßstab |
+|---|---|---|---|
+| Open3D | 0,370 | 0,074 | 1,103 |
+| Open3D, Tiefe korrigiert | 0,106 | 0,041 | 1,013 |
+
+![Karte Open3D über der Referenz](figures/folien/karte_overlay_sameh_open3d.png)
+
+## Ergebnisse RTAB-Map
 | Lauf | ATE (m) | RPE (m je 1 s) | Maßstab |
 |---|---|---|---|
 | RTAB-Map | 0,530 | 0,078 | 1,152 |

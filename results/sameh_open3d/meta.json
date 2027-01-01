@@ -3,5 +3,5 @@
   "sensor": "RGB-D",
   "frame": "base_link",
   "member": "Sameh",
-  "note": "PROBELAUF 300 Frames vom 27.11.2026 (open3d_probelauf.zip); volle Sequenz fehlt noch"
+  "note": "Open3D 0.19.0 Reconstruction System, volle Sequenz"
 }

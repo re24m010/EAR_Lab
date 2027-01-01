@@ -1,0 +1,2588 @@
+====================================
+Configuration
+====================================
+                                    name : cafe1-1 noloop
+                            path_dataset : /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data
+                          path_intrinsic : /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/intrinsic.json
+                             depth_scale : 1000.0
+                               depth_min : 0.3
+                              voxel_size : 0.05
+                          depth_diff_max : 0.07
+                   n_frames_per_fragment : 100
+                 n_keyframes_per_n_frame : 5
+        preference_loop_closure_odometry : 0.1
+    preference_loop_closure_registration : 5.0
+                              icp_method : color
+                     global_registration : ransac
+                  python_multi_threading : True
+                               depth_max : 3.5
+                         tsdf_cubic_size : 6.0
+                          depth_map_type : redwood
+                          max_iterations : 5
+                               sdf_trunc : 0.04
+                             block_count : 40000
+                      distance_threshold : 0.07
+                       fitness_threshold : 0.3
+                      regularizer_weight : 1
+                                  method : slac
+                                  device : cpu:0
+                          save_output_as : pointcloud
+                             folder_slac : slac/
+       template_optimized_posegraph_slac : optimized_posegraph_slac.json
+                         folder_fragment : fragments/
+                          subfolder_slac : slac/0.050/
+             template_fragment_posegraph : fragments/fragment_%03d.json
+   template_fragment_posegraph_optimized : fragments/fragment_optimized_%03d.json
+            template_fragment_pointcloud : fragments/fragment_%03d.ply
+                            folder_scene : scene/
+               template_global_posegraph : scene/global_registration.json
+     template_global_posegraph_optimized : scene/global_registration_optimized.json
+              template_refined_posegraph : scene/refined_registration.json
+    template_refined_posegraph_optimized : scene/refined_registration_optimized.json
+                    template_global_mesh : scene/integrated.ply
+                    template_global_traj : scene/trajectory.log
+                              debug_mode : False
+register fragments.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply ...
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply ...
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply ...
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply ...
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply ...
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply ...
+Using RGBD odometry
+voxel_size 0.05
+[[ 0.98633179 -0.05171263  0.15644615  0.0133955 ]
+ [ 0.04547574  0.99803142  0.04318842 -0.05950225]
+ [-0.15837156 -0.03548361  0.98674179  0.29512813]
+ [ 0.          0.          0.          1.        ]]
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply ...
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply ...
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply
+[Open3D DEBUG] Read geometry::PointCloud: 161453 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply
+[Open3D DEBUG] Read geometry::PointCloud: 241592 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 161453 points to 7573 points.
+[Open3D DEBUG] Pointcloud down sampled from 241592 points to 13530 points.
+[Open3D DEBUG] Thread 378243: registration fitness=0.108, corres inlier ratio=0.001, Est. max k = 5546895622781.697
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply
+[Open3D DEBUG] Read geometry::PointCloud: 161453 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply
+[Open3D DEBUG] Read geometry::PointCloud: 773743 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 161453 points to 7573 points.
+[Open3D DEBUG] RANSAC exits after 1 validations. Best inlier ratio 1.081474e-01, RMSE 4.239495e-02
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply
+[Open3D DEBUG] Read geometry::PointCloud: 161453 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply
+[Open3D DEBUG] Read geometry::PointCloud: 94417 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 161453 points to 7573 points.
+[Open3D DEBUG] Pointcloud down sampled from 773743 points to 33006 points.
+[Open3D DEBUG] Pointcloud down sampled from 94417 points to 5546 points.
+[Open3D DEBUG] Thread 096058: registration fitness=0.209, corres inlier ratio=0.000, Est. max k = 285410679820093.06
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply
+[Open3D DEBUG] Read geometry::PointCloud: 161453 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply
+[Open3D DEBUG] Read geometry::PointCloud: 43529 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 161453 points to 7573 points.
+[Open3D DEBUG] RANSAC exits after 1 validations. Best inlier ratio 2.089385e-01, RMSE 4.203913e-02
+[Open3D DEBUG] Pointcloud down sampled from 43529 points to 2588 points.
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply
+[Open3D DEBUG] Read geometry::PointCloud: 332829 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply
+[Open3D DEBUG] Read geometry::PointCloud: 595812 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 332829 points to 15215 points.
+[Open3D DEBUG] Pointcloud down sampled from 595812 points to 26067 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply
+[Open3D DEBUG] Read geometry::PointCloud: 332829 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply
+[Open3D DEBUG] Read geometry::PointCloud: 574719 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 332829 points to 15215 points.
+[Open3D DEBUG] Pointcloud down sampled from 574719 points to 25335 points.
+Using RGBD odometry
+voxel_size 0.05
+[Open3D DEBUG] Pointcloud down sampled from 15215 points to 11000 points.
+[Open3D DEBUG] Pointcloud down sampled from 25335 points to 22115 points.
+[Open3D DEBUG] InitializePointCloudForColoredICP
+[Open3D DEBUG] ICP Iteration #0: Fitness 0.4954, RMSE 0.0284
+[Open3D DEBUG] Residual : 5.86e-04 (# of elements : 5449)
+[Open3D DEBUG] ICP Iteration #1: Fitness 0.4975, RMSE 0.0283
+[Open3D DEBUG] Residual : 5.79e-04 (# of elements : 5473)
+[Open3D DEBUG] ICP Iteration #2: Fitness 0.4986, RMSE 0.0283
+[Open3D DEBUG] Residual : 5.80e-04 (# of elements : 5485)
+[Open3D DEBUG] ICP Iteration #3: Fitness 0.4994, RMSE 0.0282
+[Open3D DEBUG] Residual : 5.78e-04 (# of elements : 5493)
+[Open3D DEBUG] ICP Iteration #4: Fitness 0.5002, RMSE 0.0282
+[Open3D DEBUG] Residual : 5.80e-04 (# of elements : 5502)
+[Open3D DEBUG] ICP Iteration #5: Fitness 0.5013, RMSE 0.0282
+[Open3D DEBUG] Residual : 5.80e-04 (# of elements : 5514)
+[Open3D DEBUG] ICP Iteration #6: Fitness 0.5017, RMSE 0.0282
+[Open3D DEBUG] Residual : 5.80e-04 (# of elements : 5519)
+[Open3D DEBUG] ICP Iteration #7: Fitness 0.5015, RMSE 0.0282
+[Open3D DEBUG] Residual : 5.78e-04 (# of elements : 5517)
+[Open3D DEBUG] ICP Iteration #8: Fitness 0.5015, RMSE 0.0282
+[Open3D DEBUG] Residual : 5.77e-04 (# of elements : 5517)
+[Open3D DEBUG] ICP Iteration #9: Fitness 0.5014, RMSE 0.0281
+[Open3D DEBUG] Residual : 5.75e-04 (# of elements : 5515)
+[Open3D DEBUG] ICP Iteration #10: Fitness 0.5019, RMSE 0.0282
+[Open3D DEBUG] Residual : 5.76e-04 (# of elements : 5521)
+[Open3D DEBUG] ICP Iteration #11: Fitness 0.5021, RMSE 0.0282
+[Open3D DEBUG] Residual : 5.76e-04 (# of elements : 5523)
+[Open3D DEBUG] ICP Iteration #12: Fitness 0.5019, RMSE 0.0281
+[Open3D DEBUG] Residual : 5.76e-04 (# of elements : 5521)
+[Open3D DEBUG] ICP Iteration #13: Fitness 0.5017, RMSE 0.0281
+[Open3D DEBUG] Residual : 5.76e-04 (# of elements : 5519)
+[Open3D DEBUG] ICP Iteration #14: Fitness 0.5018, RMSE 0.0281
+[Open3D DEBUG] Residual : 5.76e-04 (# of elements : 5520)
+[[ 9.08464605e-01 -8.94079403e-03  4.17866154e-01  1.27636771e-01]
+ [ 1.00706846e-02  9.99949165e-01 -4.99013788e-04  1.97206710e-02]
+ [-4.17840451e-01  4.66153460e-03  9.08508463e-01 -1.15120117e+00]
+ [ 0.00000000e+00  0.00000000e+00  0.00000000e+00  1.00000000e+00]]
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply
+[Open3D DEBUG] Read geometry::PointCloud: 332829 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply
+[Open3D DEBUG] Read geometry::PointCloud: 773743 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 332829 points to 15215 points.
+[Open3D DEBUG] Pointcloud down sampled from 773743 points to 33006 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply
+[Open3D DEBUG] Read geometry::PointCloud: 161453 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply
+[Open3D DEBUG] Read geometry::PointCloud: 402154 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 161453 points to 7573 points.
+[Open3D DEBUG] Pointcloud down sampled from 402154 points to 18536 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply
+[Open3D DEBUG] Read geometry::PointCloud: 332829 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply
+[Open3D DEBUG] Read geometry::PointCloud: 503027 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 332829 points to 15215 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply
+[Open3D DEBUG] Read geometry::PointCloud: 161453 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply
+[Open3D DEBUG] Read geometry::PointCloud: 497737 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 161453 points to 7573 points.
+[Open3D DEBUG] Pointcloud down sampled from 497737 points to 22243 points.
+[Open3D DEBUG] Pointcloud down sampled from 503027 points to 24000 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply
+[Open3D DEBUG] Read geometry::PointCloud: 332829 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply
+[Open3D DEBUG] Read geometry::PointCloud: 402154 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 332829 points to 15215 points.
+[Open3D DEBUG] Pointcloud down sampled from 402154 points to 18536 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply
+[Open3D DEBUG] Read geometry::PointCloud: 161453 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply
+[Open3D DEBUG] Read geometry::PointCloud: 365996 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 161453 points to 7573 points.
+[Open3D DEBUG] Pointcloud down sampled from 365996 points to 17419 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply
+[Open3D DEBUG] Read geometry::PointCloud: 332829 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply
+[Open3D DEBUG] Read geometry::PointCloud: 434133 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 332829 points to 15215 points.
+[Open3D DEBUG] Pointcloud down sampled from 434133 points to 20261 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply
+[Open3D DEBUG] Read geometry::PointCloud: 161453 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply
+[Open3D DEBUG] Read geometry::PointCloud: 438537 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 161453 points to 7573 points.
+[Open3D DEBUG] Pointcloud down sampled from 438537 points to 20549 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply
+[Open3D DEBUG] Read geometry::PointCloud: 332829 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply
+[Open3D DEBUG] Read geometry::PointCloud: 497737 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 332829 points to 15215 points.
+[Open3D DEBUG] Pointcloud down sampled from 497737 points to 22243 points.
+[Open3D DEBUG] Thread 417646: registration fitness=0.382, corres inlier ratio=0.001, Est. max k = 9463046114183.777
+[Open3D DEBUG] RANSAC exits after 1 validations. Best inlier ratio 3.816189e-01, RMSE 4.124164e-02
+[[ 8.26039523e-01  5.26212090e-02  5.61150349e-01 -2.27976015e-01]
+ [-4.38651434e-02  9.98614364e-01 -2.90723386e-02 -2.12785457e-02]
+ [-5.61902621e-01 -6.00039811e-04  8.27203170e-01  1.05774554e+00]
+ [ 0.00000000e+00  0.00000000e+00  0.00000000e+00  1.00000000e+00]]
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply
+[Open3D DEBUG] Read geometry::PointCloud: 161453 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply
+[Open3D DEBUG] Read geometry::PointCloud: 495233 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 161453 points to 7573 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply
+[Open3D DEBUG] Read geometry::PointCloud: 332829 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply
+[Open3D DEBUG] Read geometry::PointCloud: 241592 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 332829 points to 15215 points.
+[Open3D DEBUG] Pointcloud down sampled from 495233 points to 24533 points.
+[Open3D DEBUG] Pointcloud down sampled from 241592 points to 13530 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply
+[Open3D DEBUG] Read geometry::PointCloud: 332829 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply
+[Open3D DEBUG] Read geometry::PointCloud: 365996 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 332829 points to 15215 points.
+[Open3D DEBUG] Pointcloud down sampled from 365996 points to 17419 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply
+[Open3D DEBUG] Read geometry::PointCloud: 161453 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply
+[Open3D DEBUG] Read geometry::PointCloud: 493217 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 161453 points to 7573 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply
+[Open3D DEBUG] Read geometry::PointCloud: 332829 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply
+[Open3D DEBUG] Read geometry::PointCloud: 94417 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 332829 points to 15215 points.
+[Open3D DEBUG] Pointcloud down sampled from 493217 points to 23279 points.
+[Open3D DEBUG] Pointcloud down sampled from 94417 points to 5546 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply
+[Open3D DEBUG] Read geometry::PointCloud: 332829 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply
+[Open3D DEBUG] Read geometry::PointCloud: 438537 vertices.
+[Open3D DEBUG] Read geometry::PointCloud: 332829 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply
+[Open3D DEBUG] Pointcloud down sampled from 332829 points to 15215 points.
+[Open3D DEBUG] Read geometry::PointCloud: 43529 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 332829 points to 15215 points.
+[Open3D DEBUG] Pointcloud down sampled from 43529 points to 2588 points.
+[Open3D DEBUG] Pointcloud down sampled from 438537 points to 20549 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply
+[Open3D DEBUG] Read geometry::PointCloud: 161453 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply
+[Open3D DEBUG] Read geometry::PointCloud: 822392 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 161453 points to 7573 points.
+[Open3D DEBUG] Pointcloud down sampled from 822392 points to 34633 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply
+[Open3D DEBUG] Read geometry::PointCloud: 574719 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply
+[Open3D DEBUG] Read geometry::PointCloud: 773743 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 574719 points to 25335 points.
+[Open3D DEBUG] Pointcloud down sampled from 773743 points to 33006 points.
+Using RGBD odometry
+voxel_size 0.05
+[Open3D DEBUG] Pointcloud down sampled from 25335 points to 22115 points.
+[Open3D DEBUG] Pointcloud down sampled from 33006 points to 23257 points.
+[Open3D DEBUG] InitializePointCloudForColoredICP
+[Open3D DEBUG] ICP Iteration #0: Fitness 0.2113, RMSE 0.0316
+[Open3D DEBUG] Residual : 1.34e-03 (# of elements : 4673)
+[Open3D DEBUG] ICP Iteration #1: Fitness 0.2167, RMSE 0.0309
+[Open3D DEBUG] Residual : 1.22e-03 (# of elements : 4792)
+[Open3D DEBUG] ICP Iteration #2: Fitness 0.2197, RMSE 0.0305
+[Open3D DEBUG] Residual : 1.16e-03 (# of elements : 4859)
+[Open3D DEBUG] ICP Iteration #3: Fitness 0.2217, RMSE 0.0304
+[Open3D DEBUG] Residual : 1.13e-03 (# of elements : 4904)
+[Open3D DEBUG] ICP Iteration #4: Fitness 0.2220, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.12e-03 (# of elements : 4910)
+[Open3D DEBUG] ICP Iteration #5: Fitness 0.2222, RMSE 0.0301
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 4915)
+[Open3D DEBUG] ICP Iteration #6: Fitness 0.2227, RMSE 0.0301
+[Open3D DEBUG] Residual : 1.10e-03 (# of elements : 4925)
+[Open3D DEBUG] ICP Iteration #7: Fitness 0.2225, RMSE 0.0300
+[Open3D DEBUG] Residual : 1.10e-03 (# of elements : 4920)
+[Open3D DEBUG] ICP Iteration #8: Fitness 0.2226, RMSE 0.0300
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 4923)
+[Open3D DEBUG] ICP Iteration #9: Fitness 0.2230, RMSE 0.0300
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 4931)
+[Open3D DEBUG] ICP Iteration #10: Fitness 0.2232, RMSE 0.0300
+[Open3D DEBUG] Residual : 1.12e-03 (# of elements : 4935)
+[Open3D DEBUG] ICP Iteration #11: Fitness 0.2231, RMSE 0.0300
+[Open3D DEBUG] Residual : 1.12e-03 (# of elements : 4933)
+[Open3D DEBUG] ICP Iteration #12: Fitness 0.2229, RMSE 0.0300
+[Open3D DEBUG] Residual : 1.12e-03 (# of elements : 4929)
+[Open3D DEBUG] ICP Iteration #13: Fitness 0.2228, RMSE 0.0300
+[Open3D DEBUG] Residual : 1.12e-03 (# of elements : 4928)
+[Open3D DEBUG] ICP Iteration #14: Fitness 0.2228, RMSE 0.0300
+[Open3D DEBUG] Residual : 1.12e-03 (# of elements : 4927)
+[Open3D DEBUG] ICP Iteration #15: Fitness 0.2230, RMSE 0.0300
+[Open3D DEBUG] Residual : 1.12e-03 (# of elements : 4931)
+[Open3D DEBUG] ICP Iteration #16: Fitness 0.2231, RMSE 0.0300
+[Open3D DEBUG] Residual : 1.12e-03 (# of elements : 4933)
+[[ 4.75355026e-01 -9.93613794e-04 -8.79793505e-01  1.00599949e+00]
+ [-4.10169229e-03  9.99985992e-01 -3.34551222e-03  1.36765333e-02]
+ [ 8.79784505e-01  5.19894829e-03  4.75344292e-01 -1.67265745e+00]
+ [ 0.00000000e+00  0.00000000e+00  0.00000000e+00  1.00000000e+00]]
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply
+[Open3D DEBUG] Read geometry::PointCloud: 574719 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply
+[Open3D DEBUG] Read geometry::PointCloud: 402154 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 574719 points to 25335 points.
+[Open3D DEBUG] Pointcloud down sampled from 402154 points to 18536 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply
+[Open3D DEBUG] Read geometry::PointCloud: 332829 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply
+[Open3D DEBUG] Read geometry::PointCloud: 495233 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 332829 points to 15215 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply
+[Open3D DEBUG] Read geometry::PointCloud: 161453 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply
+[Open3D DEBUG] Read geometry::PointCloud: 591857 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 161453 points to 7573 points.
+[Open3D DEBUG] Pointcloud down sampled from 591857 points to 26781 points.
+[Open3D DEBUG] Pointcloud down sampled from 495233 points to 24533 points.
+[Open3D DEBUG] Thread 930198: registration fitness=0.229, corres inlier ratio=0.001, Est. max k = 3462796538330.309
+[Open3D DEBUG] RANSAC exits after 1 validations. Best inlier ratio 2.289713e-01, RMSE 4.408131e-02
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply
+[Open3D DEBUG] Read geometry::PointCloud: 161453 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply
+[Open3D DEBUG] Read geometry::PointCloud: 595812 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 161453 points to 7573 points.
+[Open3D DEBUG] Pointcloud down sampled from 595812 points to 26067 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply
+[Open3D DEBUG] Read geometry::PointCloud: 574719 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply
+[Open3D DEBUG] Read geometry::PointCloud: 497737 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 574719 points to 25335 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply
+[Open3D DEBUG] Read geometry::PointCloud: 332829 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply
+[Open3D DEBUG] Read geometry::PointCloud: 493217 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 332829 points to 15215 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply
+[Open3D DEBUG] Read geometry::PointCloud: 161453 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply
+[Open3D DEBUG] Read geometry::PointCloud: 503027 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 161453 points to 7573 points.
+[Open3D DEBUG] Pointcloud down sampled from 503027 points to 24000 points.
+[Open3D DEBUG] Pointcloud down sampled from 493217 points to 23279 points.
+[Open3D DEBUG] Pointcloud down sampled from 497737 points to 22243 points.
+[Open3D DEBUG] Thread 407369: registration fitness=0.163, corres inlier ratio=0.001, Est. max k = 88758242797116.44
+[Open3D DEBUG] Thread 790688: registration fitness=0.190, corres inlier ratio=0.004, Est. max k = 36963794096.06577
+[Open3D DEBUG] RANSAC exits after 2 validations. Best inlier ratio 1.902813e-01, RMSE 4.409717e-02
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply
+[Open3D DEBUG] Read geometry::PointCloud: 574719 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply
+[Open3D DEBUG] Read geometry::PointCloud: 493217 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 574719 points to 25335 points.
+[Open3D DEBUG] Pointcloud down sampled from 493217 points to 23279 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply
+[Open3D DEBUG] Read geometry::PointCloud: 332829 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply
+[Open3D DEBUG] Read geometry::PointCloud: 822392 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 332829 points to 15215 points.
+[Open3D DEBUG] Pointcloud down sampled from 822392 points to 34633 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply
+[Open3D DEBUG] Read geometry::PointCloud: 574719 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply
+[Open3D DEBUG] Read geometry::PointCloud: 365996 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 574719 points to 25335 points.
+[Open3D DEBUG] Pointcloud down sampled from 365996 points to 17419 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply
+[Open3D DEBUG] Read geometry::PointCloud: 574719 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply
+[Open3D DEBUG] Read geometry::PointCloud: 822392 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 574719 points to 25335 points.
+[Open3D DEBUG] Pointcloud down sampled from 822392 points to 34633 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply
+[Open3D DEBUG] Read geometry::PointCloud: 574719 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply
+[Open3D DEBUG] Read geometry::PointCloud: 438537 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 574719 points to 25335 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply
+[Open3D DEBUG] Read geometry::PointCloud: 773743 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply
+[Open3D DEBUG] Read geometry::PointCloud: 495233 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 773743 points to 33006 points.
+[Open3D DEBUG] Pointcloud down sampled from 438537 points to 20549 points.
+[Open3D DEBUG] Pointcloud down sampled from 495233 points to 24533 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply
+[Open3D DEBUG] Read geometry::PointCloud: 574719 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply
+[Open3D DEBUG] Read geometry::PointCloud: 495233 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 574719 points to 25335 points.
+[Open3D DEBUG] Pointcloud down sampled from 495233 points to 24533 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply
+[Open3D DEBUG] Read geometry::PointCloud: 773743 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply
+[Open3D DEBUG] Read geometry::PointCloud: 493217 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 773743 points to 33006 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply
+[Open3D DEBUG] Read geometry::PointCloud: 574719 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply
+[Open3D DEBUG] Read geometry::PointCloud: 591857 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 574719 points to 25335 points.
+[Open3D DEBUG] Pointcloud down sampled from 493217 points to 23279 points.
+[Open3D DEBUG] Pointcloud down sampled from 591857 points to 26781 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply
+[Open3D DEBUG] Read geometry::PointCloud: 402154 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply
+[Open3D DEBUG] Read geometry::PointCloud: 495233 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 402154 points to 18536 points.
+[Open3D DEBUG] Pointcloud down sampled from 495233 points to 24533 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply
+[Open3D DEBUG] Read geometry::PointCloud: 574719 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply
+[Open3D DEBUG] Read geometry::PointCloud: 595812 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 574719 points to 25335 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply
+[Open3D DEBUG] Read geometry::PointCloud: 773743 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 595812 points to 26067 points.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply
+[Open3D DEBUG] Read geometry::PointCloud: 822392 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 773743 points to 33006 points.
+[Open3D DEBUG] Pointcloud down sampled from 822392 points to 34633 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply
+[Open3D DEBUG] Read geometry::PointCloud: 402154 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply
+[Open3D DEBUG] Read geometry::PointCloud: 493217 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 402154 points to 18536 points.
+[Open3D DEBUG] Pointcloud down sampled from 493217 points to 23279 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply
+[Open3D DEBUG] Read geometry::PointCloud: 574719 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply
+[Open3D DEBUG] Read geometry::PointCloud: 503027 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 574719 points to 25335 points.
+[Open3D DEBUG] Pointcloud down sampled from 503027 points to 24000 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply
+[Open3D DEBUG] Read geometry::PointCloud: 402154 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply
+[Open3D DEBUG] Read geometry::PointCloud: 822392 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 402154 points to 18536 points.
+[Open3D DEBUG] Pointcloud down sampled from 822392 points to 34633 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply
+[Open3D DEBUG] Read geometry::PointCloud: 773743 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply
+[Open3D DEBUG] Read geometry::PointCloud: 591857 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 773743 points to 33006 points.
+[Open3D DEBUG] Pointcloud down sampled from 591857 points to 26781 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply
+[Open3D DEBUG] Read geometry::PointCloud: 574719 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply
+[Open3D DEBUG] Read geometry::PointCloud: 434133 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 574719 points to 25335 points.
+[Open3D DEBUG] Pointcloud down sampled from 434133 points to 20261 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply
+[Open3D DEBUG] Read geometry::PointCloud: 402154 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply
+[Open3D DEBUG] Read geometry::PointCloud: 591857 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 402154 points to 18536 points.
+[Open3D DEBUG] Pointcloud down sampled from 591857 points to 26781 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply
+[Open3D DEBUG] Read geometry::PointCloud: 574719 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply
+[Open3D DEBUG] Read geometry::PointCloud: 241592 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 574719 points to 25335 points.
+[Open3D DEBUG] Pointcloud down sampled from 241592 points to 13530 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply
+[Open3D DEBUG] Read geometry::PointCloud: 773743 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply
+[Open3D DEBUG] Read geometry::PointCloud: 595812 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 773743 points to 33006 points.
+[Open3D DEBUG] Pointcloud down sampled from 595812 points to 26067 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply
+[Open3D DEBUG] Read geometry::PointCloud: 574719 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply
+[Open3D DEBUG] Read geometry::PointCloud: 94417 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 574719 points to 25335 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply
+[Open3D DEBUG] Read geometry::PointCloud: 402154 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply
+[Open3D DEBUG] Read geometry::PointCloud: 595812 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 402154 points to 18536 points.
+[Open3D DEBUG] Pointcloud down sampled from 94417 points to 5546 points.
+[Open3D DEBUG] Pointcloud down sampled from 595812 points to 26067 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply
+[Open3D DEBUG] Read geometry::PointCloud: 574719 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply
+[Open3D DEBUG] Read geometry::PointCloud: 43529 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 574719 points to 25335 points.
+[Open3D DEBUG] Pointcloud down sampled from 43529 points to 2588 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply
+[Open3D DEBUG] Read geometry::PointCloud: 773743 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply
+[Open3D DEBUG] Read geometry::PointCloud: 402154 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 773743 points to 33006 points.
+[Open3D DEBUG] Pointcloud down sampled from 402154 points to 18536 points.
+Using RGBD odometry
+voxel_size 0.05
+[Open3D DEBUG] Pointcloud down sampled from 33006 points to 23257 points.
+[Open3D DEBUG] Pointcloud down sampled from 18536 points to 14883 points.
+[Open3D DEBUG] InitializePointCloudForColoredICP
+[Open3D DEBUG] ICP Iteration #0: Fitness 0.1543, RMSE 0.0317
+[Open3D DEBUG] Residual : 1.51e-03 (# of elements : 3588)
+[Open3D DEBUG] ICP Iteration #1: Fitness 0.1635, RMSE 0.0311
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 3803)
+[Open3D DEBUG] ICP Iteration #2: Fitness 0.1702, RMSE 0.0309
+[Open3D DEBUG] Residual : 1.39e-03 (# of elements : 3959)
+[Open3D DEBUG] ICP Iteration #3: Fitness 0.1737, RMSE 0.0307
+[Open3D DEBUG] Residual : 1.39e-03 (# of elements : 4039)
+[Open3D DEBUG] ICP Iteration #4: Fitness 0.1753, RMSE 0.0307
+[Open3D DEBUG] Residual : 1.40e-03 (# of elements : 4076)
+[Open3D DEBUG] ICP Iteration #5: Fitness 0.1756, RMSE 0.0306
+[Open3D DEBUG] Residual : 1.40e-03 (# of elements : 4084)
+[Open3D DEBUG] ICP Iteration #6: Fitness 0.1759, RMSE 0.0306
+[Open3D DEBUG] Residual : 1.40e-03 (# of elements : 4090)
+[Open3D DEBUG] ICP Iteration #7: Fitness 0.1758, RMSE 0.0305
+[Open3D DEBUG] Residual : 1.40e-03 (# of elements : 4089)
+[Open3D DEBUG] ICP Iteration #8: Fitness 0.1763, RMSE 0.0306
+[Open3D DEBUG] Residual : 1.41e-03 (# of elements : 4100)
+[Open3D DEBUG] ICP Iteration #9: Fitness 0.1766, RMSE 0.0306
+[Open3D DEBUG] Residual : 1.41e-03 (# of elements : 4108)
+[Open3D DEBUG] ICP Iteration #10: Fitness 0.1764, RMSE 0.0305
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4102)
+[Open3D DEBUG] ICP Iteration #11: Fitness 0.1763, RMSE 0.0305
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4101)
+[Open3D DEBUG] ICP Iteration #12: Fitness 0.1762, RMSE 0.0305
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4098)
+[Open3D DEBUG] ICP Iteration #13: Fitness 0.1762, RMSE 0.0305
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4098)
+[Open3D DEBUG] ICP Iteration #14: Fitness 0.1760, RMSE 0.0304
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4094)
+[Open3D DEBUG] ICP Iteration #15: Fitness 0.1761, RMSE 0.0304
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4095)
+[Open3D DEBUG] ICP Iteration #16: Fitness 0.1762, RMSE 0.0304
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4097)
+[Open3D DEBUG] ICP Iteration #17: Fitness 0.1761, RMSE 0.0304
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4096)
+[Open3D DEBUG] ICP Iteration #18: Fitness 0.1761, RMSE 0.0304
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4095)
+[Open3D DEBUG] ICP Iteration #19: Fitness 0.1762, RMSE 0.0304
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4098)
+[Open3D DEBUG] ICP Iteration #20: Fitness 0.1761, RMSE 0.0304
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4095)
+[Open3D DEBUG] ICP Iteration #21: Fitness 0.1760, RMSE 0.0304
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4093)
+[Open3D DEBUG] ICP Iteration #22: Fitness 0.1759, RMSE 0.0304
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4091)
+[Open3D DEBUG] ICP Iteration #23: Fitness 0.1760, RMSE 0.0304
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4094)
+[Open3D DEBUG] ICP Iteration #24: Fitness 0.1760, RMSE 0.0304
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4094)
+[Open3D DEBUG] ICP Iteration #25: Fitness 0.1758, RMSE 0.0303
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4089)
+[Open3D DEBUG] ICP Iteration #26: Fitness 0.1758, RMSE 0.0303
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4088)
+[Open3D DEBUG] ICP Iteration #27: Fitness 0.1756, RMSE 0.0303
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4083)
+[Open3D DEBUG] ICP Iteration #28: Fitness 0.1754, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4080)
+[Open3D DEBUG] ICP Iteration #29: Fitness 0.1755, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4082)
+[Open3D DEBUG] ICP Iteration #30: Fitness 0.1754, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4080)
+[Open3D DEBUG] ICP Iteration #31: Fitness 0.1754, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4079)
+[Open3D DEBUG] ICP Iteration #32: Fitness 0.1753, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4078)
+[Open3D DEBUG] ICP Iteration #33: Fitness 0.1754, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4080)
+[Open3D DEBUG] ICP Iteration #34: Fitness 0.1755, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4081)
+[Open3D DEBUG] ICP Iteration #35: Fitness 0.1756, RMSE 0.0303
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4083)
+[Open3D DEBUG] ICP Iteration #36: Fitness 0.1755, RMSE 0.0303
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4082)
+[Open3D DEBUG] ICP Iteration #37: Fitness 0.1754, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4080)
+[Open3D DEBUG] ICP Iteration #38: Fitness 0.1753, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4078)
+[Open3D DEBUG] ICP Iteration #39: Fitness 0.1753, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4077)
+[Open3D DEBUG] ICP Iteration #40: Fitness 0.1753, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.42e-03 (# of elements : 4078)
+[[ 0.87514381 -0.02237672  0.48334521 -0.38869757]
+ [ 0.00457604  0.99926816  0.03797627 -0.09807987]
+ [-0.48384126 -0.03102289  0.87460575 -1.68891324]
+ [ 0.          0.          0.          1.        ]]
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply
+[Open3D DEBUG] Read geometry::PointCloud: 773743 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply
+[Open3D DEBUG] Read geometry::PointCloud: 497737 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 773743 points to 33006 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply
+[Open3D DEBUG] Read geometry::PointCloud: 773743 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply
+[Open3D DEBUG] Read geometry::PointCloud: 503027 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 773743 points to 33006 points.
+[Open3D DEBUG] Pointcloud down sampled from 497737 points to 22243 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply
+[Open3D DEBUG] Read geometry::PointCloud: 402154 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply
+[Open3D DEBUG] Read geometry::PointCloud: 503027 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 402154 points to 18536 points.
+[Open3D DEBUG] Pointcloud down sampled from 503027 points to 24000 points.
+[Open3D DEBUG] Pointcloud down sampled from 503027 points to 24000 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply
+[Open3D DEBUG] Read geometry::PointCloud: 773743 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply
+[Open3D DEBUG] Read geometry::PointCloud: 365996 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 773743 points to 33006 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply
+[Open3D DEBUG] Read geometry::PointCloud: 402154 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply
+[Open3D DEBUG] Read geometry::PointCloud: 434133 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 402154 points to 18536 points.
+[Open3D DEBUG] Pointcloud down sampled from 434133 points to 20261 points.
+[Open3D DEBUG] Pointcloud down sampled from 365996 points to 17419 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply
+[Open3D DEBUG] Read geometry::PointCloud: 773743 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply
+[Open3D DEBUG] Read geometry::PointCloud: 434133 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 773743 points to 33006 points.
+[Open3D DEBUG] Pointcloud down sampled from 434133 points to 20261 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply
+[Open3D DEBUG] Read geometry::PointCloud: 773743 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply
+[Open3D DEBUG] Read geometry::PointCloud: 438537 vertices.
+[Open3D DEBUG] Read geometry::PointCloud: 402154 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply
+[Open3D DEBUG] Read geometry::PointCloud: 241592 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 773743 points to 33006 points.
+[Open3D DEBUG] Pointcloud down sampled from 402154 points to 18536 points.
+[Open3D DEBUG] Pointcloud down sampled from 241592 points to 13530 points.
+[Open3D DEBUG] Pointcloud down sampled from 438537 points to 20549 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply
+[Open3D DEBUG] Read geometry::PointCloud: 773743 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply
+[Open3D DEBUG] Read geometry::PointCloud: 241592 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 773743 points to 33006 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply
+[Open3D DEBUG] Read geometry::PointCloud: 402154 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply
+[Open3D DEBUG] Read geometry::PointCloud: 94417 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 402154 points to 18536 points.
+[Open3D DEBUG] Pointcloud down sampled from 94417 points to 5546 points.
+[Open3D DEBUG] Pointcloud down sampled from 241592 points to 13530 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply
+[Open3D DEBUG] Read geometry::PointCloud: 402154 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply
+[Open3D DEBUG] Read geometry::PointCloud: 43529 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 402154 points to 18536 points.
+[Open3D DEBUG] Pointcloud down sampled from 43529 points to 2588 points.
+[Open3D DEBUG] Thread 088008: registration fitness=0.092, corres inlier ratio=0.000, Est. max k = 1244390564015617.5
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply
+[Open3D DEBUG] Read geometry::PointCloud: 497737 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply
+[Open3D DEBUG] Read geometry::PointCloud: 365996 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 497737 points to 22243 points.
+[Open3D DEBUG] Pointcloud down sampled from 365996 points to 17419 points.
+[Open3D DEBUG] RANSAC exits after 1 validations. Best inlier ratio 9.234685e-02, RMSE 4.258794e-02
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply
+[Open3D DEBUG] Read geometry::PointCloud: 497737 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply
+[Open3D DEBUG] Read geometry::PointCloud: 493217 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 497737 points to 22243 points.
+Using RGBD odometry
+voxel_size 0.05
+[Open3D DEBUG] Pointcloud down sampled from 22243 points to 17761 points.
+[Open3D DEBUG] Pointcloud down sampled from 17419 points to 11946 points.
+[Open3D DEBUG] InitializePointCloudForColoredICP
+[Open3D DEBUG] ICP Iteration #0: Fitness 0.2329, RMSE 0.0319
+[Open3D DEBUG] Residual : 8.30e-04 (# of elements : 4136)
+[Open3D DEBUG] ICP Iteration #1: Fitness 0.2398, RMSE 0.0315
+[Open3D DEBUG] Residual : 7.73e-04 (# of elements : 4259)
+[Open3D DEBUG] ICP Iteration #2: Fitness 0.2436, RMSE 0.0315
+[Open3D DEBUG] Residual : 7.39e-04 (# of elements : 4326)
+[Open3D DEBUG] ICP Iteration #3: Fitness 0.2440, RMSE 0.0314
+[Open3D DEBUG] Residual : 7.19e-04 (# of elements : 4334)
+[Open3D DEBUG] ICP Iteration #4: Fitness 0.2446, RMSE 0.0315
+[Open3D DEBUG] Residual : 7.26e-04 (# of elements : 4344)
+[Open3D DEBUG] ICP Iteration #5: Fitness 0.2445, RMSE 0.0315
+[Open3D DEBUG] Residual : 7.22e-04 (# of elements : 4342)
+[Open3D DEBUG] ICP Iteration #6: Fitness 0.2444, RMSE 0.0315
+[Open3D DEBUG] Residual : 7.18e-04 (# of elements : 4341)
+[Open3D DEBUG] ICP Iteration #7: Fitness 0.2444, RMSE 0.0314
+[Open3D DEBUG] Residual : 7.19e-04 (# of elements : 4340)
+[Open3D DEBUG] ICP Iteration #8: Fitness 0.2439, RMSE 0.0314
+[Open3D DEBUG] Residual : 7.14e-04 (# of elements : 4332)
+[Open3D DEBUG] ICP Iteration #9: Fitness 0.2443, RMSE 0.0314
+[Open3D DEBUG] Residual : 7.17e-04 (# of elements : 4339)
+[Open3D DEBUG] ICP Iteration #10: Fitness 0.2444, RMSE 0.0314
+[Open3D DEBUG] Residual : 7.19e-04 (# of elements : 4340)
+[Open3D DEBUG] ICP Iteration #11: Fitness 0.2440, RMSE 0.0313
+[Open3D DEBUG] Residual : 7.20e-04 (# of elements : 4333)
+[Open3D DEBUG] ICP Iteration #12: Fitness 0.2438, RMSE 0.0313
+[Open3D DEBUG] Residual : 7.20e-04 (# of elements : 4331)
+[Open3D DEBUG] ICP Iteration #13: Fitness 0.2440, RMSE 0.0313
+[Open3D DEBUG] Residual : 7.19e-04 (# of elements : 4334)
+[Open3D DEBUG] ICP Iteration #14: Fitness 0.2440, RMSE 0.0313
+[Open3D DEBUG] Residual : 7.18e-04 (# of elements : 4334)
+[Open3D DEBUG] ICP Iteration #15: Fitness 0.2440, RMSE 0.0313
+[Open3D DEBUG] Residual : 7.18e-04 (# of elements : 4334)
+[Open3D DEBUG] ICP Iteration #16: Fitness 0.2440, RMSE 0.0313
+[Open3D DEBUG] Residual : 7.19e-04 (# of elements : 4333)
+[Open3D DEBUG] ICP Iteration #17: Fitness 0.2438, RMSE 0.0313
+[Open3D DEBUG] Residual : 7.19e-04 (# of elements : 4330)
+[Open3D DEBUG] ICP Iteration #18: Fitness 0.2438, RMSE 0.0313
+[Open3D DEBUG] Residual : 7.20e-04 (# of elements : 4330)
+[[ 7.94858993e-01 -1.78568874e-02  6.06531378e-01 -2.25958657e-01]
+ [-8.28010352e-04  9.99534046e-01  3.05123842e-02 -1.17576708e-01]
+ [-6.06793618e-01 -2.47552572e-02  7.94473840e-01 -1.66072457e+00]
+ [ 0.00000000e+00  0.00000000e+00  0.00000000e+00  1.00000000e+00]]
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply
+[Open3D DEBUG] Read geometry::PointCloud: 497737 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply
+[Open3D DEBUG] Read geometry::PointCloud: 438537 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 493217 points to 23279 points.
+[Open3D DEBUG] Pointcloud down sampled from 497737 points to 22243 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply
+[Open3D DEBUG] Read geometry::PointCloud: 773743 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply
+[Open3D DEBUG] Read geometry::PointCloud: 94417 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 773743 points to 33006 points.
+[Open3D DEBUG] Pointcloud down sampled from 438537 points to 20549 points.
+[Open3D DEBUG] Pointcloud down sampled from 94417 points to 5546 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply
+[Open3D DEBUG] Read geometry::PointCloud: 773743 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply
+[Open3D DEBUG] Read geometry::PointCloud: 43529 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 773743 points to 33006 points.
+[Open3D DEBUG] Pointcloud down sampled from 43529 points to 2588 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply
+[Open3D DEBUG] Read geometry::PointCloud: 497737 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply
+[Open3D DEBUG] Read geometry::PointCloud: 822392 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 497737 points to 22243 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply
+[Open3D DEBUG] Read geometry::PointCloud: 402154 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply
+[Open3D DEBUG] Read geometry::PointCloud: 497737 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 402154 points to 18536 points.
+[Open3D DEBUG] Pointcloud down sampled from 822392 points to 34633 points.
+[Open3D DEBUG] Pointcloud down sampled from 497737 points to 22243 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply
+Using RGBD odometry
+[Open3D DEBUG] Read geometry::PointCloud: 497737 vertices.
+voxel_size 0.05
+[Open3D DEBUG] Pointcloud down sampled from 18536 points to 14883 points.
+[Open3D DEBUG] Pointcloud down sampled from 22243 points to 17761 points.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply
+[Open3D DEBUG] Read geometry::PointCloud: 495233 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 497737 points to 22243 points.
+[Open3D DEBUG] InitializePointCloudForColoredICP
+[Open3D DEBUG] ICP Iteration #0: Fitness 0.2887, RMSE 0.0295
+[Open3D DEBUG] Residual : 6.88e-04 (# of elements : 4296)
+[Open3D DEBUG] ICP Iteration #1: Fitness 0.2899, RMSE 0.0293
+[Open3D DEBUG] Residual : 6.86e-04 (# of elements : 4315)
+[Open3D DEBUG] ICP Iteration #2: Fitness 0.2909, RMSE 0.0293
+[Open3D DEBUG] Residual : 6.82e-04 (# of elements : 4330)
+[Open3D DEBUG] ICP Iteration #3: Fitness 0.2912, RMSE 0.0293
+[Open3D DEBUG] Residual : 7.05e-04 (# of elements : 4334)
+[Open3D DEBUG] ICP Iteration #4: Fitness 0.2899, RMSE 0.0291
+[Open3D DEBUG] Residual : 6.90e-04 (# of elements : 4315)
+[Open3D DEBUG] ICP Iteration #5: Fitness 0.2901, RMSE 0.0291
+[Open3D DEBUG] Residual : 6.98e-04 (# of elements : 4318)
+[Open3D DEBUG] ICP Iteration #6: Fitness 0.2905, RMSE 0.0292
+[Open3D DEBUG] Residual : 7.05e-04 (# of elements : 4323)
+[Open3D DEBUG] ICP Iteration #7: Fitness 0.2905, RMSE 0.0292
+[Open3D DEBUG] Residual : 7.05e-04 (# of elements : 4323)
+[Open3D DEBUG] ICP Iteration #8: Fitness 0.2902, RMSE 0.0292
+[Open3D DEBUG] Residual : 7.02e-04 (# of elements : 4319)
+[Open3D DEBUG] ICP Iteration #9: Fitness 0.2903, RMSE 0.0292
+[Open3D DEBUG] Residual : 7.03e-04 (# of elements : 4320)
+[Open3D DEBUG] ICP Iteration #10: Fitness 0.2903, RMSE 0.0292
+[Open3D DEBUG] Residual : 7.04e-04 (# of elements : 4321)
+[Open3D DEBUG] ICP Iteration #11: Fitness 0.2904, RMSE 0.0292
+[Open3D DEBUG] Residual : 7.05e-04 (# of elements : 4322)
+[Open3D DEBUG] ICP Iteration #12: Fitness 0.2905, RMSE 0.0292
+[Open3D DEBUG] Residual : 7.05e-04 (# of elements : 4323)
+[Open3D DEBUG] ICP Iteration #13: Fitness 0.2905, RMSE 0.0292
+[Open3D DEBUG] Residual : 7.05e-04 (# of elements : 4324)
+[Open3D DEBUG] ICP Iteration #14: Fitness 0.2905, RMSE 0.0292
+[Open3D DEBUG] Residual : 7.05e-04 (# of elements : 4323)
+[[ 9.56923133e-01 -1.12033935e-02  2.90125148e-01 -8.89085938e-02]
+ [ 1.07359169e-02  9.99937239e-01  3.20290455e-03  5.30322423e-03]
+ [-2.90142823e-01  4.98260177e-05  9.56983354e-01 -1.57453392e+00]
+ [ 0.00000000e+00  0.00000000e+00  0.00000000e+00  1.00000000e+00]]
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply
+[Open3D DEBUG] Read geometry::PointCloud: 402154 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply
+[Open3D DEBUG] Read geometry::PointCloud: 365996 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 402154 points to 18536 points.
+[Open3D DEBUG] Pointcloud down sampled from 495233 points to 24533 points.
+[Open3D DEBUG] Pointcloud down sampled from 365996 points to 17419 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply
+[Open3D DEBUG] Read geometry::PointCloud: 402154 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply
+[Open3D DEBUG] Read geometry::PointCloud: 438537 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 402154 points to 18536 points.
+[Open3D DEBUG] Pointcloud down sampled from 438537 points to 20549 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply
+[Open3D DEBUG] Read geometry::PointCloud: 497737 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply
+[Open3D DEBUG] Read geometry::PointCloud: 591857 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 497737 points to 22243 points.
+[Open3D DEBUG] Pointcloud down sampled from 591857 points to 26781 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply
+[Open3D DEBUG] Read geometry::PointCloud: 365996 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply
+[Open3D DEBUG] Read geometry::PointCloud: 591857 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 365996 points to 17419 points.
+[Open3D DEBUG] Pointcloud down sampled from 591857 points to 26781 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply
+[Open3D DEBUG] Read geometry::PointCloud: 438537 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply
+[Open3D DEBUG] Read geometry::PointCloud: 434133 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 438537 points to 20549 points.
+[Open3D DEBUG] Pointcloud down sampled from 434133 points to 20261 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply
+[Open3D DEBUG] Read geometry::PointCloud: 497737 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply
+[Open3D DEBUG] Read geometry::PointCloud: 595812 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 497737 points to 22243 points.
+[Open3D DEBUG] Pointcloud down sampled from 595812 points to 26067 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply
+[Open3D DEBUG] Read geometry::PointCloud: 365996 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply
+[Open3D DEBUG] Read geometry::PointCloud: 595812 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 365996 points to 17419 points.
+[Open3D DEBUG] Pointcloud down sampled from 595812 points to 26067 points.
+[Open3D DEBUG] Thread 346767: registration fitness=0.158, corres inlier ratio=0.000, Est. max k = 957223510781243.4
+[Open3D DEBUG] RANSAC exits after 1 validations. Best inlier ratio 1.580612e-01, RMSE 4.272984e-02
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply
+[Open3D DEBUG] Read geometry::PointCloud: 438537 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply
+[Open3D DEBUG] Read geometry::PointCloud: 241592 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 438537 points to 20549 points.
+[Open3D DEBUG] Pointcloud down sampled from 241592 points to 13530 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply
+[Open3D DEBUG] Read geometry::PointCloud: 497737 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply
+[Open3D DEBUG] Read geometry::PointCloud: 503027 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 497737 points to 22243 points.
+[Open3D DEBUG] Pointcloud down sampled from 503027 points to 24000 points.
+[Open3D DEBUG] Thread 367926: registration fitness=0.104, corres inlier ratio=0.001, Est. max k = 43118176161313.98
+[Open3D DEBUG] RANSAC exits after 2 validations. Best inlier ratio 1.044820e-01, RMSE 4.562292e-02
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply
+[Open3D DEBUG] Read geometry::PointCloud: 438537 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply
+[Open3D DEBUG] Read geometry::PointCloud: 94417 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 438537 points to 20549 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply
+[Open3D DEBUG] Read geometry::PointCloud: 365996 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply
+[Open3D DEBUG] Read geometry::PointCloud: 503027 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 365996 points to 17419 points.
+[Open3D DEBUG] Pointcloud down sampled from 94417 points to 5546 points.
+[Open3D DEBUG] Pointcloud down sampled from 503027 points to 24000 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply
+[Open3D DEBUG] Read geometry::PointCloud: 438537 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply
+[Open3D DEBUG] Read geometry::PointCloud: 43529 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 438537 points to 20549 points.
+[Open3D DEBUG] Pointcloud down sampled from 43529 points to 2588 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply
+[Open3D DEBUG] Read geometry::PointCloud: 497737 vertices.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply ...
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply
+[Open3D DEBUG] Read geometry::PointCloud: 434133 vertices.
+[Open3D DEBUG] Read geometry::PointCloud: 495233 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply
+[Open3D DEBUG] Pointcloud down sampled from 497737 points to 22243 points.
+[Open3D DEBUG] Read geometry::PointCloud: 493217 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 495233 points to 24533 points.
+[Open3D DEBUG] Pointcloud down sampled from 434133 points to 20261 points.
+[Open3D DEBUG] Pointcloud down sampled from 493217 points to 23279 points.
+Using RGBD odometry
+voxel_size 0.05
+[Open3D DEBUG] Pointcloud down sampled from 24533 points to 20696 points.
+[Open3D DEBUG] Pointcloud down sampled from 23279 points to 19602 points.
+[Open3D DEBUG] InitializePointCloudForColoredICP
+[Open3D DEBUG] ICP Iteration #0: Fitness 0.1703, RMSE 0.0313
+[Open3D DEBUG] Residual : 1.92e-03 (# of elements : 3524)
+[Open3D DEBUG] ICP Iteration #1: Fitness 0.1787, RMSE 0.0308
+[Open3D DEBUG] Residual : 1.62e-03 (# of elements : 3698)
+[Open3D DEBUG] ICP Iteration #2: Fitness 0.1865, RMSE 0.0307
+[Open3D DEBUG] Residual : 1.38e-03 (# of elements : 3859)
+[Open3D DEBUG] ICP Iteration #3: Fitness 0.1908, RMSE 0.0305
+[Open3D DEBUG] Residual : 1.20e-03 (# of elements : 3949)
+[Open3D DEBUG] ICP Iteration #4: Fitness 0.1952, RMSE 0.0303
+[Open3D DEBUG] Residual : 1.05e-03 (# of elements : 4039)
+[Open3D DEBUG] ICP Iteration #5: Fitness 0.1981, RMSE 0.0302
+[Open3D DEBUG] Residual : 9.16e-04 (# of elements : 4100)
+[Open3D DEBUG] ICP Iteration #6: Fitness 0.1980, RMSE 0.0299
+[Open3D DEBUG] Residual : 8.26e-04 (# of elements : 4097)
+[Open3D DEBUG] ICP Iteration #7: Fitness 0.1980, RMSE 0.0296
+[Open3D DEBUG] Residual : 7.77e-04 (# of elements : 4098)
+[Open3D DEBUG] ICP Iteration #8: Fitness 0.1984, RMSE 0.0295
+[Open3D DEBUG] Residual : 7.47e-04 (# of elements : 4107)
+[Open3D DEBUG] ICP Iteration #9: Fitness 0.1999, RMSE 0.0297
+[Open3D DEBUG] Residual : 7.37e-04 (# of elements : 4138)
+[Open3D DEBUG] ICP Iteration #10: Fitness 0.2014, RMSE 0.0298
+[Open3D DEBUG] Residual : 7.37e-04 (# of elements : 4169)
+[Open3D DEBUG] ICP Iteration #11: Fitness 0.2015, RMSE 0.0298
+[Open3D DEBUG] Residual : 7.24e-04 (# of elements : 4170)
+[Open3D DEBUG] ICP Iteration #12: Fitness 0.2017, RMSE 0.0298
+[Open3D DEBUG] Residual : 7.23e-04 (# of elements : 4174)
+[Open3D DEBUG] ICP Iteration #13: Fitness 0.2016, RMSE 0.0299
+[Open3D DEBUG] Residual : 7.26e-04 (# of elements : 4173)
+[Open3D DEBUG] ICP Iteration #14: Fitness 0.2008, RMSE 0.0298
+[Open3D DEBUG] Residual : 7.19e-04 (# of elements : 4156)
+[Open3D DEBUG] ICP Iteration #15: Fitness 0.2008, RMSE 0.0298
+[Open3D DEBUG] Residual : 7.20e-04 (# of elements : 4155)
+[Open3D DEBUG] ICP Iteration #16: Fitness 0.2007, RMSE 0.0298
+[Open3D DEBUG] Residual : 7.17e-04 (# of elements : 4154)
+[Open3D DEBUG] ICP Iteration #17: Fitness 0.2007, RMSE 0.0298
+[Open3D DEBUG] Residual : 7.20e-04 (# of elements : 4154)
+[Open3D DEBUG] ICP Iteration #18: Fitness 0.2007, RMSE 0.0298
+[Open3D DEBUG] Residual : 7.24e-04 (# of elements : 4154)
+[Open3D DEBUG] ICP Iteration #19: Fitness 0.2009, RMSE 0.0298
+[Open3D DEBUG] Residual : 7.24e-04 (# of elements : 4157)
+[Open3D DEBUG] ICP Iteration #20: Fitness 0.2009, RMSE 0.0298
+[Open3D DEBUG] Residual : 7.30e-04 (# of elements : 4158)
+[Open3D DEBUG] ICP Iteration #21: Fitness 0.2009, RMSE 0.0298
+[Open3D DEBUG] Residual : 7.31e-04 (# of elements : 4158)
+[[-0.57862784  0.00492187 -0.81557685  0.43687423]
+ [-0.00489825  0.99994279  0.00950965  0.01445808]
+ [ 0.81557699  0.00949745 -0.57857062 -0.68622357]
+ [ 0.          0.          0.          1.        ]]
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply
+[Open3D DEBUG] Read geometry::PointCloud: 495233 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply
+[Open3D DEBUG] Read geometry::PointCloud: 822392 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 495233 points to 24533 points.
+[Open3D DEBUG] Pointcloud down sampled from 822392 points to 34633 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply
+[Open3D DEBUG] Read geometry::PointCloud: 365996 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply
+[Open3D DEBUG] Read geometry::PointCloud: 434133 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 365996 points to 17419 points.
+[Open3D DEBUG] Pointcloud down sampled from 434133 points to 20261 points.
+[Open3D DEBUG] Thread 230964: registration fitness=0.068, corres inlier ratio=0.000, Est. max k = 2.073984273359368e+16
+[Open3D DEBUG] Thread 401915: registration fitness=0.101, corres inlier ratio=0.000, Est. max k = 169074804893423.3
+[Open3D DEBUG] RANSAC exits after 2 validations. Best inlier ratio 1.011105e-01, RMSE 4.232906e-02
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply
+[Open3D DEBUG] Read geometry::PointCloud: 497737 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply
+[Open3D DEBUG] Read geometry::PointCloud: 241592 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 497737 points to 22243 points.
+[Open3D DEBUG] Pointcloud down sampled from 241592 points to 13530 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply
+[Open3D DEBUG] Read geometry::PointCloud: 365996 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply
+[Open3D DEBUG] Read geometry::PointCloud: 241592 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 365996 points to 17419 points.
+[Open3D DEBUG] Pointcloud down sampled from 241592 points to 13530 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply
+[Open3D DEBUG] Read geometry::PointCloud: 497737 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply
+[Open3D DEBUG] Read geometry::PointCloud: 94417 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 497737 points to 22243 points.
+[Open3D DEBUG] Pointcloud down sampled from 94417 points to 5546 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply
+[Open3D DEBUG] Read geometry::PointCloud: 497737 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply
+[Open3D DEBUG] Read geometry::PointCloud: 43529 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 497737 points to 22243 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply
+[Open3D DEBUG] Read geometry::PointCloud: 365996 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply
+[Open3D DEBUG] Read geometry::PointCloud: 94417 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 365996 points to 17419 points.
+[Open3D DEBUG] Pointcloud down sampled from 43529 points to 2588 points.
+[Open3D DEBUG] Pointcloud down sampled from 94417 points to 5546 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply
+[Open3D DEBUG] Read geometry::PointCloud: 365996 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply
+[Open3D DEBUG] Read geometry::PointCloud: 438537 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 365996 points to 17419 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply
+[Open3D DEBUG] Read geometry::PointCloud: 365996 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply
+[Open3D DEBUG] Read geometry::PointCloud: 43529 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 365996 points to 17419 points.
+[Open3D DEBUG] Pointcloud down sampled from 438537 points to 20549 points.
+[Open3D DEBUG] Pointcloud down sampled from 43529 points to 2588 points.
+Using RGBD odometry
+voxel_size 0.05
+[Open3D DEBUG] Pointcloud down sampled from 17419 points to 11946 points.
+[Open3D DEBUG] Pointcloud down sampled from 20549 points to 15852 points.
+[Open3D DEBUG] InitializePointCloudForColoredICP
+[Open3D DEBUG] ICP Iteration #0: Fitness 0.3213, RMSE 0.0320
+[Open3D DEBUG] Residual : 7.54e-04 (# of elements : 3838)
+[Open3D DEBUG] ICP Iteration #1: Fitness 0.3315, RMSE 0.0317
+[Open3D DEBUG] Residual : 7.05e-04 (# of elements : 3960)
+[Open3D DEBUG] ICP Iteration #2: Fitness 0.3345, RMSE 0.0315
+[Open3D DEBUG] Residual : 6.80e-04 (# of elements : 3996)
+[Open3D DEBUG] ICP Iteration #3: Fitness 0.3350, RMSE 0.0313
+[Open3D DEBUG] Residual : 6.77e-04 (# of elements : 4002)
+[Open3D DEBUG] ICP Iteration #4: Fitness 0.3333, RMSE 0.0311
+[Open3D DEBUG] Residual : 6.61e-04 (# of elements : 3982)
+[Open3D DEBUG] ICP Iteration #5: Fitness 0.3329, RMSE 0.0311
+[Open3D DEBUG] Residual : 6.62e-04 (# of elements : 3977)
+[Open3D DEBUG] ICP Iteration #6: Fitness 0.3326, RMSE 0.0310
+[Open3D DEBUG] Residual : 6.61e-04 (# of elements : 3973)
+[Open3D DEBUG] ICP Iteration #7: Fitness 0.3314, RMSE 0.0309
+[Open3D DEBUG] Residual : 6.57e-04 (# of elements : 3959)
+[Open3D DEBUG] ICP Iteration #8: Fitness 0.3305, RMSE 0.0309
+[Open3D DEBUG] Residual : 6.55e-04 (# of elements : 3948)
+[Open3D DEBUG] ICP Iteration #9: Fitness 0.3301, RMSE 0.0308
+[Open3D DEBUG] Residual : 6.56e-04 (# of elements : 3943)
+[Open3D DEBUG] ICP Iteration #10: Fitness 0.3305, RMSE 0.0309
+[Open3D DEBUG] Residual : 6.56e-04 (# of elements : 3948)
+[Open3D DEBUG] ICP Iteration #11: Fitness 0.3304, RMSE 0.0308
+[Open3D DEBUG] Residual : 6.54e-04 (# of elements : 3947)
+[Open3D DEBUG] ICP Iteration #12: Fitness 0.3302, RMSE 0.0308
+[Open3D DEBUG] Residual : 6.54e-04 (# of elements : 3945)
+[Open3D DEBUG] ICP Iteration #13: Fitness 0.3302, RMSE 0.0308
+[Open3D DEBUG] Residual : 6.55e-04 (# of elements : 3944)
+[Open3D DEBUG] ICP Iteration #14: Fitness 0.3302, RMSE 0.0308
+[Open3D DEBUG] Residual : 6.55e-04 (# of elements : 3945)
+[Open3D DEBUG] ICP Iteration #15: Fitness 0.3301, RMSE 0.0308
+[Open3D DEBUG] Residual : 6.54e-04 (# of elements : 3943)
+[Open3D DEBUG] ICP Iteration #16: Fitness 0.3302, RMSE 0.0308
+[Open3D DEBUG] Residual : 6.54e-04 (# of elements : 3945)
+[Open3D DEBUG] ICP Iteration #17: Fitness 0.3302, RMSE 0.0308
+[Open3D DEBUG] Residual : 6.54e-04 (# of elements : 3945)
+[Open3D DEBUG] ICP Iteration #18: Fitness 0.3302, RMSE 0.0308
+[Open3D DEBUG] Residual : 6.53e-04 (# of elements : 3944)
+[Open3D DEBUG] ICP Iteration #19: Fitness 0.3302, RMSE 0.0308
+[Open3D DEBUG] Residual : 6.54e-04 (# of elements : 3944)
+[Open3D DEBUG] ICP Iteration #20: Fitness 0.3302, RMSE 0.0308
+[Open3D DEBUG] Residual : 6.54e-04 (# of elements : 3945)
+[Open3D DEBUG] ICP Iteration #21: Fitness 0.3302, RMSE 0.0308
+[Open3D DEBUG] Residual : 6.53e-04 (# of elements : 3944)
+[Open3D DEBUG] ICP Iteration #22: Fitness 0.3302, RMSE 0.0308
+[Open3D DEBUG] Residual : 6.53e-04 (# of elements : 3945)
+[Open3D DEBUG] ICP Iteration #23: Fitness 0.3303, RMSE 0.0308
+[Open3D DEBUG] Residual : 6.53e-04 (# of elements : 3946)
+[Open3D DEBUG] ICP Iteration #24: Fitness 0.3304, RMSE 0.0308
+[Open3D DEBUG] Residual : 6.53e-04 (# of elements : 3947)
+[[ 0.74824616 -0.01267856  0.66330003 -0.16446009]
+ [ 0.01285354  0.99990675  0.00461294  0.02326844]
+ [-0.66329666  0.00507414  0.74833935 -1.32878932]
+ [ 0.          0.          0.          1.        ]]
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply
+[Open3D DEBUG] Read geometry::PointCloud: 365996 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply
+[Open3D DEBUG] Read geometry::PointCloud: 495233 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 365996 points to 17419 points.
+[Open3D DEBUG] Pointcloud down sampled from 495233 points to 24533 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply
+[Open3D DEBUG] Read geometry::PointCloud: 438537 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply
+[Open3D DEBUG] Read geometry::PointCloud: 495233 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 438537 points to 20549 points.
+[Open3D DEBUG] Pointcloud down sampled from 495233 points to 24533 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply
+[Open3D DEBUG] Read geometry::PointCloud: 495233 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply
+[Open3D DEBUG] Read geometry::PointCloud: 591857 vertices.
+Using RGBD odometry
+voxel_size 0.05
+[Open3D DEBUG] Pointcloud down sampled from 20549 points to 15852 points.
+[Open3D DEBUG] Pointcloud down sampled from 24533 points to 20696 points.
+[Open3D DEBUG] Pointcloud down sampled from 495233 points to 24533 points.
+[Open3D DEBUG] InitializePointCloudForColoredICP
+[Open3D DEBUG] ICP Iteration #0: Fitness 0.1587, RMSE 0.0310
+[Open3D DEBUG] Residual : 7.68e-04 (# of elements : 2515)
+[Open3D DEBUG] ICP Iteration #1: Fitness 0.1654, RMSE 0.0305
+[Open3D DEBUG] Residual : 6.80e-04 (# of elements : 2622)
+[Open3D DEBUG] ICP Iteration #2: Fitness 0.1737, RMSE 0.0306
+[Open3D DEBUG] Residual : 6.46e-04 (# of elements : 2754)
+[Open3D DEBUG] ICP Iteration #3: Fitness 0.1825, RMSE 0.0305
+[Open3D DEBUG] Residual : 6.19e-04 (# of elements : 2893)
+[Open3D DEBUG] ICP Iteration #4: Fitness 0.1908, RMSE 0.0302
+[Open3D DEBUG] Residual : 5.80e-04 (# of elements : 3024)
+[Open3D DEBUG] ICP Iteration #5: Fitness 0.2004, RMSE 0.0302
+[Open3D DEBUG] Residual : 5.64e-04 (# of elements : 3176)
+[Open3D DEBUG] ICP Iteration #6: Fitness 0.2049, RMSE 0.0298
+[Open3D DEBUG] Residual : 5.38e-04 (# of elements : 3248)
+[Open3D DEBUG] ICP Iteration #7: Fitness 0.2110, RMSE 0.0298
+[Open3D DEBUG] Residual : 5.26e-04 (# of elements : 3344)
+[Open3D DEBUG] ICP Iteration #8: Fitness 0.2152, RMSE 0.0296
+[Open3D DEBUG] Residual : 5.11e-04 (# of elements : 3412)
+[Open3D DEBUG] ICP Iteration #9: Fitness 0.2186, RMSE 0.0295
+[Open3D DEBUG] Residual : 5.02e-04 (# of elements : 3465)
+[Open3D DEBUG] ICP Iteration #10: Fitness 0.2203, RMSE 0.0293
+[Open3D DEBUG] Residual : 4.94e-04 (# of elements : 3492)
+[Open3D DEBUG] ICP Iteration #11: Fitness 0.2214, RMSE 0.0292
+[Open3D DEBUG] Residual : 4.88e-04 (# of elements : 3510)
+[Open3D DEBUG] ICP Iteration #12: Fitness 0.2222, RMSE 0.0292
+[Open3D DEBUG] Residual : 4.86e-04 (# of elements : 3523)
+[Open3D DEBUG] ICP Iteration #13: Fitness 0.2230, RMSE 0.0292
+[Open3D DEBUG] Residual : 4.86e-04 (# of elements : 3535)
+[Open3D DEBUG] ICP Iteration #14: Fitness 0.2233, RMSE 0.0292
+[Open3D DEBUG] Residual : 4.89e-04 (# of elements : 3539)
+[Open3D DEBUG] ICP Iteration #15: Fitness 0.2228, RMSE 0.0291
+[Open3D DEBUG] Residual : 4.88e-04 (# of elements : 3532)
+[Open3D DEBUG] ICP Iteration #16: Fitness 0.2228, RMSE 0.0291
+[Open3D DEBUG] Residual : 4.86e-04 (# of elements : 3532)
+[Open3D DEBUG] ICP Iteration #17: Fitness 0.2231, RMSE 0.0291
+[Open3D DEBUG] Residual : 4.89e-04 (# of elements : 3537)
+[Open3D DEBUG] ICP Iteration #18: Fitness 0.2232, RMSE 0.0291
+[Open3D DEBUG] Residual : 4.90e-04 (# of elements : 3538)
+[Open3D DEBUG] ICP Iteration #19: Fitness 0.2231, RMSE 0.0291
+[Open3D DEBUG] Residual : 4.90e-04 (# of elements : 3537)
+[Open3D DEBUG] ICP Iteration #20: Fitness 0.2232, RMSE 0.0291
+[Open3D DEBUG] Residual : 4.90e-04 (# of elements : 3538)
+[Open3D DEBUG] ICP Iteration #21: Fitness 0.2229, RMSE 0.0290
+[Open3D DEBUG] Residual : 4.88e-04 (# of elements : 3533)
+[Open3D DEBUG] ICP Iteration #22: Fitness 0.2224, RMSE 0.0289
+[Open3D DEBUG] Residual : 4.85e-04 (# of elements : 3526)
+[Open3D DEBUG] ICP Iteration #23: Fitness 0.2227, RMSE 0.0290
+[Open3D DEBUG] Residual : 4.86e-04 (# of elements : 3530)
+[Open3D DEBUG] ICP Iteration #24: Fitness 0.2225, RMSE 0.0289
+[Open3D DEBUG] Residual : 4.86e-04 (# of elements : 3527)
+[Open3D DEBUG] ICP Iteration #25: Fitness 0.2227, RMSE 0.0290
+[Open3D DEBUG] Residual : 4.87e-04 (# of elements : 3531)
+[Open3D DEBUG] ICP Iteration #26: Fitness 0.2226, RMSE 0.0289
+[Open3D DEBUG] Residual : 4.84e-04 (# of elements : 3529)
+[Open3D DEBUG] ICP Iteration #27: Fitness 0.2228, RMSE 0.0290
+[Open3D DEBUG] Residual : 4.87e-04 (# of elements : 3532)
+[Open3D DEBUG] ICP Iteration #28: Fitness 0.2227, RMSE 0.0290
+[Open3D DEBUG] Residual : 4.87e-04 (# of elements : 3531)
+[Open3D DEBUG] ICP Iteration #29: Fitness 0.2227, RMSE 0.0289
+[Open3D DEBUG] Residual : 4.87e-04 (# of elements : 3530)
+[[ 7.56012024e-01 -4.37137361e-03 -6.54543132e-01  4.58206518e-01]
+ [ 3.18732700e-04  9.99980039e-01 -6.31023442e-03  2.11097396e-02]
+ [ 6.54557651e-01  4.56198879e-03  7.55998327e-01 -1.36560103e+00]
+ [ 0.00000000e+00  0.00000000e+00  0.00000000e+00  1.00000000e+00]]
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply
+[Open3D DEBUG] Read geometry::PointCloud: 438537 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply
+[Open3D DEBUG] Read geometry::PointCloud: 493217 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 438537 points to 20549 points.
+[Open3D DEBUG] Pointcloud down sampled from 591857 points to 26781 points.
+[Open3D DEBUG] Pointcloud down sampled from 493217 points to 23279 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply
+[Open3D DEBUG] Read geometry::PointCloud: 365996 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply
+[Open3D DEBUG] Read geometry::PointCloud: 493217 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 365996 points to 17419 points.
+[Open3D DEBUG] Pointcloud down sampled from 493217 points to 23279 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply
+[Open3D DEBUG] Read geometry::PointCloud: 365996 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply
+[Open3D DEBUG] Read geometry::PointCloud: 822392 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 365996 points to 17419 points.
+[Open3D DEBUG] Pointcloud down sampled from 822392 points to 34633 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply
+[Open3D DEBUG] Read geometry::PointCloud: 438537 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply
+[Open3D DEBUG] Read geometry::PointCloud: 822392 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 438537 points to 20549 points.
+[Open3D DEBUG] Pointcloud down sampled from 822392 points to 34633 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply
+[Open3D DEBUG] Read geometry::PointCloud: 495233 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply
+[Open3D DEBUG] Read geometry::PointCloud: 595812 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 495233 points to 24533 points.
+[Open3D DEBUG] Pointcloud down sampled from 595812 points to 26067 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply
+[Open3D DEBUG] Read geometry::PointCloud: 493217 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply
+[Open3D DEBUG] Read geometry::PointCloud: 822392 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 493217 points to 23279 points.
+[Open3D DEBUG] Pointcloud down sampled from 822392 points to 34633 points.
+Using RGBD odometry
+voxel_size 0.05
+[Open3D DEBUG] Pointcloud down sampled from 23279 points to 19602 points.
+[Open3D DEBUG] Pointcloud down sampled from 34633 points to 29326 points.
+[Open3D DEBUG] InitializePointCloudForColoredICP
+[Open3D DEBUG] ICP Iteration #0: Fitness 0.2339, RMSE 0.0319
+[Open3D DEBUG] Residual : 1.54e-03 (# of elements : 4585)
+[Open3D DEBUG] ICP Iteration #1: Fitness 0.2483, RMSE 0.0312
+[Open3D DEBUG] Residual : 1.41e-03 (# of elements : 4867)
+[Open3D DEBUG] ICP Iteration #2: Fitness 0.2597, RMSE 0.0308
+[Open3D DEBUG] Residual : 1.30e-03 (# of elements : 5091)
+[Open3D DEBUG] ICP Iteration #3: Fitness 0.2675, RMSE 0.0307
+[Open3D DEBUG] Residual : 1.24e-03 (# of elements : 5244)
+[Open3D DEBUG] ICP Iteration #4: Fitness 0.2706, RMSE 0.0305
+[Open3D DEBUG] Residual : 1.20e-03 (# of elements : 5305)
+[Open3D DEBUG] ICP Iteration #5: Fitness 0.2727, RMSE 0.0304
+[Open3D DEBUG] Residual : 1.16e-03 (# of elements : 5345)
+[Open3D DEBUG] ICP Iteration #6: Fitness 0.2727, RMSE 0.0303
+[Open3D DEBUG] Residual : 1.13e-03 (# of elements : 5346)
+[Open3D DEBUG] ICP Iteration #7: Fitness 0.2737, RMSE 0.0303
+[Open3D DEBUG] Residual : 1.12e-03 (# of elements : 5366)
+[Open3D DEBUG] ICP Iteration #8: Fitness 0.2740, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.12e-03 (# of elements : 5370)
+[Open3D DEBUG] ICP Iteration #9: Fitness 0.2736, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 5364)
+[Open3D DEBUG] ICP Iteration #10: Fitness 0.2734, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 5360)
+[Open3D DEBUG] ICP Iteration #11: Fitness 0.2738, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 5367)
+[Open3D DEBUG] ICP Iteration #12: Fitness 0.2740, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 5371)
+[Open3D DEBUG] ICP Iteration #13: Fitness 0.2740, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 5371)
+[Open3D DEBUG] ICP Iteration #14: Fitness 0.2735, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 5361)
+[Open3D DEBUG] ICP Iteration #15: Fitness 0.2733, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 5358)
+[Open3D DEBUG] ICP Iteration #16: Fitness 0.2732, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 5355)
+[Open3D DEBUG] ICP Iteration #17: Fitness 0.2729, RMSE 0.0301
+[Open3D DEBUG] Residual : 1.10e-03 (# of elements : 5349)
+[Open3D DEBUG] ICP Iteration #18: Fitness 0.2728, RMSE 0.0301
+[Open3D DEBUG] Residual : 1.10e-03 (# of elements : 5348)
+[Open3D DEBUG] ICP Iteration #19: Fitness 0.2729, RMSE 0.0301
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 5349)
+[Open3D DEBUG] ICP Iteration #20: Fitness 0.2729, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.10e-03 (# of elements : 5350)
+[Open3D DEBUG] ICP Iteration #21: Fitness 0.2729, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.10e-03 (# of elements : 5349)
+[Open3D DEBUG] ICP Iteration #22: Fitness 0.2728, RMSE 0.0301
+[Open3D DEBUG] Residual : 1.10e-03 (# of elements : 5347)
+[Open3D DEBUG] ICP Iteration #23: Fitness 0.2730, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 5351)
+[Open3D DEBUG] ICP Iteration #24: Fitness 0.2731, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 5353)
+[Open3D DEBUG] ICP Iteration #25: Fitness 0.2730, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 5352)
+[Open3D DEBUG] ICP Iteration #26: Fitness 0.2731, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 5353)
+[Open3D DEBUG] ICP Iteration #27: Fitness 0.2731, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 5353)
+[Open3D DEBUG] ICP Iteration #28: Fitness 0.2731, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 5354)
+[Open3D DEBUG] ICP Iteration #29: Fitness 0.2732, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 5355)
+[Open3D DEBUG] ICP Iteration #30: Fitness 0.2731, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 5354)
+[Open3D DEBUG] ICP Iteration #31: Fitness 0.2731, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 5353)
+[Open3D DEBUG] ICP Iteration #32: Fitness 0.2729, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 5349)
+[Open3D DEBUG] ICP Iteration #33: Fitness 0.2728, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.10e-03 (# of elements : 5348)
+[Open3D DEBUG] ICP Iteration #34: Fitness 0.2729, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.10e-03 (# of elements : 5350)
+[Open3D DEBUG] ICP Iteration #35: Fitness 0.2729, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 5349)
+[Open3D DEBUG] ICP Iteration #36: Fitness 0.2729, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.10e-03 (# of elements : 5350)
+[Open3D DEBUG] ICP Iteration #37: Fitness 0.2728, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.10e-03 (# of elements : 5348)
+[Open3D DEBUG] ICP Iteration #38: Fitness 0.2728, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.10e-03 (# of elements : 5348)
+[Open3D DEBUG] ICP Iteration #39: Fitness 0.2730, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 5351)
+[Open3D DEBUG] ICP Iteration #40: Fitness 0.2729, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 5350)
+[Open3D DEBUG] ICP Iteration #41: Fitness 0.2728, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.10e-03 (# of elements : 5347)
+[Open3D DEBUG] ICP Iteration #42: Fitness 0.2728, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.10e-03 (# of elements : 5347)
+[Open3D DEBUG] ICP Iteration #43: Fitness 0.2729, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.10e-03 (# of elements : 5350)
+[Open3D DEBUG] ICP Iteration #44: Fitness 0.2730, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 5352)
+[Open3D DEBUG] ICP Iteration #45: Fitness 0.2730, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 5352)
+[Open3D DEBUG] ICP Iteration #46: Fitness 0.2728, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.10e-03 (# of elements : 5348)
+[Open3D DEBUG] ICP Iteration #47: Fitness 0.2727, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.10e-03 (# of elements : 5346)
+[Open3D DEBUG] ICP Iteration #48: Fitness 0.2727, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.10e-03 (# of elements : 5346)
+[Open3D DEBUG] ICP Iteration #49: Fitness 0.2729, RMSE 0.0302
+[Open3D DEBUG] Residual : 1.10e-03 (# of elements : 5350)
+[[ 3.72930042e-01  6.47426529e-03 -9.27836876e-01 -2.47323010e-01]
+ [-8.03211474e-04  9.99977534e-01  6.65481003e-03 -6.15012652e-03]
+ [ 9.27859116e-01 -1.73652936e-03  3.72926864e-01 -9.22485143e-01]
+ [ 0.00000000e+00  0.00000000e+00  0.00000000e+00  1.00000000e+00]]
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply
+[Open3D DEBUG] Read geometry::PointCloud: 493217 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply
+[Open3D DEBUG] Read geometry::PointCloud: 591857 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 493217 points to 23279 points.
+[Open3D DEBUG] Pointcloud down sampled from 591857 points to 26781 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply
+[Open3D DEBUG] Read geometry::PointCloud: 438537 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply
+[Open3D DEBUG] Read geometry::PointCloud: 591857 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 438537 points to 20549 points.
+[Open3D DEBUG] Pointcloud down sampled from 591857 points to 26781 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply
+[Open3D DEBUG] Read geometry::PointCloud: 495233 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply
+[Open3D DEBUG] Read geometry::PointCloud: 503027 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 495233 points to 24533 points.
+[Open3D DEBUG] Pointcloud down sampled from 503027 points to 24000 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply
+[Open3D DEBUG] Read geometry::PointCloud: 438537 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply
+[Open3D DEBUG] Read geometry::PointCloud: 595812 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 438537 points to 20549 points.
+[Open3D DEBUG] Pointcloud down sampled from 595812 points to 26067 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply
+[Open3D DEBUG] Read geometry::PointCloud: 493217 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply
+[Open3D DEBUG] Read geometry::PointCloud: 595812 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 493217 points to 23279 points.
+[Open3D DEBUG] Pointcloud down sampled from 595812 points to 26067 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply
+[Open3D DEBUG] Read geometry::PointCloud: 495233 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply
+[Open3D DEBUG] Read geometry::PointCloud: 434133 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 495233 points to 24533 points.
+[Open3D DEBUG] Pointcloud down sampled from 434133 points to 20261 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply
+[Open3D DEBUG] Read geometry::PointCloud: 438537 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply
+[Open3D DEBUG] Read geometry::PointCloud: 503027 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 438537 points to 20549 points.
+[Open3D DEBUG] Pointcloud down sampled from 503027 points to 24000 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply
+[Open3D DEBUG] Read geometry::PointCloud: 493217 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply
+[Open3D DEBUG] Read geometry::PointCloud: 503027 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 493217 points to 23279 points.
+[Open3D DEBUG] Pointcloud down sampled from 503027 points to 24000 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply
+[Open3D DEBUG] Read geometry::PointCloud: 495233 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply
+[Open3D DEBUG] Read geometry::PointCloud: 241592 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 495233 points to 24533 points.
+[Open3D DEBUG] Pointcloud down sampled from 241592 points to 13530 points.
+[Open3D DEBUG] Thread 873635: registration fitness=0.060, corres inlier ratio=0.000, Est. max k = 514210976865955.6
+[Open3D DEBUG] RANSAC exits after 1 validations. Best inlier ratio 5.956494e-02, RMSE 4.336124e-02
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply
+[Open3D DEBUG] Read geometry::PointCloud: 822392 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply
+[Open3D DEBUG] Read geometry::PointCloud: 94417 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 822392 points to 34633 points.
+[Open3D DEBUG] Pointcloud down sampled from 94417 points to 5546 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply
+[Open3D DEBUG] Read geometry::PointCloud: 495233 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply
+[Open3D DEBUG] Read geometry::PointCloud: 94417 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 495233 points to 24533 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply
+[Open3D DEBUG] Read geometry::PointCloud: 822392 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply
+[Open3D DEBUG] Read geometry::PointCloud: 43529 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 822392 points to 34633 points.
+[Open3D DEBUG] Pointcloud down sampled from 94417 points to 5546 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply
+[Open3D DEBUG] Read geometry::PointCloud: 493217 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply
+[Open3D DEBUG] Read geometry::PointCloud: 434133 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 493217 points to 23279 points.
+[Open3D DEBUG] Pointcloud down sampled from 43529 points to 2588 points.
+[Open3D DEBUG] Pointcloud down sampled from 434133 points to 20261 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply
+[Open3D DEBUG] Read geometry::PointCloud: 495233 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply
+[Open3D DEBUG] Read geometry::PointCloud: 43529 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 495233 points to 24533 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply
+[Open3D DEBUG] Read geometry::PointCloud: 591857 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply
+[Open3D DEBUG] Read geometry::PointCloud: 595812 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 591857 points to 26781 points.
+[Open3D DEBUG] Pointcloud down sampled from 43529 points to 2588 points.
+[Open3D DEBUG] Pointcloud down sampled from 595812 points to 26067 points.
+Using RGBD odometry
+voxel_size 0.05
+[Open3D DEBUG] Pointcloud down sampled from 26781 points to 18134 points.
+[Open3D DEBUG] Pointcloud down sampled from 26067 points to 17938 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply
+[Open3D DEBUG] Read geometry::PointCloud: 503027 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply
+[Open3D DEBUG] Read geometry::PointCloud: 434133 vertices.
+[Open3D DEBUG] InitializePointCloudForColoredICP
+[Open3D DEBUG] Pointcloud down sampled from 503027 points to 24000 points.
+[Open3D DEBUG] ICP Iteration #0: Fitness 0.2060, RMSE 0.0329
+[Open3D DEBUG] Residual : 1.04e-03 (# of elements : 3736)
+[Open3D DEBUG] ICP Iteration #1: Fitness 0.2168, RMSE 0.0322
+[Open3D DEBUG] Residual : 9.43e-04 (# of elements : 3931)
+[Open3D DEBUG] ICP Iteration #2: Fitness 0.2219, RMSE 0.0313
+[Open3D DEBUG] Residual : 8.11e-04 (# of elements : 4024)
+[Open3D DEBUG] ICP Iteration #3: Fitness 0.2276, RMSE 0.0310
+[Open3D DEBUG] Residual : 7.55e-04 (# of elements : 4128)
+[Open3D DEBUG] ICP Iteration #4: Fitness 0.2303, RMSE 0.0308
+[Open3D DEBUG] Residual : 7.04e-04 (# of elements : 4176)
+[Open3D DEBUG] ICP Iteration #5: Fitness 0.2318, RMSE 0.0306
+[Open3D DEBUG] Residual : 6.97e-04 (# of elements : 4203)
+[Open3D DEBUG] ICP Iteration #6: Fitness 0.2329, RMSE 0.0306
+[Open3D DEBUG] Residual : 7.01e-04 (# of elements : 4224)
+[Open3D DEBUG] ICP Iteration #7: Fitness 0.2334, RMSE 0.0306
+[Open3D DEBUG] Residual : 7.03e-04 (# of elements : 4233)
+[Open3D DEBUG] ICP Iteration #8: Fitness 0.2340, RMSE 0.0307
+[Open3D DEBUG] Residual : 7.06e-04 (# of elements : 4243)
+[Open3D DEBUG] ICP Iteration #9: Fitness 0.2340, RMSE 0.0307
+[Open3D DEBUG] Residual : 7.06e-04 (# of elements : 4244)
+[Open3D DEBUG] ICP Iteration #10: Fitness 0.2338, RMSE 0.0307
+[Open3D DEBUG] Residual : 7.02e-04 (# of elements : 4239)
+[Open3D DEBUG] ICP Iteration #11: Fitness 0.2336, RMSE 0.0307
+[Open3D DEBUG] Residual : 7.00e-04 (# of elements : 4237)
+[Open3D DEBUG] ICP Iteration #12: Fitness 0.2338, RMSE 0.0307
+[Open3D DEBUG] Residual : 7.02e-04 (# of elements : 4240)
+[Open3D DEBUG] ICP Iteration #13: Fitness 0.2343, RMSE 0.0307
+[Open3D DEBUG] Residual : 7.02e-04 (# of elements : 4248)
+[Open3D DEBUG] ICP Iteration #14: Fitness 0.2343, RMSE 0.0307
+[Open3D DEBUG] Residual : 7.01e-04 (# of elements : 4249)
+[Open3D DEBUG] ICP Iteration #15: Fitness 0.2341, RMSE 0.0307
+[Open3D DEBUG] Residual : 7.03e-04 (# of elements : 4246)
+[Open3D DEBUG] ICP Iteration #16: Fitness 0.2343, RMSE 0.0307
+[Open3D DEBUG] Residual : 7.02e-04 (# of elements : 4248)
+[Open3D DEBUG] ICP Iteration #17: Fitness 0.2343, RMSE 0.0307
+[Open3D DEBUG] Residual : 7.02e-04 (# of elements : 4248)
+[Open3D DEBUG] ICP Iteration #18: Fitness 0.2343, RMSE 0.0307
+[Open3D DEBUG] Residual : 7.03e-04 (# of elements : 4248)
+[[ 0.88780784  0.01139004 -0.46007338  0.1427589 ]
+ [-0.00271956  0.99980608  0.01950426 -0.06427116]
+ [ 0.46020631 -0.01606483  0.88766664 -1.65738002]
+ [ 0.          0.          0.          1.        ]]
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply
+[Open3D DEBUG] Read geometry::PointCloud: 591857 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply
+[Open3D DEBUG] Read geometry::PointCloud: 503027 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 591857 points to 26781 points.
+[Open3D DEBUG] Pointcloud down sampled from 434133 points to 20261 points.
+[Open3D DEBUG] Pointcloud down sampled from 503027 points to 24000 points.
+Using RGBD odometry
+voxel_size 0.05
+[Open3D DEBUG] Pointcloud down sampled from 24000 points to 19155 points.
+[Open3D DEBUG] Pointcloud down sampled from 20261 points to 15874 points.
+[Open3D DEBUG] InitializePointCloudForColoredICP
+[Open3D DEBUG] ICP Iteration #0: Fitness 0.2714, RMSE 0.0303
+[Open3D DEBUG] Residual : 1.06e-03 (# of elements : 5198)
+[Open3D DEBUG] ICP Iteration #1: Fitness 0.2754, RMSE 0.0294
+[Open3D DEBUG] Residual : 9.41e-04 (# of elements : 5275)
+[Open3D DEBUG] ICP Iteration #2: Fitness 0.2762, RMSE 0.0291
+[Open3D DEBUG] Residual : 9.03e-04 (# of elements : 5290)
+[Open3D DEBUG] ICP Iteration #3: Fitness 0.2757, RMSE 0.0290
+[Open3D DEBUG] Residual : 8.93e-04 (# of elements : 5281)
+[Open3D DEBUG] ICP Iteration #4: Fitness 0.2759, RMSE 0.0290
+[Open3D DEBUG] Residual : 8.94e-04 (# of elements : 5284)
+[Open3D DEBUG] ICP Iteration #5: Fitness 0.2756, RMSE 0.0290
+[Open3D DEBUG] Residual : 8.83e-04 (# of elements : 5279)
+[[ 8.59937886e-01  2.16750718e-02 -5.09938254e-01  1.56056037e-01]
+ [-1.24247437e-02  9.99690788e-01  2.15395917e-02 -7.43388982e-04]
+ [ 5.10247447e-01 -1.21868589e-02  8.59941290e-01 -2.07617007e+00]
+ [ 0.00000000e+00  0.00000000e+00  0.00000000e+00  1.00000000e+00]]
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply
+[Open3D DEBUG] Read geometry::PointCloud: 503027 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply
+[Open3D DEBUG] Read geometry::PointCloud: 241592 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 503027 points to 24000 points.
+[Open3D DEBUG] Pointcloud down sampled from 241592 points to 13530 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply
+[Open3D DEBUG] Read geometry::PointCloud: 493217 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply
+[Open3D DEBUG] Read geometry::PointCloud: 241592 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 493217 points to 23279 points.
+[Open3D DEBUG] Pointcloud down sampled from 241592 points to 13530 points.
+[Open3D DEBUG] Thread 597313: registration fitness=0.065, corres inlier ratio=0.000, Est. max k = 8888504028683003
+[Open3D DEBUG] RANSAC exits after 1 validations. Best inlier ratio 6.537500e-02, RMSE 4.606082e-02
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply
+[Open3D DEBUG] Read geometry::PointCloud: 503027 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply
+[Open3D DEBUG] Read geometry::PointCloud: 94417 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 503027 points to 24000 points.
+[Open3D DEBUG] Pointcloud down sampled from 94417 points to 5546 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply
+[Open3D DEBUG] Read geometry::PointCloud: 493217 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply
+[Open3D DEBUG] Read geometry::PointCloud: 94417 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 493217 points to 23279 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply
+[Open3D DEBUG] Read geometry::PointCloud: 503027 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply
+[Open3D DEBUG] Read geometry::PointCloud: 43529 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 503027 points to 24000 points.
+[Open3D DEBUG] Pointcloud down sampled from 94417 points to 5546 points.
+[Open3D DEBUG] Pointcloud down sampled from 43529 points to 2588 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply
+[Open3D DEBUG] Read geometry::PointCloud: 591857 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply
+[Open3D DEBUG] Read geometry::PointCloud: 434133 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 591857 points to 26781 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply
+[Open3D DEBUG] Read geometry::PointCloud: 493217 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply
+[Open3D DEBUG] Read geometry::PointCloud: 43529 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 493217 points to 23279 points.
+[Open3D DEBUG] Pointcloud down sampled from 434133 points to 20261 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply
+[Open3D DEBUG] Read geometry::PointCloud: 434133 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply
+[Open3D DEBUG] Read geometry::PointCloud: 241592 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 434133 points to 20261 points.
+[Open3D DEBUG] Pointcloud down sampled from 43529 points to 2588 points.
+[Open3D DEBUG] Pointcloud down sampled from 241592 points to 13530 points.
+Using RGBD odometry
+voxel_size 0.05
+[Open3D DEBUG] Pointcloud down sampled from 20261 points to 15874 points.
+[Open3D DEBUG] Pointcloud down sampled from 13530 points to 10212 points.
+[Open3D DEBUG] InitializePointCloudForColoredICP
+[Open3D DEBUG] ICP Iteration #0: Fitness 0.2285, RMSE 0.0311
+[Open3D DEBUG] Residual : 9.03e-04 (# of elements : 3628)
+[Open3D DEBUG] ICP Iteration #1: Fitness 0.2440, RMSE 0.0305
+[Open3D DEBUG] Residual : 8.54e-04 (# of elements : 3873)
+[Open3D DEBUG] ICP Iteration #2: Fitness 0.2483, RMSE 0.0304
+[Open3D DEBUG] Residual : 8.46e-04 (# of elements : 3942)
+[Open3D DEBUG] ICP Iteration #3: Fitness 0.2513, RMSE 0.0307
+[Open3D DEBUG] Residual : 8.50e-04 (# of elements : 3989)
+[Open3D DEBUG] ICP Iteration #4: Fitness 0.2518, RMSE 0.0309
+[Open3D DEBUG] Residual : 8.56e-04 (# of elements : 3997)
+[Open3D DEBUG] ICP Iteration #5: Fitness 0.2526, RMSE 0.0311
+[Open3D DEBUG] Residual : 8.52e-04 (# of elements : 4009)
+[Open3D DEBUG] ICP Iteration #6: Fitness 0.2532, RMSE 0.0312
+[Open3D DEBUG] Residual : 8.63e-04 (# of elements : 4020)
+[Open3D DEBUG] ICP Iteration #7: Fitness 0.2544, RMSE 0.0313
+[Open3D DEBUG] Residual : 8.70e-04 (# of elements : 4039)
+[Open3D DEBUG] ICP Iteration #8: Fitness 0.2561, RMSE 0.0315
+[Open3D DEBUG] Residual : 8.86e-04 (# of elements : 4066)
+[Open3D DEBUG] ICP Iteration #9: Fitness 0.2558, RMSE 0.0316
+[Open3D DEBUG] Residual : 8.79e-04 (# of elements : 4061)
+[Open3D DEBUG] ICP Iteration #10: Fitness 0.2553, RMSE 0.0316
+[Open3D DEBUG] Residual : 8.81e-04 (# of elements : 4053)
+[Open3D DEBUG] ICP Iteration #11: Fitness 0.2539, RMSE 0.0315
+[Open3D DEBUG] Residual : 8.72e-04 (# of elements : 4030)
+[Open3D DEBUG] ICP Iteration #12: Fitness 0.2539, RMSE 0.0315
+[Open3D DEBUG] Residual : 8.73e-04 (# of elements : 4031)
+[Open3D DEBUG] ICP Iteration #13: Fitness 0.2538, RMSE 0.0314
+[Open3D DEBUG] Residual : 8.70e-04 (# of elements : 4029)
+[Open3D DEBUG] ICP Iteration #14: Fitness 0.2531, RMSE 0.0313
+[Open3D DEBUG] Residual : 8.65e-04 (# of elements : 4017)
+[Open3D DEBUG] ICP Iteration #15: Fitness 0.2523, RMSE 0.0312
+[Open3D DEBUG] Residual : 8.59e-04 (# of elements : 4005)
+[Open3D DEBUG] ICP Iteration #16: Fitness 0.2517, RMSE 0.0311
+[Open3D DEBUG] Residual : 8.56e-04 (# of elements : 3995)
+[Open3D DEBUG] ICP Iteration #17: Fitness 0.2515, RMSE 0.0311
+[Open3D DEBUG] Residual : 8.50e-04 (# of elements : 3993)
+[Open3D DEBUG] ICP Iteration #18: Fitness 0.2510, RMSE 0.0311
+[Open3D DEBUG] Residual : 8.48e-04 (# of elements : 3985)
+[Open3D DEBUG] ICP Iteration #19: Fitness 0.2512, RMSE 0.0311
+[Open3D DEBUG] Residual : 8.50e-04 (# of elements : 3987)
+[Open3D DEBUG] ICP Iteration #20: Fitness 0.2512, RMSE 0.0311
+[Open3D DEBUG] Residual : 8.49e-04 (# of elements : 3988)
+[Open3D DEBUG] ICP Iteration #21: Fitness 0.2514, RMSE 0.0311
+[Open3D DEBUG] Residual : 8.58e-04 (# of elements : 3990)
+[Open3D DEBUG] ICP Iteration #22: Fitness 0.2510, RMSE 0.0310
+[Open3D DEBUG] Residual : 8.59e-04 (# of elements : 3984)
+[Open3D DEBUG] ICP Iteration #23: Fitness 0.2511, RMSE 0.0310
+[Open3D DEBUG] Residual : 8.63e-04 (# of elements : 3986)
+[Open3D DEBUG] ICP Iteration #24: Fitness 0.2510, RMSE 0.0309
+[Open3D DEBUG] Residual : 8.63e-04 (# of elements : 3985)
+[Open3D DEBUG] ICP Iteration #25: Fitness 0.2508, RMSE 0.0308
+[Open3D DEBUG] Residual : 8.55e-04 (# of elements : 3981)
+[Open3D DEBUG] ICP Iteration #26: Fitness 0.2505, RMSE 0.0307
+[Open3D DEBUG] Residual : 8.58e-04 (# of elements : 3976)
+[Open3D DEBUG] ICP Iteration #27: Fitness 0.2502, RMSE 0.0307
+[Open3D DEBUG] Residual : 8.60e-04 (# of elements : 3972)
+[Open3D DEBUG] ICP Iteration #28: Fitness 0.2505, RMSE 0.0307
+[Open3D DEBUG] Residual : 8.63e-04 (# of elements : 3976)
+[Open3D DEBUG] ICP Iteration #29: Fitness 0.2507, RMSE 0.0306
+[Open3D DEBUG] Residual : 8.66e-04 (# of elements : 3980)
+[Open3D DEBUG] ICP Iteration #30: Fitness 0.2507, RMSE 0.0306
+[Open3D DEBUG] Residual : 8.69e-04 (# of elements : 3979)
+[Open3D DEBUG] ICP Iteration #31: Fitness 0.2507, RMSE 0.0306
+[Open3D DEBUG] Residual : 8.74e-04 (# of elements : 3979)
+[Open3D DEBUG] ICP Iteration #32: Fitness 0.2504, RMSE 0.0306
+[Open3D DEBUG] Residual : 8.81e-04 (# of elements : 3975)
+[Open3D DEBUG] ICP Iteration #33: Fitness 0.2497, RMSE 0.0305
+[Open3D DEBUG] Residual : 8.93e-04 (# of elements : 3964)
+[Open3D DEBUG] ICP Iteration #34: Fitness 0.2495, RMSE 0.0305
+[Open3D DEBUG] Residual : 8.97e-04 (# of elements : 3961)
+[Open3D DEBUG] ICP Iteration #35: Fitness 0.2491, RMSE 0.0305
+[Open3D DEBUG] Residual : 8.98e-04 (# of elements : 3954)
+[Open3D DEBUG] ICP Iteration #36: Fitness 0.2490, RMSE 0.0305
+[Open3D DEBUG] Residual : 9.00e-04 (# of elements : 3953)
+[Open3D DEBUG] ICP Iteration #37: Fitness 0.2485, RMSE 0.0305
+[Open3D DEBUG] Residual : 9.05e-04 (# of elements : 3945)
+[Open3D DEBUG] ICP Iteration #38: Fitness 0.2488, RMSE 0.0305
+[Open3D DEBUG] Residual : 9.11e-04 (# of elements : 3949)
+[Open3D DEBUG] ICP Iteration #39: Fitness 0.2485, RMSE 0.0305
+[Open3D DEBUG] Residual : 9.16e-04 (# of elements : 3945)
+[Open3D DEBUG] ICP Iteration #40: Fitness 0.2483, RMSE 0.0305
+[Open3D DEBUG] Residual : 9.21e-04 (# of elements : 3941)
+[Open3D DEBUG] ICP Iteration #41: Fitness 0.2475, RMSE 0.0305
+[Open3D DEBUG] Residual : 9.19e-04 (# of elements : 3929)
+[Open3D DEBUG] ICP Iteration #42: Fitness 0.2473, RMSE 0.0305
+[Open3D DEBUG] Residual : 9.20e-04 (# of elements : 3926)
+[Open3D DEBUG] ICP Iteration #43: Fitness 0.2471, RMSE 0.0305
+[Open3D DEBUG] Residual : 9.23e-04 (# of elements : 3923)
+[Open3D DEBUG] ICP Iteration #44: Fitness 0.2471, RMSE 0.0305
+[Open3D DEBUG] Residual : 9.25e-04 (# of elements : 3922)
+[Open3D DEBUG] ICP Iteration #45: Fitness 0.2468, RMSE 0.0305
+[Open3D DEBUG] Residual : 9.20e-04 (# of elements : 3918)
+[Open3D DEBUG] ICP Iteration #46: Fitness 0.2468, RMSE 0.0305
+[Open3D DEBUG] Residual : 9.19e-04 (# of elements : 3917)
+[Open3D DEBUG] ICP Iteration #47: Fitness 0.2469, RMSE 0.0305
+[Open3D DEBUG] Residual : 9.19e-04 (# of elements : 3919)
+[Open3D DEBUG] ICP Iteration #48: Fitness 0.2468, RMSE 0.0305
+[Open3D DEBUG] Residual : 9.20e-04 (# of elements : 3917)
+[Open3D DEBUG] ICP Iteration #49: Fitness 0.2473, RMSE 0.0306
+[Open3D DEBUG] Residual : 9.22e-04 (# of elements : 3925)
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply
+[[ 0.67886126 -0.01001793  0.73419822 -0.24808865]
+ [-0.02011028  0.99927816  0.03222943 -0.18102008]
+ [-0.73399112 -0.03664424  0.67816977 -1.96996792]
+ [ 0.          0.          0.          1.        ]]
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply
+[Open3D DEBUG] Read geometry::PointCloud: 434133 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply
+[Open3D DEBUG] Read geometry::PointCloud: 94417 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 434133 points to 20261 points.
+[Open3D DEBUG] Read geometry::PointCloud: 822392 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply
+[Open3D DEBUG] Read geometry::PointCloud: 591857 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 822392 points to 34633 points.
+[Open3D DEBUG] Pointcloud down sampled from 94417 points to 5546 points.
+[Open3D DEBUG] Pointcloud down sampled from 591857 points to 26781 points.
+Using RGBD odometry
+voxel_size 0.05
+[Open3D DEBUG] Pointcloud down sampled from 34633 points to 29326 points.
+[Open3D DEBUG] Pointcloud down sampled from 26781 points to 18134 points.
+[Open3D DEBUG] InitializePointCloudForColoredICP
+[Open3D DEBUG] ICP Iteration #0: Fitness 0.1900, RMSE 0.0339
+[Open3D DEBUG] Residual : 1.11e-03 (# of elements : 5572)
+[Open3D DEBUG] ICP Iteration #1: Fitness 0.2107, RMSE 0.0330
+[Open3D DEBUG] Residual : 9.96e-04 (# of elements : 6180)
+[Open3D DEBUG] ICP Iteration #2: Fitness 0.2208, RMSE 0.0318
+[Open3D DEBUG] Residual : 8.87e-04 (# of elements : 6476)
+[Open3D DEBUG] ICP Iteration #3: Fitness 0.2251, RMSE 0.0313
+[Open3D DEBUG] Residual : 8.52e-04 (# of elements : 6602)
+[Open3D DEBUG] ICP Iteration #4: Fitness 0.2257, RMSE 0.0311
+[Open3D DEBUG] Residual : 8.25e-04 (# of elements : 6620)
+[Open3D DEBUG] ICP Iteration #5: Fitness 0.2262, RMSE 0.0310
+[Open3D DEBUG] Residual : 8.21e-04 (# of elements : 6635)
+[Open3D DEBUG] ICP Iteration #6: Fitness 0.2262, RMSE 0.0310
+[Open3D DEBUG] Residual : 8.19e-04 (# of elements : 6634)
+[Open3D DEBUG] ICP Iteration #7: Fitness 0.2264, RMSE 0.0310
+[Open3D DEBUG] Residual : 8.24e-04 (# of elements : 6638)
+[Open3D DEBUG] ICP Iteration #8: Fitness 0.2264, RMSE 0.0309
+[Open3D DEBUG] Residual : 8.28e-04 (# of elements : 6638)
+[Open3D DEBUG] ICP Iteration #9: Fitness 0.2266, RMSE 0.0310
+[Open3D DEBUG] Residual : 8.30e-04 (# of elements : 6645)
+[Open3D DEBUG] ICP Iteration #10: Fitness 0.2267, RMSE 0.0310
+[Open3D DEBUG] Residual : 8.31e-04 (# of elements : 6647)
+[Open3D DEBUG] ICP Iteration #11: Fitness 0.2267, RMSE 0.0310
+[Open3D DEBUG] Residual : 8.32e-04 (# of elements : 6648)
+[Open3D DEBUG] ICP Iteration #12: Fitness 0.2266, RMSE 0.0310
+[Open3D DEBUG] Residual : 8.33e-04 (# of elements : 6645)
+[Open3D DEBUG] ICP Iteration #13: Fitness 0.2266, RMSE 0.0310
+[Open3D DEBUG] Residual : 8.33e-04 (# of elements : 6644)
+[Open3D DEBUG] ICP Iteration #14: Fitness 0.2265, RMSE 0.0310
+[Open3D DEBUG] Residual : 8.33e-04 (# of elements : 6641)
+[Open3D DEBUG] ICP Iteration #15: Fitness 0.2264, RMSE 0.0309
+[Open3D DEBUG] Residual : 8.32e-04 (# of elements : 6639)
+[Open3D DEBUG] ICP Iteration #16: Fitness 0.2264, RMSE 0.0309
+[Open3D DEBUG] Residual : 8.31e-04 (# of elements : 6640)
+[Open3D DEBUG] ICP Iteration #17: Fitness 0.2265, RMSE 0.0310
+[Open3D DEBUG] Residual : 8.32e-04 (# of elements : 6641)
+[Open3D DEBUG] ICP Iteration #18: Fitness 0.2265, RMSE 0.0310
+[Open3D DEBUG] Residual : 8.31e-04 (# of elements : 6642)
+[Open3D DEBUG] ICP Iteration #19: Fitness 0.2265, RMSE 0.0310
+[Open3D DEBUG] Residual : 8.32e-04 (# of elements : 6643)
+[Open3D DEBUG] ICP Iteration #20: Fitness 0.2265, RMSE 0.0310
+[Open3D DEBUG] Residual : 8.33e-04 (# of elements : 6642)
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply
+[Open3D DEBUG] Read geometry::PointCloud: 434133 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply
+[Open3D DEBUG] Read geometry::PointCloud: 43529 vertices.
+[[ 0.86959493 -0.00797484  0.49370139  0.4995853 ]
+ [-0.01023502  0.9993636   0.03417064 -0.12281435]
+ [-0.49365971 -0.03476766  0.8689599  -1.39698799]
+ [ 0.          0.          0.          1.        ]]
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply
+[Open3D DEBUG] Pointcloud down sampled from 434133 points to 20261 points.
+[Open3D DEBUG] Read geometry::PointCloud: 822392 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply
+[Open3D DEBUG] Read geometry::PointCloud: 595812 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 822392 points to 34633 points.
+[Open3D DEBUG] Pointcloud down sampled from 43529 points to 2588 points.
+[Open3D DEBUG] Pointcloud down sampled from 595812 points to 26067 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply
+[Open3D DEBUG] Read geometry::PointCloud: 241592 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply
+[Open3D DEBUG] Read geometry::PointCloud: 94417 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 241592 points to 13530 points.
+[Open3D DEBUG] Pointcloud down sampled from 94417 points to 5546 points.
+Using RGBD odometry
+voxel_size 0.05
+[Open3D DEBUG] Pointcloud down sampled from 13530 points to 10212 points.
+[Open3D DEBUG] Pointcloud down sampled from 5546 points to 3821 points.
+[Open3D DEBUG] InitializePointCloudForColoredICP
+[Open3D DEBUG] ICP Iteration #0: Fitness 0.3583, RMSE 0.0286
+[Open3D DEBUG] Residual : 4.05e-04 (# of elements : 3659)
+[Open3D DEBUG] ICP Iteration #1: Fitness 0.3632, RMSE 0.0282
+[Open3D DEBUG] Residual : 3.76e-04 (# of elements : 3709)
+[Open3D DEBUG] ICP Iteration #2: Fitness 0.3663, RMSE 0.0282
+[Open3D DEBUG] Residual : 3.79e-04 (# of elements : 3741)
+[Open3D DEBUG] ICP Iteration #3: Fitness 0.3678, RMSE 0.0282
+[Open3D DEBUG] Residual : 3.86e-04 (# of elements : 3756)
+[Open3D DEBUG] ICP Iteration #4: Fitness 0.3678, RMSE 0.0282
+[Open3D DEBUG] Residual : 3.84e-04 (# of elements : 3756)
+[Open3D DEBUG] ICP Iteration #5: Fitness 0.3677, RMSE 0.0282
+[Open3D DEBUG] Residual : 3.87e-04 (# of elements : 3755)
+[Open3D DEBUG] ICP Iteration #6: Fitness 0.3676, RMSE 0.0282
+[Open3D DEBUG] Residual : 3.87e-04 (# of elements : 3754)
+[Open3D DEBUG] ICP Iteration #7: Fitness 0.3677, RMSE 0.0282
+[Open3D DEBUG] Residual : 3.88e-04 (# of elements : 3755)
+[Open3D DEBUG] ICP Iteration #8: Fitness 0.3676, RMSE 0.0282
+[Open3D DEBUG] Residual : 3.88e-04 (# of elements : 3754)
+[Open3D DEBUG] ICP Iteration #9: Fitness 0.3675, RMSE 0.0281
+[Open3D DEBUG] Residual : 3.86e-04 (# of elements : 3753)
+[Open3D DEBUG] ICP Iteration #10: Fitness 0.3674, RMSE 0.0281
+[Open3D DEBUG] Residual : 3.86e-04 (# of elements : 3752)
+[Open3D DEBUG] ICP Iteration #11: Fitness 0.3673, RMSE 0.0281
+[Open3D DEBUG] Residual : 3.86e-04 (# of elements : 3751)
+[Open3D DEBUG] ICP Iteration #12: Fitness 0.3672, RMSE 0.0281
+[Open3D DEBUG] Residual : 3.85e-04 (# of elements : 3750)
+[[ 0.99967422 -0.0081155  -0.02419911  0.019347  ]
+ [ 0.00862561  0.99974121  0.02105009 -0.03213389]
+ [ 0.02402202 -0.02125197  0.99948552 -1.13206445]
+ [ 0.          0.          0.          1.        ]]
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply
+[Open3D DEBUG] Read geometry::PointCloud: 241592 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply
+[Open3D DEBUG] Read geometry::PointCloud: 43529 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 241592 points to 13530 points.
+[Open3D DEBUG] Pointcloud down sampled from 43529 points to 2588 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply
+[Open3D DEBUG] Read geometry::PointCloud: 591857 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply
+[Open3D DEBUG] Read geometry::PointCloud: 241592 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 591857 points to 26781 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply
+[Open3D DEBUG] Read geometry::PointCloud: 94417 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply
+[Open3D DEBUG] Read geometry::PointCloud: 43529 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 94417 points to 5546 points.
+[Open3D DEBUG] Pointcloud down sampled from 43529 points to 2588 points.
+Using RGBD odometry
+voxel_size 0.05
+[Open3D DEBUG] Pointcloud down sampled from 5546 points to 3821 points.
+[Open3D DEBUG] Pointcloud down sampled from 2588 points to 2161 points.
+[Open3D DEBUG] InitializePointCloudForColoredICP
+[Open3D DEBUG] ICP Iteration #0: Fitness 0.4931, RMSE 0.0278
+[Open3D DEBUG] Residual : 3.26e-04 (# of elements : 1884)
+[Open3D DEBUG] ICP Iteration #1: Fitness 0.5043, RMSE 0.0262
+[Open3D DEBUG] Residual : 3.14e-04 (# of elements : 1927)
+[Open3D DEBUG] ICP Iteration #2: Fitness 0.5067, RMSE 0.0255
+[Open3D DEBUG] Residual : 3.15e-04 (# of elements : 1936)
+[Open3D DEBUG] ICP Iteration #3: Fitness 0.5067, RMSE 0.0254
+[Open3D DEBUG] Residual : 3.12e-04 (# of elements : 1936)
+[Open3D DEBUG] ICP Iteration #4: Fitness 0.5072, RMSE 0.0254
+[Open3D DEBUG] Residual : 3.16e-04 (# of elements : 1938)
+[Open3D DEBUG] ICP Iteration #5: Fitness 0.5075, RMSE 0.0254
+[Open3D DEBUG] Residual : 3.15e-04 (# of elements : 1939)
+[Open3D DEBUG] ICP Iteration #6: Fitness 0.5072, RMSE 0.0254
+[Open3D DEBUG] Residual : 3.14e-04 (# of elements : 1938)
+[Open3D DEBUG] ICP Iteration #7: Fitness 0.5072, RMSE 0.0254
+[Open3D DEBUG] Residual : 3.15e-04 (# of elements : 1938)
+[Open3D DEBUG] ICP Iteration #8: Fitness 0.5072, RMSE 0.0254
+[Open3D DEBUG] Residual : 3.15e-04 (# of elements : 1938)
+[Open3D DEBUG] ICP Iteration #9: Fitness 0.5072, RMSE 0.0254
+[Open3D DEBUG] Residual : 3.15e-04 (# of elements : 1938)
+[Open3D DEBUG] ICP Iteration #10: Fitness 0.5072, RMSE 0.0254
+[Open3D DEBUG] Residual : 3.15e-04 (# of elements : 1938)
+[[ 0.99997013  0.00192226 -0.00748664 -0.00328644]
+ [-0.00193908  0.99999561 -0.00223937  0.00155963]
+ [ 0.00748231  0.00225382  0.99996947  0.26455971]
+ [ 0.          0.          0.          1.        ]]
+[Open3D DEBUG] Pointcloud down sampled from 241592 points to 13530 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply
+[Open3D DEBUG] Read geometry::PointCloud: 591857 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply
+[Open3D DEBUG] Read geometry::PointCloud: 94417 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 591857 points to 26781 points.
+[Open3D DEBUG] Pointcloud down sampled from 94417 points to 5546 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply
+[Open3D DEBUG] Read geometry::PointCloud: 591857 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply
+[Open3D DEBUG] Read geometry::PointCloud: 43529 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 591857 points to 26781 points.
+[Open3D DEBUG] Pointcloud down sampled from 43529 points to 2588 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply
+[Open3D DEBUG] Read geometry::PointCloud: 822392 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply
+[Open3D DEBUG] Read geometry::PointCloud: 503027 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 822392 points to 34633 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply
+[Open3D DEBUG] Read geometry::PointCloud: 595812 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply
+[Open3D DEBUG] Read geometry::PointCloud: 503027 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 595812 points to 26067 points.
+[Open3D DEBUG] Pointcloud down sampled from 503027 points to 24000 points.
+[Open3D DEBUG] Pointcloud down sampled from 503027 points to 24000 points.
+Using RGBD odometry
+voxel_size 0.05
+[Open3D DEBUG] Pointcloud down sampled from 26067 points to 17938 points.
+[Open3D DEBUG] Pointcloud down sampled from 24000 points to 19155 points.
+[Open3D DEBUG] InitializePointCloudForColoredICP
+[Open3D DEBUG] ICP Iteration #0: Fitness 0.1868, RMSE 0.0305
+[Open3D DEBUG] Residual : 6.37e-04 (# of elements : 3351)
+[Open3D DEBUG] ICP Iteration #1: Fitness 0.1904, RMSE 0.0302
+[Open3D DEBUG] Residual : 6.16e-04 (# of elements : 3415)
+[Open3D DEBUG] ICP Iteration #2: Fitness 0.1904, RMSE 0.0300
+[Open3D DEBUG] Residual : 6.09e-04 (# of elements : 3416)
+[Open3D DEBUG] ICP Iteration #3: Fitness 0.1910, RMSE 0.0300
+[Open3D DEBUG] Residual : 6.09e-04 (# of elements : 3427)
+[Open3D DEBUG] ICP Iteration #4: Fitness 0.1909, RMSE 0.0300
+[Open3D DEBUG] Residual : 6.05e-04 (# of elements : 3424)
+[Open3D DEBUG] ICP Iteration #5: Fitness 0.1907, RMSE 0.0300
+[Open3D DEBUG] Residual : 6.04e-04 (# of elements : 3420)
+[Open3D DEBUG] ICP Iteration #6: Fitness 0.1910, RMSE 0.0301
+[Open3D DEBUG] Residual : 6.07e-04 (# of elements : 3427)
+[Open3D DEBUG] ICP Iteration #7: Fitness 0.1910, RMSE 0.0301
+[Open3D DEBUG] Residual : 6.06e-04 (# of elements : 3427)
+[Open3D DEBUG] ICP Iteration #8: Fitness 0.1910, RMSE 0.0301
+[Open3D DEBUG] Residual : 6.07e-04 (# of elements : 3427)
+[Open3D DEBUG] ICP Iteration #9: Fitness 0.1910, RMSE 0.0301
+[Open3D DEBUG] Residual : 6.08e-04 (# of elements : 3427)
+[Open3D DEBUG] ICP Iteration #10: Fitness 0.1911, RMSE 0.0301
+[Open3D DEBUG] Residual : 6.09e-04 (# of elements : 3428)
+[[ 8.54338417e-01  5.06466445e-03 -5.19692426e-01 -6.65684505e-02]
+ [-1.91340008e-03  9.99976391e-01  6.59977614e-03 -4.44252253e-03]
+ [ 5.19713583e-01 -4.64406278e-03  8.54327938e-01 -2.02140303e+00]
+ [ 0.00000000e+00  0.00000000e+00  0.00000000e+00  1.00000000e+00]]
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply
+[Open3D DEBUG] Read geometry::PointCloud: 595812 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply
+[Open3D DEBUG] Read geometry::PointCloud: 434133 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 595812 points to 26067 points.
+[Open3D DEBUG] Pointcloud down sampled from 434133 points to 20261 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply
+[Open3D DEBUG] Read geometry::PointCloud: 595812 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply
+[Open3D DEBUG] Read geometry::PointCloud: 241592 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 595812 points to 26067 points.
+[Open3D DEBUG] Pointcloud down sampled from 241592 points to 13530 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply
+[Open3D DEBUG] Read geometry::PointCloud: 595812 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply
+[Open3D DEBUG] Read geometry::PointCloud: 94417 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 595812 points to 26067 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply
+[Open3D DEBUG] Read geometry::PointCloud: 822392 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply
+[Open3D DEBUG] Pointcloud down sampled from 94417 points to 5546 points.
+[Open3D DEBUG] Read geometry::PointCloud: 434133 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 822392 points to 34633 points.
+[Open3D DEBUG] Pointcloud down sampled from 434133 points to 20261 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply
+[Open3D DEBUG] Read geometry::PointCloud: 595812 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply
+[Open3D DEBUG] Read geometry::PointCloud: 43529 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 595812 points to 26067 points.
+[Open3D DEBUG] Pointcloud down sampled from 43529 points to 2588 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply
+[Open3D DEBUG] Read geometry::PointCloud: 822392 vertices.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply ...
+[Open3D DEBUG] Format auto File /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply
+[Open3D DEBUG] Read geometry::PointCloud: 241592 vertices.
+[Open3D DEBUG] Pointcloud down sampled from 822392 points to 34633 points.
+[Open3D DEBUG] Pointcloud down sampled from 241592 points to 13530 points.
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+[Open3D DEBUG] Validating PoseGraph - finished.
+[Open3D DEBUG] [GlobalOptimizationLM] Optimizing PoseGraph having 18 nodes and 18 edges.
+[Open3D DEBUG] Line process weight : 122.460528
+[Open3D DEBUG] [Initial     ] residual : 1.469888e+05, lambda : 1.439437e+01
+[Open3D DEBUG] [Iteration 00] residual : 1.223586e+02, valid edges : 0, time : 0.000 sec.
+[Open3D DEBUG] Current_residual - new_residual < 1.000000e-06 * current_residual
+[Open3D DEBUG] [GlobalOptimizationLM] total time : 0.000 sec.
+[Open3D DEBUG] [GlobalOptimizationLM] Optimizing PoseGraph having 18 nodes and 17 edges.
+[Open3D DEBUG] Line process weight : 125.499088
+[Open3D DEBUG] [Initial     ] residual : 1.510037e-06, lambda : 1.439429e+01
+[Open3D DEBUG] [Iteration 00] residual : 2.186294e-07, valid edges : 0, time : 0.000 sec.
+[Open3D DEBUG] Current_residual < 1.000000e-06
+[Open3D DEBUG] [GlobalOptimizationLM] total time : 0.000 sec.
+[Open3D DEBUG] CompensateReferencePoseGraphNode : reference : 0
+====================================
+Elapsed time (in h:m:s)
+====================================
+- Making fragments    0:00:00
+- Register fragments  0:06:52.867923
+- Refine registration 0:00:00
+- Integrate frames    0:00:00
+- SLAC                0:00:00
+- SLAC Integrate      0:00:00
+- Total               0:06:52.867923
+====================================
+Configuration
+====================================
+                                    name : cafe1-1 noloop
+                            path_dataset : /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data
+                          path_intrinsic : /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/intrinsic.json
+                             depth_scale : 1000.0
+                               depth_min : 0.3
+                              voxel_size : 0.05
+                          depth_diff_max : 0.07
+                   n_frames_per_fragment : 100
+                 n_keyframes_per_n_frame : 5
+        preference_loop_closure_odometry : 0.1
+    preference_loop_closure_registration : 5.0
+                              icp_method : color
+                     global_registration : ransac
+                  python_multi_threading : True
+                               depth_max : 3.5
+                         tsdf_cubic_size : 6.0
+                          depth_map_type : redwood
+                          max_iterations : 5
+                               sdf_trunc : 0.04
+                             block_count : 40000
+                      distance_threshold : 0.07
+                       fitness_threshold : 0.3
+                      regularizer_weight : 1
+                                  method : slac
+                                  device : cpu:0
+                          save_output_as : pointcloud
+                             folder_slac : slac/
+       template_optimized_posegraph_slac : optimized_posegraph_slac.json
+                         folder_fragment : fragments/
+                          subfolder_slac : slac/0.050/
+             template_fragment_posegraph : fragments/fragment_%03d.json
+   template_fragment_posegraph_optimized : fragments/fragment_optimized_%03d.json
+            template_fragment_pointcloud : fragments/fragment_%03d.ply
+                            folder_scene : scene/
+               template_global_posegraph : scene/global_registration.json
+     template_global_posegraph_optimized : scene/global_registration_optimized.json
+              template_refined_posegraph : scene/refined_registration.json
+    template_refined_posegraph_optimized : scene/refined_registration_optimized.json
+                    template_global_mesh : scene/integrated.ply
+                    template_global_traj : scene/trajectory.log
+                              debug_mode : False
+refine rough registration of fragments.
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_000.ply ...
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply ...
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply ...
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply ...
+voxel_size 0.05
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply ...
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply ...
+voxel_size 0.05
+voxel_size 0.05
+voxel_size 0.025
+voxel_size 0.025
+voxel_size 0.025
+voxel_size 0.0125
+voxel_size 0.0125
+voxel_size 0.0125
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_001.ply ...
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_002.ply ...
+voxel_size 0.05
+voxel_size 0.025
+voxel_size 0.0125
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_005.ply ...
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply ...
+voxel_size 0.05
+voxel_size 0.025
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_006.ply ...
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply ...
+voxel_size 0.05
+voxel_size 0.025
+voxel_size 0.0125
+voxel_size 0.0125
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_003.ply ...
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_004.ply ...
+voxel_size 0.05
+voxel_size 0.025
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_007.ply ...
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply ...
+voxel_size 0.05
+voxel_size 0.025
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_008.ply ...
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply ...
+voxel_size 0.05
+voxel_size 0.0125
+voxel_size 0.025
+voxel_size 0.0125
+voxel_size 0.0125
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply ...
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply ...
+voxel_size 0.05
+voxel_size 0.025
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_009.ply ...
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_010.ply ...
+voxel_size 0.05
+voxel_size 0.025
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply ...
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply ...
+voxel_size 0.05
+voxel_size 0.025
+voxel_size 0.0125
+voxel_size 0.0125
+voxel_size 0.0125
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_013.ply ...
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply ...
+voxel_size 0.05
+voxel_size 0.025
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_014.ply ...
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply ...
+voxel_size 0.05
+voxel_size 0.025
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_011.ply ...
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_012.ply ...
+voxel_size 0.05
+voxel_size 0.025
+voxel_size 0.0125
+voxel_size 0.0125
+voxel_size 0.0125
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_015.ply ...
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply ...
+voxel_size 0.05
+voxel_size 0.025
+voxel_size 0.0125
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_016.ply ...
+reading /home/user/w/repo/experiments_sameh/cafe1-1/noloop/run1/_tmp_full/data/fragments/fragment_017.ply ...
+voxel_size 0.05
+voxel_size 0.025
+voxel_size 0.0125
+PoseGraph with 18 nodes and 17 edges.
+[Open3D DEBUG] Validating PoseGraph - finished.
+[Open3D DEBUG] [GlobalOptimizationLM] Optimizing PoseGraph having 18 nodes and 17 edges.
+[Open3D DEBUG] Line process weight : 964.795588
+[Open3D DEBUG] [Initial     ] residual : 1.951869e-24, lambda : 8.761468e+01
+[Open3D DEBUG] Maximum coefficient of right term < 1.000000e-06
+[Open3D DEBUG] [GlobalOptimizationLM] Optimizing PoseGraph having 18 nodes and 17 edges.
+[Open3D DEBUG] Line process weight : 964.795588
+[Open3D DEBUG] [Initial     ] residual : 1.951869e-24, lambda : 8.761468e+01
+[Open3D DEBUG] Maximum coefficient of right term < 1.000000e-06
+[Open3D DEBUG] CompensateReferencePoseGraphNode : reference : 0
+====================================
+Elapsed time (in h:m:s)
+====================================
+- Making fragments    0:00:00
+- Register fragments  0:00:00
+- Refine registration 0:01:08.094520
+- Integrate frames    0:00:00
+- SLAC                0:00:00
+- SLAC Integrate      0:00:00
+- Total               0:01:08.094520

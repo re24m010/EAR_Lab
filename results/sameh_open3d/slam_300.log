@@ -1,0 +1,1825 @@
+====================================
+Configuration
+====================================
+                                    name : cafe1-1 default
+                            path_dataset : /home/user/w/repo/results/sameh_open3d/_tmp_300/data
+                          path_intrinsic : /home/user/w/repo/results/sameh_open3d/_tmp_300/data/intrinsic.json
+                             depth_scale : 1000.0
+                               depth_min : 0.3
+                              voxel_size : 0.05
+                          depth_diff_max : 0.07
+                   n_frames_per_fragment : 100
+                 n_keyframes_per_n_frame : 5
+        preference_loop_closure_odometry : 0.1
+    preference_loop_closure_registration : 5.0
+                              icp_method : color
+                     global_registration : ransac
+                  python_multi_threading : True
+                               depth_max : 3.5
+                         tsdf_cubic_size : 6.0
+                          depth_map_type : redwood
+                          max_iterations : 5
+                               sdf_trunc : 0.04
+                             block_count : 40000
+                      distance_threshold : 0.07
+                       fitness_threshold : 0.3
+                      regularizer_weight : 1
+                                  method : slac
+                                  device : cpu:0
+                          save_output_as : pointcloud
+                             folder_slac : slac/
+       template_optimized_posegraph_slac : optimized_posegraph_slac.json
+                         folder_fragment : fragments/
+                          subfolder_slac : slac/0.050/
+             template_fragment_posegraph : fragments/fragment_%03d.json
+   template_fragment_posegraph_optimized : fragments/fragment_optimized_%03d.json
+            template_fragment_pointcloud : fragments/fragment_%03d.ply
+                            folder_scene : scene/
+               template_global_posegraph : scene/global_registration.json
+     template_global_posegraph_optimized : scene/global_registration_optimized.json
+              template_refined_posegraph : scene/refined_registration.json
+    template_refined_posegraph_optimized : scene/refined_registration_optimized.json
+                    template_global_mesh : scene/integrated.ply
+                    template_global_traj : scene/trajectory.log
+                              debug_mode : False
+OpenCV is detected. Using ORB + 5pt algorithm
+making fragments from RGBD sequence.
+OpenCV is detected. Using ORB + 5pt algorithm
+OpenCV is detected. Using ORB + 5pt algorithm
+OpenCV is detected. Using ORB + 5pt algorithm
+Fragment 000 / 002 :: RGBD matching between frame : 0 and 1
+Fragment 001 / 002 :: RGBD matching between frame : 100 and 101
+Fragment 002 / 002 :: RGBD matching between frame : 200 and 201
+Fragment 001 / 002 :: RGBD matching between frame : 100 and 105
+Fragment 000 / 002 :: RGBD matching between frame : 0 and 5
+Fragment 002 / 002 :: RGBD matching between frame : 200 and 205
+Fragment 001 / 002 :: RGBD matching between frame : 100 and 110
+Fragment 000 / 002 :: RGBD matching between frame : 0 and 10
+Fragment 002 / 002 :: RGBD matching between frame : 200 and 210
+Fragment 001 / 002 :: RGBD matching between frame : 100 and 115
+Fragment 000 / 002 :: RGBD matching between frame : 0 and 15
+Fragment 002 / 002 :: RGBD matching between frame : 200 and 215
+Fragment 001 / 002 :: RGBD matching between frame : 100 and 120
+Fragment 000 / 002 :: RGBD matching between frame : 0 and 20
+Fragment 002 / 002 :: RGBD matching between frame : 200 and 220
+Fragment 001 / 002 :: RGBD matching between frame : 100 and 125
+Fragment 000 / 002 :: RGBD matching between frame : 0 and 25
+Fragment 002 / 002 :: RGBD matching between frame : 200 and 225
+Fragment 001 / 002 :: RGBD matching between frame : 100 and 130
+Fragment 000 / 002 :: RGBD matching between frame : 0 and 30
+Fragment 002 / 002 :: RGBD matching between frame : 200 and 230
+Fragment 001 / 002 :: RGBD matching between frame : 100 and 135
+Fragment 002 / 002 :: RGBD matching between frame : 200 and 235
+Fragment 000 / 002 :: RGBD matching between frame : 0 and 35
+Fragment 001 / 002 :: RGBD matching between frame : 100 and 140
+Fragment 002 / 002 :: RGBD matching between frame : 200 and 240
+Fragment 001 / 002 :: RGBD matching between frame : 100 and 145
+Fragment 000 / 002 :: RGBD matching between frame : 0 and 40
+Fragment 002 / 002 :: RGBD matching between frame : 200 and 245
+Fragment 001 / 002 :: RGBD matching between frame : 100 and 150
+Fragment 000 / 002 :: RGBD matching between frame : 0 and 45
+Fragment 002 / 002 :: RGBD matching between frame : 200 and 250
+Fragment 001 / 002 :: RGBD matching between frame : 100 and 155
+Fragment 002 / 002 :: RGBD matching between frame : 200 and 255
+Fragment 000 / 002 :: RGBD matching between frame : 0 and 50
+Fragment 001 / 002 :: RGBD matching between frame : 100 and 160
+Fragment 002 / 002 :: RGBD matching between frame : 200 and 260
+Fragment 000 / 002 :: RGBD matching between frame : 0 and 55
+Fragment 001 / 002 :: RGBD matching between frame : 100 and 165
+Fragment 002 / 002 :: RGBD matching between frame : 200 and 265
+Fragment 001 / 002 :: RGBD matching between frame : 100 and 170
+Fragment 000 / 002 :: RGBD matching between frame : 0 and 60
+Fragment 002 / 002 :: RGBD matching between frame : 200 and 270
+Fragment 001 / 002 :: RGBD matching between frame : 100 and 175
+Fragment 002 / 002 :: RGBD matching between frame : 200 and 275
+Fragment 000 / 002 :: RGBD matching between frame : 0 and 65
+Fragment 002 / 002 :: RGBD matching between frame : 200 and 280
+Fragment 001 / 002 :: RGBD matching between frame : 100 and 180
+Fragment 002 / 002 :: RGBD matching between frame : 200 and 285
+Fragment 000 / 002 :: RGBD matching between frame : 0 and 70
+Fragment 002 / 002 :: RGBD matching between frame : 200 and 290
+Fragment 001 / 002 :: RGBD matching between frame : 100 and 185
+Fragment 001 / 002 :: RGBD matching between frame : 100 and 190
+Fragment 000 / 002 :: RGBD matching between frame : 0 and 75
+Fragment 002 / 002 :: RGBD matching between frame : 200 and 295
+Fragment 001 / 002 :: RGBD matching between frame : 100 and 195
+Fragment 000 / 002 :: RGBD matching between frame : 0 and 80
+Fragment 002 / 002 :: RGBD matching between frame : 201 and 202
+Fragment 000 / 002 :: RGBD matching between frame : 0 and 85
+Fragment 001 / 002 :: RGBD matching between frame : 101 and 102
+Fragment 002 / 002 :: RGBD matching between frame : 202 and 203
+Fragment 000 / 002 :: RGBD matching between frame : 0 and 90
+Fragment 000 / 002 :: RGBD matching between frame : 0 and 95
+Fragment 001 / 002 :: RGBD matching between frame : 102 and 103
+Fragment 002 / 002 :: RGBD matching between frame : 203 and 204
+Fragment 000 / 002 :: RGBD matching between frame : 1 and 2
+Fragment 002 / 002 :: RGBD matching between frame : 204 and 205
+Fragment 001 / 002 :: RGBD matching between frame : 103 and 104
+Fragment 000 / 002 :: RGBD matching between frame : 2 and 3
+Fragment 002 / 002 :: RGBD matching between frame : 205 and 206
+Fragment 001 / 002 :: RGBD matching between frame : 104 and 105
+Fragment 000 / 002 :: RGBD matching between frame : 3 and 4
+Fragment 001 / 002 :: RGBD matching between frame : 105 and 106
+Fragment 002 / 002 :: RGBD matching between frame : 205 and 210
+Fragment 001 / 002 :: RGBD matching between frame : 105 and 110
+Fragment 000 / 002 :: RGBD matching between frame : 4 and 5
+Fragment 001 / 002 :: RGBD matching between frame : 105 and 115
+Fragment 000 / 002 :: RGBD matching between frame : 5 and 6
+Fragment 002 / 002 :: RGBD matching between frame : 205 and 215
+Fragment 000 / 002 :: RGBD matching between frame : 5 and 10
+Fragment 002 / 002 :: RGBD matching between frame : 205 and 220
+Fragment 000 / 002 :: RGBD matching between frame : 5 and 15
+Fragment 001 / 002 :: RGBD matching between frame : 105 and 120
+Fragment 002 / 002 :: RGBD matching between frame : 205 and 225
+Fragment 000 / 002 :: RGBD matching between frame : 5 and 20
+Fragment 002 / 002 :: RGBD matching between frame : 205 and 230
+Fragment 000 / 002 :: RGBD matching between frame : 5 and 25
+Fragment 002 / 002 :: RGBD matching between frame : 205 and 235
+Fragment 000 / 002 :: RGBD matching between frame : 5 and 30
+Fragment 001 / 002 :: RGBD matching between frame : 105 and 125
+Fragment 000 / 002 :: RGBD matching between frame : 5 and 35
+Fragment 002 / 002 :: RGBD matching between frame : 205 and 240
+Fragment 002 / 002 :: RGBD matching between frame : 205 and 245
+Fragment 000 / 002 :: RGBD matching between frame : 5 and 40
+Fragment 002 / 002 :: RGBD matching between frame : 205 and 250
+Fragment 002 / 002 :: RGBD matching between frame : 205 and 255
+Fragment 000 / 002 :: RGBD matching between frame : 5 and 45
+Fragment 002 / 002 :: RGBD matching between frame : 205 and 260
+Fragment 001 / 002 :: RGBD matching between frame : 105 and 130
+Fragment 000 / 002 :: RGBD matching between frame : 5 and 50
+Fragment 002 / 002 :: RGBD matching between frame : 205 and 265
+Fragment 000 / 002 :: RGBD matching between frame : 5 and 55
+Fragment 002 / 002 :: RGBD matching between frame : 205 and 270
+Fragment 001 / 002 :: RGBD matching between frame : 105 and 135
+Fragment 002 / 002 :: RGBD matching between frame : 205 and 275
+Fragment 002 / 002 :: RGBD matching between frame : 205 and 280
+Fragment 001 / 002 :: RGBD matching between frame : 105 and 140
+Fragment 000 / 002 :: RGBD matching between frame : 5 and 60
+Fragment 002 / 002 :: RGBD matching between frame : 205 and 285
+Fragment 001 / 002 :: RGBD matching between frame : 105 and 145
+Fragment 001 / 002 :: RGBD matching between frame : 105 and 150
+Fragment 002 / 002 :: RGBD matching between frame : 205 and 290
+Fragment 001 / 002 :: RGBD matching between frame : 105 and 155
+Fragment 002 / 002 :: RGBD matching between frame : 205 and 295
+Fragment 000 / 002 :: RGBD matching between frame : 5 and 65
+Fragment 002 / 002 :: RGBD matching between frame : 206 and 207
+Fragment 001 / 002 :: RGBD matching between frame : 105 and 160
+Fragment 000 / 002 :: RGBD matching between frame : 5 and 70
+Fragment 002 / 002 :: RGBD matching between frame : 207 and 208
+Fragment 001 / 002 :: RGBD matching between frame : 105 and 165
+Fragment 000 / 002 :: RGBD matching between frame : 5 and 75
+Fragment 001 / 002 :: RGBD matching between frame : 105 and 170
+Fragment 002 / 002 :: RGBD matching between frame : 208 and 209
+Fragment 001 / 002 :: RGBD matching between frame : 105 and 175
+Fragment 000 / 002 :: RGBD matching between frame : 5 and 80
+Fragment 002 / 002 :: RGBD matching between frame : 209 and 210
+Fragment 001 / 002 :: RGBD matching between frame : 105 and 180
+Fragment 000 / 002 :: RGBD matching between frame : 5 and 85
+Fragment 002 / 002 :: RGBD matching between frame : 210 and 211
+Fragment 001 / 002 :: RGBD matching between frame : 105 and 185
+Fragment 000 / 002 :: RGBD matching between frame : 5 and 90
+Fragment 002 / 002 :: RGBD matching between frame : 210 and 215
+Fragment 000 / 002 :: RGBD matching between frame : 5 and 95
+Fragment 002 / 002 :: RGBD matching between frame : 210 and 220
+Fragment 001 / 002 :: RGBD matching between frame : 105 and 190
+Fragment 000 / 002 :: RGBD matching between frame : 6 and 7
+Fragment 002 / 002 :: RGBD matching between frame : 210 and 225
+Fragment 000 / 002 :: RGBD matching between frame : 7 and 8
+Fragment 001 / 002 :: RGBD matching between frame : 105 and 195
+Fragment 002 / 002 :: RGBD matching between frame : 210 and 230
+Fragment 000 / 002 :: RGBD matching between frame : 8 and 9
+Fragment 001 / 002 :: RGBD matching between frame : 106 and 107
+Fragment 000 / 002 :: RGBD matching between frame : 9 and 10
+Fragment 002 / 002 :: RGBD matching between frame : 210 and 235
+Fragment 001 / 002 :: RGBD matching between frame : 107 and 108
+Fragment 001 / 002 :: RGBD matching between frame : 108 and 109
+Fragment 000 / 002 :: RGBD matching between frame : 10 and 11
+Fragment 002 / 002 :: RGBD matching between frame : 210 and 240
+Fragment 000 / 002 :: RGBD matching between frame : 10 and 15
+Fragment 001 / 002 :: RGBD matching between frame : 109 and 110
+Fragment 002 / 002 :: RGBD matching between frame : 210 and 245
+Fragment 002 / 002 :: RGBD matching between frame : 210 and 250
+Fragment 001 / 002 :: RGBD matching between frame : 110 and 111
+Fragment 002 / 002 :: RGBD matching between frame : 210 and 255
+Fragment 000 / 002 :: RGBD matching between frame : 10 and 20
+Fragment 002 / 002 :: RGBD matching between frame : 210 and 260
+Fragment 001 / 002 :: RGBD matching between frame : 110 and 115
+Fragment 002 / 002 :: RGBD matching between frame : 210 and 265
+Fragment 000 / 002 :: RGBD matching between frame : 10 and 25
+Fragment 001 / 002 :: RGBD matching between frame : 110 and 120
+Fragment 002 / 002 :: RGBD matching between frame : 210 and 270
+Fragment 002 / 002 :: RGBD matching between frame : 210 and 275
+Fragment 000 / 002 :: RGBD matching between frame : 10 and 30
+Fragment 001 / 002 :: RGBD matching between frame : 110 and 125
+Fragment 002 / 002 :: RGBD matching between frame : 210 and 280
+Fragment 001 / 002 :: RGBD matching between frame : 110 and 130
+Fragment 000 / 002 :: RGBD matching between frame : 10 and 35
+Fragment 002 / 002 :: RGBD matching between frame : 210 and 285
+Fragment 002 / 002 :: RGBD matching between frame : 210 and 290
+Fragment 002 / 002 :: RGBD matching between frame : 210 and 295
+Fragment 001 / 002 :: RGBD matching between frame : 110 and 135
+Fragment 000 / 002 :: RGBD matching between frame : 10 and 40
+Fragment 002 / 002 :: RGBD matching between frame : 211 and 212
+Fragment 002 / 002 :: RGBD matching between frame : 212 and 213
+Fragment 001 / 002 :: RGBD matching between frame : 110 and 140
+Fragment 000 / 002 :: RGBD matching between frame : 10 and 45
+Fragment 002 / 002 :: RGBD matching between frame : 213 and 214
+Fragment 001 / 002 :: RGBD matching between frame : 110 and 145
+Fragment 000 / 002 :: RGBD matching between frame : 10 and 50
+Fragment 001 / 002 :: RGBD matching between frame : 110 and 150
+Fragment 002 / 002 :: RGBD matching between frame : 214 and 215
+Fragment 001 / 002 :: RGBD matching between frame : 110 and 155
+Fragment 000 / 002 :: RGBD matching between frame : 10 and 55
+Fragment 002 / 002 :: RGBD matching between frame : 215 and 216
+Fragment 001 / 002 :: RGBD matching between frame : 110 and 160
+Fragment 002 / 002 :: RGBD matching between frame : 215 and 220
+Fragment 000 / 002 :: RGBD matching between frame : 10 and 60
+Fragment 001 / 002 :: RGBD matching between frame : 110 and 165
+Fragment 002 / 002 :: RGBD matching between frame : 215 and 225
+Fragment 000 / 002 :: RGBD matching between frame : 10 and 65
+Fragment 001 / 002 :: RGBD matching between frame : 110 and 170
+Fragment 002 / 002 :: RGBD matching between frame : 215 and 230
+Fragment 000 / 002 :: RGBD matching between frame : 10 and 70
+Fragment 001 / 002 :: RGBD matching between frame : 110 and 175
+Fragment 002 / 002 :: RGBD matching between frame : 215 and 235
+Fragment 000 / 002 :: RGBD matching between frame : 10 and 75
+Fragment 002 / 002 :: RGBD matching between frame : 215 and 240
+Fragment 001 / 002 :: RGBD matching between frame : 110 and 180
+Fragment 002 / 002 :: RGBD matching between frame : 215 and 245
+Fragment 000 / 002 :: RGBD matching between frame : 10 and 80
+Fragment 001 / 002 :: RGBD matching between frame : 110 and 185
+Fragment 000 / 002 :: RGBD matching between frame : 10 and 85
+Fragment 001 / 002 :: RGBD matching between frame : 110 and 190
+Fragment 002 / 002 :: RGBD matching between frame : 215 and 250
+Fragment 000 / 002 :: RGBD matching between frame : 10 and 90
+Fragment 000 / 002 :: RGBD matching between frame : 10 and 95
+Fragment 001 / 002 :: RGBD matching between frame : 110 and 195
+Fragment 002 / 002 :: RGBD matching between frame : 215 and 255
+Fragment 000 / 002 :: RGBD matching between frame : 11 and 12
+Fragment 001 / 002 :: RGBD matching between frame : 111 and 112
+Fragment 002 / 002 :: RGBD matching between frame : 215 and 260
+Fragment 000 / 002 :: RGBD matching between frame : 12 and 13
+Fragment 002 / 002 :: RGBD matching between frame : 215 and 265
+Fragment 001 / 002 :: RGBD matching between frame : 112 and 113
+Fragment 000 / 002 :: RGBD matching between frame : 13 and 14
+Fragment 000 / 002 :: RGBD matching between frame : 14 and 15
+Fragment 002 / 002 :: RGBD matching between frame : 215 and 270
+Fragment 001 / 002 :: RGBD matching between frame : 113 and 114
+Fragment 000 / 002 :: RGBD matching between frame : 15 and 16
+Fragment 002 / 002 :: RGBD matching between frame : 215 and 275
+Fragment 002 / 002 :: RGBD matching between frame : 215 and 280
+Fragment 001 / 002 :: RGBD matching between frame : 114 and 115
+Fragment 000 / 002 :: RGBD matching between frame : 15 and 20
+Fragment 002 / 002 :: RGBD matching between frame : 215 and 285
+Fragment 001 / 002 :: RGBD matching between frame : 115 and 116
+Fragment 002 / 002 :: RGBD matching between frame : 215 and 290
+Fragment 000 / 002 :: RGBD matching between frame : 15 and 25
+Fragment 001 / 002 :: RGBD matching between frame : 115 and 120
+Fragment 002 / 002 :: RGBD matching between frame : 215 and 295
+Fragment 002 / 002 :: RGBD matching between frame : 216 and 217
+Fragment 000 / 002 :: RGBD matching between frame : 15 and 30
+Fragment 001 / 002 :: RGBD matching between frame : 115 and 125
+Fragment 002 / 002 :: RGBD matching between frame : 217 and 218
+Fragment 000 / 002 :: RGBD matching between frame : 15 and 35
+Fragment 001 / 002 :: RGBD matching between frame : 115 and 130
+Fragment 002 / 002 :: RGBD matching between frame : 218 and 219
+Fragment 001 / 002 :: RGBD matching between frame : 115 and 135
+Fragment 000 / 002 :: RGBD matching between frame : 15 and 40
+Fragment 002 / 002 :: RGBD matching between frame : 219 and 220
+Fragment 001 / 002 :: RGBD matching between frame : 115 and 140
+Fragment 002 / 002 :: RGBD matching between frame : 220 and 221
+Fragment 000 / 002 :: RGBD matching between frame : 15 and 45
+Fragment 001 / 002 :: RGBD matching between frame : 115 and 145
+Fragment 002 / 002 :: RGBD matching between frame : 220 and 225
+Fragment 000 / 002 :: RGBD matching between frame : 15 and 50
+Fragment 001 / 002 :: RGBD matching between frame : 115 and 150
+Fragment 002 / 002 :: RGBD matching between frame : 220 and 230
+Fragment 001 / 002 :: RGBD matching between frame : 115 and 155
+Fragment 000 / 002 :: RGBD matching between frame : 15 and 55
+Fragment 002 / 002 :: RGBD matching between frame : 220 and 235
+Fragment 001 / 002 :: RGBD matching between frame : 115 and 160
+Fragment 000 / 002 :: RGBD matching between frame : 15 and 60
+Fragment 002 / 002 :: RGBD matching between frame : 220 and 240
+Fragment 001 / 002 :: RGBD matching between frame : 115 and 165
+Fragment 000 / 002 :: RGBD matching between frame : 15 and 65
+Fragment 002 / 002 :: RGBD matching between frame : 220 and 245
+Fragment 001 / 002 :: RGBD matching between frame : 115 and 170
+Fragment 001 / 002 :: RGBD matching between frame : 115 and 175
+Fragment 000 / 002 :: RGBD matching between frame : 15 and 70
+Fragment 002 / 002 :: RGBD matching between frame : 220 and 250
+Fragment 001 / 002 :: RGBD matching between frame : 115 and 180
+Fragment 000 / 002 :: RGBD matching between frame : 15 and 75
+Fragment 002 / 002 :: RGBD matching between frame : 220 and 255
+Fragment 001 / 002 :: RGBD matching between frame : 115 and 185
+Fragment 002 / 002 :: RGBD matching between frame : 220 and 260
+Fragment 000 / 002 :: RGBD matching between frame : 15 and 80
+Fragment 002 / 002 :: RGBD matching between frame : 220 and 265
+Fragment 001 / 002 :: RGBD matching between frame : 115 and 190
+Fragment 002 / 002 :: RGBD matching between frame : 220 and 270
+Fragment 000 / 002 :: RGBD matching between frame : 15 and 85
+Fragment 001 / 002 :: RGBD matching between frame : 115 and 195
+Fragment 002 / 002 :: RGBD matching between frame : 220 and 275
+Fragment 002 / 002 :: RGBD matching between frame : 220 and 280
+Fragment 000 / 002 :: RGBD matching between frame : 15 and 90
+Fragment 001 / 002 :: RGBD matching between frame : 116 and 117
+Fragment 002 / 002 :: RGBD matching between frame : 220 and 285
+Fragment 001 / 002 :: RGBD matching between frame : 117 and 118
+Fragment 002 / 002 :: RGBD matching between frame : 220 and 290
+Fragment 000 / 002 :: RGBD matching between frame : 15 and 95
+Fragment 002 / 002 :: RGBD matching between frame : 220 and 295
+Fragment 001 / 002 :: RGBD matching between frame : 118 and 119
+Fragment 002 / 002 :: RGBD matching between frame : 221 and 222
+Fragment 000 / 002 :: RGBD matching between frame : 16 and 17
+Fragment 001 / 002 :: RGBD matching between frame : 119 and 120
+Fragment 002 / 002 :: RGBD matching between frame : 222 and 223
+Fragment 000 / 002 :: RGBD matching between frame : 17 and 18
+Fragment 001 / 002 :: RGBD matching between frame : 120 and 121
+Fragment 002 / 002 :: RGBD matching between frame : 223 and 224
+Fragment 000 / 002 :: RGBD matching between frame : 18 and 19
+Fragment 001 / 002 :: RGBD matching between frame : 120 and 125
+Fragment 000 / 002 :: RGBD matching between frame : 19 and 20
+Fragment 002 / 002 :: RGBD matching between frame : 224 and 225
+Fragment 001 / 002 :: RGBD matching between frame : 120 and 130
+Fragment 000 / 002 :: RGBD matching between frame : 20 and 21
+Fragment 002 / 002 :: RGBD matching between frame : 225 and 226
+Fragment 000 / 002 :: RGBD matching between frame : 20 and 25
+Fragment 001 / 002 :: RGBD matching between frame : 120 and 135
+Fragment 002 / 002 :: RGBD matching between frame : 225 and 230
+Fragment 001 / 002 :: RGBD matching between frame : 120 and 140
+Fragment 002 / 002 :: RGBD matching between frame : 225 and 235
+Fragment 000 / 002 :: RGBD matching between frame : 20 and 30
+Fragment 001 / 002 :: RGBD matching between frame : 120 and 145
+Fragment 002 / 002 :: RGBD matching between frame : 225 and 240
+Fragment 000 / 002 :: RGBD matching between frame : 20 and 35
+Fragment 001 / 002 :: RGBD matching between frame : 120 and 150
+Fragment 002 / 002 :: RGBD matching between frame : 225 and 245
+Fragment 001 / 002 :: RGBD matching between frame : 120 and 155
+Fragment 000 / 002 :: RGBD matching between frame : 20 and 40
+Fragment 002 / 002 :: RGBD matching between frame : 225 and 250
+Fragment 001 / 002 :: RGBD matching between frame : 120 and 160
+Fragment 000 / 002 :: RGBD matching between frame : 20 and 45
+Fragment 002 / 002 :: RGBD matching between frame : 225 and 255
+Fragment 001 / 002 :: RGBD matching between frame : 120 and 165
+Fragment 002 / 002 :: RGBD matching between frame : 225 and 260
+Fragment 000 / 002 :: RGBD matching between frame : 20 and 50
+Fragment 001 / 002 :: RGBD matching between frame : 120 and 170
+Fragment 002 / 002 :: RGBD matching between frame : 225 and 265
+Fragment 001 / 002 :: RGBD matching between frame : 120 and 175
+Fragment 002 / 002 :: RGBD matching between frame : 225 and 270
+Fragment 000 / 002 :: RGBD matching between frame : 20 and 55
+Fragment 002 / 002 :: RGBD matching between frame : 225 and 275
+Fragment 001 / 002 :: RGBD matching between frame : 120 and 180
+Fragment 002 / 002 :: RGBD matching between frame : 225 and 280
+Fragment 000 / 002 :: RGBD matching between frame : 20 and 60
+Fragment 001 / 002 :: RGBD matching between frame : 120 and 185
+Fragment 002 / 002 :: RGBD matching between frame : 225 and 285
+Fragment 001 / 002 :: RGBD matching between frame : 120 and 190
+Fragment 000 / 002 :: RGBD matching between frame : 20 and 65
+Fragment 002 / 002 :: RGBD matching between frame : 225 and 290
+Fragment 002 / 002 :: RGBD matching between frame : 225 and 295
+Fragment 001 / 002 :: RGBD matching between frame : 120 and 195
+Fragment 000 / 002 :: RGBD matching between frame : 20 and 70
+Fragment 002 / 002 :: RGBD matching between frame : 226 and 227
+Fragment 001 / 002 :: RGBD matching between frame : 121 and 122
+Fragment 000 / 002 :: RGBD matching between frame : 20 and 75
+Fragment 002 / 002 :: RGBD matching between frame : 227 and 228
+Fragment 001 / 002 :: RGBD matching between frame : 122 and 123
+Fragment 002 / 002 :: RGBD matching between frame : 228 and 229
+Fragment 001 / 002 :: RGBD matching between frame : 123 and 124
+Fragment 000 / 002 :: RGBD matching between frame : 20 and 80
+Fragment 002 / 002 :: RGBD matching between frame : 229 and 230
+Fragment 001 / 002 :: RGBD matching between frame : 124 and 125
+Fragment 000 / 002 :: RGBD matching between frame : 20 and 85
+Fragment 001 / 002 :: RGBD matching between frame : 125 and 126
+Fragment 002 / 002 :: RGBD matching between frame : 230 and 231
+Fragment 001 / 002 :: RGBD matching between frame : 125 and 130
+Fragment 000 / 002 :: RGBD matching between frame : 20 and 90
+Fragment 002 / 002 :: RGBD matching between frame : 230 and 235
+Fragment 000 / 002 :: RGBD matching between frame : 20 and 95
+Fragment 001 / 002 :: RGBD matching between frame : 125 and 135
+Fragment 002 / 002 :: RGBD matching between frame : 230 and 240
+Fragment 000 / 002 :: RGBD matching between frame : 21 and 22
+Fragment 001 / 002 :: RGBD matching between frame : 125 and 140
+Fragment 002 / 002 :: RGBD matching between frame : 230 and 245
+Fragment 000 / 002 :: RGBD matching between frame : 22 and 23
+Fragment 001 / 002 :: RGBD matching between frame : 125 and 145
+Fragment 002 / 002 :: RGBD matching between frame : 230 and 250
+Fragment 000 / 002 :: RGBD matching between frame : 23 and 24
+Fragment 001 / 002 :: RGBD matching between frame : 125 and 150
+Fragment 000 / 002 :: RGBD matching between frame : 24 and 25
+Fragment 002 / 002 :: RGBD matching between frame : 230 and 255
+Fragment 001 / 002 :: RGBD matching between frame : 125 and 155
+Fragment 000 / 002 :: RGBD matching between frame : 25 and 26
+Fragment 002 / 002 :: RGBD matching between frame : 230 and 260
+Fragment 001 / 002 :: RGBD matching between frame : 125 and 160
+Fragment 000 / 002 :: RGBD matching between frame : 25 and 30
+Fragment 002 / 002 :: RGBD matching between frame : 230 and 265
+Fragment 001 / 002 :: RGBD matching between frame : 125 and 165
+Fragment 000 / 002 :: RGBD matching between frame : 25 and 35
+Fragment 002 / 002 :: RGBD matching between frame : 230 and 270
+Fragment 001 / 002 :: RGBD matching between frame : 125 and 170
+Fragment 002 / 002 :: RGBD matching between frame : 230 and 275
+Fragment 002 / 002 :: RGBD matching between frame : 230 and 280
+Fragment 000 / 002 :: RGBD matching between frame : 25 and 40
+Fragment 001 / 002 :: RGBD matching between frame : 125 and 175
+Fragment 001 / 002 :: RGBD matching between frame : 125 and 180
+Fragment 002 / 002 :: RGBD matching between frame : 230 and 285
+Fragment 000 / 002 :: RGBD matching between frame : 25 and 45
+Fragment 002 / 002 :: RGBD matching between frame : 230 and 290
+Fragment 001 / 002 :: RGBD matching between frame : 125 and 185
+Fragment 002 / 002 :: RGBD matching between frame : 230 and 295
+Fragment 000 / 002 :: RGBD matching between frame : 25 and 50
+Fragment 001 / 002 :: RGBD matching between frame : 125 and 190
+Fragment 001 / 002 :: RGBD matching between frame : 125 and 195
+Fragment 002 / 002 :: RGBD matching between frame : 231 and 232
+Fragment 000 / 002 :: RGBD matching between frame : 25 and 55
+Fragment 001 / 002 :: RGBD matching between frame : 126 and 127
+Fragment 002 / 002 :: RGBD matching between frame : 232 and 233
+Fragment 000 / 002 :: RGBD matching between frame : 25 and 60
+Fragment 001 / 002 :: RGBD matching between frame : 127 and 128
+Fragment 002 / 002 :: RGBD matching between frame : 233 and 234
+Fragment 001 / 002 :: RGBD matching between frame : 128 and 129
+Fragment 000 / 002 :: RGBD matching between frame : 25 and 65
+Fragment 002 / 002 :: RGBD matching between frame : 234 and 235
+Fragment 001 / 002 :: RGBD matching between frame : 129 and 130
+Fragment 002 / 002 :: RGBD matching between frame : 235 and 236
+Fragment 000 / 002 :: RGBD matching between frame : 25 and 70
+Fragment 001 / 002 :: RGBD matching between frame : 130 and 131
+Fragment 002 / 002 :: RGBD matching between frame : 235 and 240
+Fragment 001 / 002 :: RGBD matching between frame : 130 and 135
+Fragment 000 / 002 :: RGBD matching between frame : 25 and 75
+Fragment 001 / 002 :: RGBD matching between frame : 130 and 140
+Fragment 002 / 002 :: RGBD matching between frame : 235 and 245
+Fragment 000 / 002 :: RGBD matching between frame : 25 and 80
+Fragment 001 / 002 :: RGBD matching between frame : 130 and 145
+Fragment 002 / 002 :: RGBD matching between frame : 235 and 250
+Fragment 001 / 002 :: RGBD matching between frame : 130 and 150
+Fragment 000 / 002 :: RGBD matching between frame : 25 and 85
+Fragment 002 / 002 :: RGBD matching between frame : 235 and 255
+Fragment 001 / 002 :: RGBD matching between frame : 130 and 155
+Fragment 000 / 002 :: RGBD matching between frame : 25 and 90
+Fragment 001 / 002 :: RGBD matching between frame : 130 and 160
+Fragment 002 / 002 :: RGBD matching between frame : 235 and 260
+Fragment 000 / 002 :: RGBD matching between frame : 25 and 95
+Fragment 001 / 002 :: RGBD matching between frame : 130 and 165
+Fragment 000 / 002 :: RGBD matching between frame : 26 and 27
+Fragment 002 / 002 :: RGBD matching between frame : 235 and 265
+Fragment 001 / 002 :: RGBD matching between frame : 130 and 170
+Fragment 002 / 002 :: RGBD matching between frame : 235 and 270
+Fragment 000 / 002 :: RGBD matching between frame : 27 and 28
+Fragment 001 / 002 :: RGBD matching between frame : 130 and 175
+Fragment 000 / 002 :: RGBD matching between frame : 28 and 29
+Fragment 002 / 002 :: RGBD matching between frame : 235 and 275
+Fragment 001 / 002 :: RGBD matching between frame : 130 and 180
+Fragment 000 / 002 :: RGBD matching between frame : 29 and 30
+Fragment 002 / 002 :: RGBD matching between frame : 235 and 280
+Fragment 001 / 002 :: RGBD matching between frame : 130 and 185
+Fragment 000 / 002 :: RGBD matching between frame : 30 and 31
+Fragment 002 / 002 :: RGBD matching between frame : 235 and 285
+Fragment 001 / 002 :: RGBD matching between frame : 130 and 190
+Fragment 000 / 002 :: RGBD matching between frame : 30 and 35
+Fragment 001 / 002 :: RGBD matching between frame : 130 and 195
+Fragment 002 / 002 :: RGBD matching between frame : 235 and 290
+Fragment 002 / 002 :: RGBD matching between frame : 235 and 295
+Fragment 000 / 002 :: RGBD matching between frame : 30 and 40
+Fragment 001 / 002 :: RGBD matching between frame : 131 and 132
+Fragment 001 / 002 :: RGBD matching between frame : 132 and 133
+Fragment 002 / 002 :: RGBD matching between frame : 236 and 237
+Fragment 000 / 002 :: RGBD matching between frame : 30 and 45
+Fragment 001 / 002 :: RGBD matching between frame : 133 and 134
+Fragment 002 / 002 :: RGBD matching between frame : 237 and 238
+Fragment 001 / 002 :: RGBD matching between frame : 134 and 135
+Fragment 000 / 002 :: RGBD matching between frame : 30 and 50
+Fragment 002 / 002 :: RGBD matching between frame : 238 and 239
+Fragment 001 / 002 :: RGBD matching between frame : 135 and 136
+Fragment 002 / 002 :: RGBD matching between frame : 239 and 240
+Fragment 001 / 002 :: RGBD matching between frame : 135 and 140
+Fragment 000 / 002 :: RGBD matching between frame : 30 and 55
+Fragment 002 / 002 :: RGBD matching between frame : 240 and 241
+Fragment 001 / 002 :: RGBD matching between frame : 135 and 145
+Fragment 000 / 002 :: RGBD matching between frame : 30 and 60
+Fragment 002 / 002 :: RGBD matching between frame : 240 and 245
+Fragment 001 / 002 :: RGBD matching between frame : 135 and 150
+Fragment 002 / 002 :: RGBD matching between frame : 240 and 250
+Fragment 000 / 002 :: RGBD matching between frame : 30 and 65
+Fragment 001 / 002 :: RGBD matching between frame : 135 and 155
+Fragment 002 / 002 :: RGBD matching between frame : 240 and 255
+Fragment 000 / 002 :: RGBD matching between frame : 30 and 70
+Fragment 001 / 002 :: RGBD matching between frame : 135 and 160
+Fragment 002 / 002 :: RGBD matching between frame : 240 and 260
+Fragment 002 / 002 :: RGBD matching between frame : 240 and 265
+Fragment 001 / 002 :: RGBD matching between frame : 135 and 165
+Fragment 000 / 002 :: RGBD matching between frame : 30 and 75
+Fragment 002 / 002 :: RGBD matching between frame : 240 and 270
+Fragment 001 / 002 :: RGBD matching between frame : 135 and 170
+Fragment 002 / 002 :: RGBD matching between frame : 240 and 275
+Fragment 000 / 002 :: RGBD matching between frame : 30 and 80
+Fragment 002 / 002 :: RGBD matching between frame : 240 and 280
+Fragment 001 / 002 :: RGBD matching between frame : 135 and 175
+Fragment 002 / 002 :: RGBD matching between frame : 240 and 285
+Fragment 002 / 002 :: RGBD matching between frame : 240 and 290
+Fragment 000 / 002 :: RGBD matching between frame : 30 and 85
+Fragment 001 / 002 :: RGBD matching between frame : 135 and 180
+Fragment 002 / 002 :: RGBD matching between frame : 240 and 295
+Fragment 001 / 002 :: RGBD matching between frame : 135 and 185
+Fragment 000 / 002 :: RGBD matching between frame : 30 and 90
+Fragment 002 / 002 :: RGBD matching between frame : 241 and 242
+Fragment 001 / 002 :: RGBD matching between frame : 135 and 190
+Fragment 002 / 002 :: RGBD matching between frame : 242 and 243
+Fragment 000 / 002 :: RGBD matching between frame : 30 and 95
+Fragment 002 / 002 :: RGBD matching between frame : 243 and 244
+Fragment 001 / 002 :: RGBD matching between frame : 135 and 195
+Fragment 000 / 002 :: RGBD matching between frame : 31 and 32
+Fragment 002 / 002 :: RGBD matching between frame : 244 and 245
+Fragment 001 / 002 :: RGBD matching between frame : 136 and 137
+Fragment 001 / 002 :: RGBD matching between frame : 137 and 138
+Fragment 002 / 002 :: RGBD matching between frame : 245 and 246
+Fragment 000 / 002 :: RGBD matching between frame : 32 and 33
+Fragment 001 / 002 :: RGBD matching between frame : 138 and 139
+Fragment 002 / 002 :: RGBD matching between frame : 245 and 250
+Fragment 000 / 002 :: RGBD matching between frame : 33 and 34
+Fragment 001 / 002 :: RGBD matching between frame : 139 and 140
+Fragment 002 / 002 :: RGBD matching between frame : 245 and 255
+Fragment 000 / 002 :: RGBD matching between frame : 34 and 35
+Fragment 001 / 002 :: RGBD matching between frame : 140 and 141
+Fragment 000 / 002 :: RGBD matching between frame : 35 and 36
+Fragment 001 / 002 :: RGBD matching between frame : 140 and 145
+Fragment 002 / 002 :: RGBD matching between frame : 245 and 260
+Fragment 000 / 002 :: RGBD matching between frame : 35 and 40
+Fragment 001 / 002 :: RGBD matching between frame : 140 and 150
+Fragment 002 / 002 :: RGBD matching between frame : 245 and 265
+Fragment 002 / 002 :: RGBD matching between frame : 245 and 270
+Fragment 001 / 002 :: RGBD matching between frame : 140 and 155
+Fragment 000 / 002 :: RGBD matching between frame : 35 and 45
+Fragment 002 / 002 :: RGBD matching between frame : 245 and 275
+Fragment 001 / 002 :: RGBD matching between frame : 140 and 160
+Fragment 002 / 002 :: RGBD matching between frame : 245 and 280
+Fragment 002 / 002 :: RGBD matching between frame : 245 and 285
+Fragment 000 / 002 :: RGBD matching between frame : 35 and 50
+Fragment 001 / 002 :: RGBD matching between frame : 140 and 165
+Fragment 002 / 002 :: RGBD matching between frame : 245 and 290
+Fragment 002 / 002 :: RGBD matching between frame : 245 and 295
+Fragment 001 / 002 :: RGBD matching between frame : 140 and 170
+Fragment 000 / 002 :: RGBD matching between frame : 35 and 55
+Fragment 002 / 002 :: RGBD matching between frame : 246 and 247
+Fragment 001 / 002 :: RGBD matching between frame : 140 and 175
+Fragment 002 / 002 :: RGBD matching between frame : 247 and 248
+Fragment 001 / 002 :: RGBD matching between frame : 140 and 180
+Fragment 000 / 002 :: RGBD matching between frame : 35 and 60
+Fragment 002 / 002 :: RGBD matching between frame : 248 and 249
+Fragment 001 / 002 :: RGBD matching between frame : 140 and 185
+Fragment 000 / 002 :: RGBD matching between frame : 35 and 65
+Fragment 002 / 002 :: RGBD matching between frame : 249 and 250
+Fragment 001 / 002 :: RGBD matching between frame : 140 and 190
+Fragment 002 / 002 :: RGBD matching between frame : 250 and 251
+Fragment 000 / 002 :: RGBD matching between frame : 35 and 70
+Fragment 001 / 002 :: RGBD matching between frame : 140 and 195
+Fragment 002 / 002 :: RGBD matching between frame : 250 and 255
+Fragment 000 / 002 :: RGBD matching between frame : 35 and 75
+Fragment 001 / 002 :: RGBD matching between frame : 141 and 142
+Fragment 002 / 002 :: RGBD matching between frame : 250 and 260
+Fragment 001 / 002 :: RGBD matching between frame : 142 and 143
+Fragment 000 / 002 :: RGBD matching between frame : 35 and 80
+Fragment 002 / 002 :: RGBD matching between frame : 250 and 265
+Fragment 001 / 002 :: RGBD matching between frame : 143 and 144
+Fragment 001 / 002 :: RGBD matching between frame : 144 and 145
+Fragment 000 / 002 :: RGBD matching between frame : 35 and 85
+Fragment 002 / 002 :: RGBD matching between frame : 250 and 270
+Fragment 001 / 002 :: RGBD matching between frame : 145 and 146
+Fragment 000 / 002 :: RGBD matching between frame : 35 and 90
+Fragment 002 / 002 :: RGBD matching between frame : 250 and 275
+Fragment 001 / 002 :: RGBD matching between frame : 145 and 150
+Fragment 000 / 002 :: RGBD matching between frame : 35 and 95
+Fragment 002 / 002 :: RGBD matching between frame : 250 and 280
+Fragment 001 / 002 :: RGBD matching between frame : 145 and 155
+Fragment 000 / 002 :: RGBD matching between frame : 36 and 37
+Fragment 002 / 002 :: RGBD matching between frame : 250 and 285
+Fragment 001 / 002 :: RGBD matching between frame : 145 and 160
+Fragment 002 / 002 :: RGBD matching between frame : 250 and 290
+Fragment 000 / 002 :: RGBD matching between frame : 37 and 38
+Fragment 001 / 002 :: RGBD matching between frame : 145 and 165
+Fragment 002 / 002 :: RGBD matching between frame : 250 and 295
+Fragment 000 / 002 :: RGBD matching between frame : 38 and 39
+Fragment 002 / 002 :: RGBD matching between frame : 251 and 252
+Fragment 001 / 002 :: RGBD matching between frame : 145 and 170
+Fragment 000 / 002 :: RGBD matching between frame : 39 and 40
+Fragment 002 / 002 :: RGBD matching between frame : 252 and 253
+Fragment 001 / 002 :: RGBD matching between frame : 145 and 175
+Fragment 000 / 002 :: RGBD matching between frame : 40 and 41
+Fragment 002 / 002 :: RGBD matching between frame : 253 and 254
+Fragment 001 / 002 :: RGBD matching between frame : 145 and 180
+Fragment 000 / 002 :: RGBD matching between frame : 40 and 45
+Fragment 002 / 002 :: RGBD matching between frame : 254 and 255
+Fragment 001 / 002 :: RGBD matching between frame : 145 and 185
+Fragment 002 / 002 :: RGBD matching between frame : 255 and 256
+Fragment 000 / 002 :: RGBD matching between frame : 40 and 50
+Fragment 002 / 002 :: RGBD matching between frame : 255 and 260
+Fragment 001 / 002 :: RGBD matching between frame : 145 and 190
+Fragment 001 / 002 :: RGBD matching between frame : 145 and 195
+Fragment 002 / 002 :: RGBD matching between frame : 255 and 265
+Fragment 000 / 002 :: RGBD matching between frame : 40 and 55
+Fragment 001 / 002 :: RGBD matching between frame : 146 and 147
+Fragment 002 / 002 :: RGBD matching between frame : 255 and 270
+Fragment 000 / 002 :: RGBD matching between frame : 40 and 60
+Fragment 001 / 002 :: RGBD matching between frame : 147 and 148
+Fragment 002 / 002 :: RGBD matching between frame : 255 and 275
+Fragment 001 / 002 :: RGBD matching between frame : 148 and 149
+Fragment 000 / 002 :: RGBD matching between frame : 40 and 65
+Fragment 002 / 002 :: RGBD matching between frame : 255 and 280
+Fragment 001 / 002 :: RGBD matching between frame : 149 and 150
+Fragment 002 / 002 :: RGBD matching between frame : 255 and 285
+Fragment 001 / 002 :: RGBD matching between frame : 150 and 151
+Fragment 000 / 002 :: RGBD matching between frame : 40 and 70
+Fragment 001 / 002 :: RGBD matching between frame : 150 and 155
+Fragment 002 / 002 :: RGBD matching between frame : 255 and 290
+Fragment 000 / 002 :: RGBD matching between frame : 40 and 75
+Fragment 002 / 002 :: RGBD matching between frame : 255 and 295
+Fragment 001 / 002 :: RGBD matching between frame : 150 and 160
+Fragment 000 / 002 :: RGBD matching between frame : 40 and 80
+Fragment 002 / 002 :: RGBD matching between frame : 256 and 257
+Fragment 001 / 002 :: RGBD matching between frame : 150 and 165
+Fragment 002 / 002 :: RGBD matching between frame : 257 and 258
+Fragment 000 / 002 :: RGBD matching between frame : 40 and 85
+Fragment 001 / 002 :: RGBD matching between frame : 150 and 170
+Fragment 002 / 002 :: RGBD matching between frame : 258 and 259
+Fragment 001 / 002 :: RGBD matching between frame : 150 and 175
+Fragment 000 / 002 :: RGBD matching between frame : 40 and 90
+Fragment 002 / 002 :: RGBD matching between frame : 259 and 260
+Fragment 001 / 002 :: RGBD matching between frame : 150 and 180
+Fragment 000 / 002 :: RGBD matching between frame : 40 and 95
+Fragment 002 / 002 :: RGBD matching between frame : 260 and 261
+Fragment 001 / 002 :: RGBD matching between frame : 150 and 185
+Fragment 002 / 002 :: RGBD matching between frame : 260 and 265
+Fragment 000 / 002 :: RGBD matching between frame : 41 and 42
+Fragment 001 / 002 :: RGBD matching between frame : 150 and 190
+Fragment 000 / 002 :: RGBD matching between frame : 42 and 43
+Fragment 002 / 002 :: RGBD matching between frame : 260 and 270
+Fragment 001 / 002 :: RGBD matching between frame : 150 and 195
+Fragment 000 / 002 :: RGBD matching between frame : 43 and 44
+Fragment 002 / 002 :: RGBD matching between frame : 260 and 275
+Fragment 001 / 002 :: RGBD matching between frame : 151 and 152
+Fragment 000 / 002 :: RGBD matching between frame : 44 and 45
+Fragment 002 / 002 :: RGBD matching between frame : 260 and 280
+Fragment 001 / 002 :: RGBD matching between frame : 152 and 153
+Fragment 000 / 002 :: RGBD matching between frame : 45 and 46
+Fragment 002 / 002 :: RGBD matching between frame : 260 and 285
+Fragment 001 / 002 :: RGBD matching between frame : 153 and 154
+Fragment 000 / 002 :: RGBD matching between frame : 45 and 50
+Fragment 002 / 002 :: RGBD matching between frame : 260 and 290
+Fragment 001 / 002 :: RGBD matching between frame : 154 and 155
+Fragment 002 / 002 :: RGBD matching between frame : 260 and 295
+Fragment 001 / 002 :: RGBD matching between frame : 155 and 156
+Fragment 000 / 002 :: RGBD matching between frame : 45 and 55
+Fragment 001 / 002 :: RGBD matching between frame : 155 and 160
+Fragment 002 / 002 :: RGBD matching between frame : 261 and 262
+Fragment 000 / 002 :: RGBD matching between frame : 45 and 60
+Fragment 002 / 002 :: RGBD matching between frame : 262 and 263
+Fragment 001 / 002 :: RGBD matching between frame : 155 and 165
+Fragment 002 / 002 :: RGBD matching between frame : 263 and 264
+Fragment 000 / 002 :: RGBD matching between frame : 45 and 65
+Fragment 001 / 002 :: RGBD matching between frame : 155 and 170
+Fragment 002 / 002 :: RGBD matching between frame : 264 and 265
+Fragment 001 / 002 :: RGBD matching between frame : 155 and 175
+Fragment 002 / 002 :: RGBD matching between frame : 265 and 266
+Fragment 000 / 002 :: RGBD matching between frame : 45 and 70
+Fragment 002 / 002 :: RGBD matching between frame : 265 and 270
+Fragment 001 / 002 :: RGBD matching between frame : 155 and 180
+Fragment 000 / 002 :: RGBD matching between frame : 45 and 75
+Fragment 001 / 002 :: RGBD matching between frame : 155 and 185
+Fragment 002 / 002 :: RGBD matching between frame : 265 and 275
+Fragment 001 / 002 :: RGBD matching between frame : 155 and 190
+Fragment 000 / 002 :: RGBD matching between frame : 45 and 80
+Fragment 002 / 002 :: RGBD matching between frame : 265 and 280
+Fragment 001 / 002 :: RGBD matching between frame : 155 and 195
+Fragment 002 / 002 :: RGBD matching between frame : 265 and 285
+Fragment 000 / 002 :: RGBD matching between frame : 45 and 85
+Fragment 001 / 002 :: RGBD matching between frame : 156 and 157
+Fragment 002 / 002 :: RGBD matching between frame : 265 and 290
+Fragment 000 / 002 :: RGBD matching between frame : 45 and 90
+Fragment 001 / 002 :: RGBD matching between frame : 157 and 158
+Fragment 002 / 002 :: RGBD matching between frame : 265 and 295
+Fragment 001 / 002 :: RGBD matching between frame : 158 and 159
+Fragment 000 / 002 :: RGBD matching between frame : 45 and 95
+Fragment 002 / 002 :: RGBD matching between frame : 266 and 267
+Fragment 001 / 002 :: RGBD matching between frame : 159 and 160
+Fragment 000 / 002 :: RGBD matching between frame : 46 and 47
+Fragment 002 / 002 :: RGBD matching between frame : 267 and 268
+Fragment 001 / 002 :: RGBD matching between frame : 160 and 161
+Fragment 000 / 002 :: RGBD matching between frame : 47 and 48
+Fragment 002 / 002 :: RGBD matching between frame : 268 and 269
+Fragment 001 / 002 :: RGBD matching between frame : 160 and 165
+Fragment 000 / 002 :: RGBD matching between frame : 48 and 49
+Fragment 002 / 002 :: RGBD matching between frame : 269 and 270
+Fragment 001 / 002 :: RGBD matching between frame : 160 and 170
+Fragment 002 / 002 :: RGBD matching between frame : 270 and 271
+Fragment 000 / 002 :: RGBD matching between frame : 49 and 50
+Fragment 002 / 002 :: RGBD matching between frame : 270 and 275
+Fragment 001 / 002 :: RGBD matching between frame : 160 and 175
+Fragment 000 / 002 :: RGBD matching between frame : 50 and 51
+Fragment 000 / 002 :: RGBD matching between frame : 50 and 55
+Fragment 001 / 002 :: RGBD matching between frame : 160 and 180
+Fragment 002 / 002 :: RGBD matching between frame : 270 and 280
+Fragment 001 / 002 :: RGBD matching between frame : 160 and 185
+Fragment 002 / 002 :: RGBD matching between frame : 270 and 285
+Fragment 000 / 002 :: RGBD matching between frame : 50 and 60
+Fragment 002 / 002 :: RGBD matching between frame : 270 and 290
+Fragment 001 / 002 :: RGBD matching between frame : 160 and 190
+Fragment 000 / 002 :: RGBD matching between frame : 50 and 65
+Fragment 002 / 002 :: RGBD matching between frame : 270 and 295
+Fragment 001 / 002 :: RGBD matching between frame : 160 and 195
+Fragment 000 / 002 :: RGBD matching between frame : 50 and 70
+Fragment 002 / 002 :: RGBD matching between frame : 271 and 272
+Fragment 001 / 002 :: RGBD matching between frame : 161 and 162
+Fragment 002 / 002 :: RGBD matching between frame : 272 and 273
+Fragment 001 / 002 :: RGBD matching between frame : 162 and 163
+Fragment 000 / 002 :: RGBD matching between frame : 50 and 75
+Fragment 002 / 002 :: RGBD matching between frame : 273 and 274
+Fragment 001 / 002 :: RGBD matching between frame : 163 and 164
+Fragment 000 / 002 :: RGBD matching between frame : 50 and 80
+Fragment 002 / 002 :: RGBD matching between frame : 274 and 275
+Fragment 001 / 002 :: RGBD matching between frame : 164 and 165
+Fragment 002 / 002 :: RGBD matching between frame : 275 and 276
+Fragment 001 / 002 :: RGBD matching between frame : 165 and 166
+Fragment 000 / 002 :: RGBD matching between frame : 50 and 85
+Fragment 002 / 002 :: RGBD matching between frame : 275 and 280
+Fragment 001 / 002 :: RGBD matching between frame : 165 and 170
+Fragment 000 / 002 :: RGBD matching between frame : 50 and 90
+Fragment 002 / 002 :: RGBD matching between frame : 275 and 285
+Fragment 001 / 002 :: RGBD matching between frame : 165 and 175
+Fragment 000 / 002 :: RGBD matching between frame : 50 and 95
+Fragment 002 / 002 :: RGBD matching between frame : 275 and 290
+Fragment 001 / 002 :: RGBD matching between frame : 165 and 180
+Fragment 000 / 002 :: RGBD matching between frame : 51 and 52
+Fragment 002 / 002 :: RGBD matching between frame : 275 and 295
+Fragment 001 / 002 :: RGBD matching between frame : 165 and 185
+Fragment 000 / 002 :: RGBD matching between frame : 52 and 53
+Fragment 002 / 002 :: RGBD matching between frame : 276 and 277
+Fragment 000 / 002 :: RGBD matching between frame : 53 and 54
+Fragment 001 / 002 :: RGBD matching between frame : 165 and 190
+Fragment 002 / 002 :: RGBD matching between frame : 277 and 278
+Fragment 000 / 002 :: RGBD matching between frame : 54 and 55
+Fragment 002 / 002 :: RGBD matching between frame : 278 and 279
+Fragment 001 / 002 :: RGBD matching between frame : 165 and 195
+Fragment 000 / 002 :: RGBD matching between frame : 55 and 56
+Fragment 002 / 002 :: RGBD matching between frame : 279 and 280
+Fragment 001 / 002 :: RGBD matching between frame : 166 and 167
+Fragment 002 / 002 :: RGBD matching between frame : 280 and 281
+Fragment 000 / 002 :: RGBD matching between frame : 55 and 60
+Fragment 001 / 002 :: RGBD matching between frame : 167 and 168
+Fragment 002 / 002 :: RGBD matching between frame : 280 and 285
+Fragment 001 / 002 :: RGBD matching between frame : 168 and 169
+Fragment 000 / 002 :: RGBD matching between frame : 55 and 65
+Fragment 001 / 002 :: RGBD matching between frame : 169 and 170
+Fragment 002 / 002 :: RGBD matching between frame : 280 and 290
+Fragment 000 / 002 :: RGBD matching between frame : 55 and 70
+Fragment 001 / 002 :: RGBD matching between frame : 170 and 171
+Fragment 002 / 002 :: RGBD matching between frame : 280 and 295
+Fragment 001 / 002 :: RGBD matching between frame : 170 and 175
+Fragment 000 / 002 :: RGBD matching between frame : 55 and 75
+Fragment 002 / 002 :: RGBD matching between frame : 281 and 282
+Fragment 002 / 002 :: RGBD matching between frame : 282 and 283
+Fragment 001 / 002 :: RGBD matching between frame : 170 and 180
+Fragment 000 / 002 :: RGBD matching between frame : 55 and 80
+Fragment 002 / 002 :: RGBD matching between frame : 283 and 284
+Fragment 001 / 002 :: RGBD matching between frame : 170 and 185
+Fragment 000 / 002 :: RGBD matching between frame : 55 and 85
+Fragment 002 / 002 :: RGBD matching between frame : 284 and 285
+Fragment 001 / 002 :: RGBD matching between frame : 170 and 190
+Fragment 002 / 002 :: RGBD matching between frame : 285 and 286
+Fragment 000 / 002 :: RGBD matching between frame : 55 and 90
+Fragment 002 / 002 :: RGBD matching between frame : 285 and 290
+Fragment 001 / 002 :: RGBD matching between frame : 170 and 195
+Fragment 000 / 002 :: RGBD matching between frame : 55 and 95
+Fragment 002 / 002 :: RGBD matching between frame : 285 and 295
+Fragment 001 / 002 :: RGBD matching between frame : 171 and 172
+Fragment 000 / 002 :: RGBD matching between frame : 56 and 57
+Fragment 001 / 002 :: RGBD matching between frame : 172 and 173
+Fragment 002 / 002 :: RGBD matching between frame : 286 and 287
+Fragment 000 / 002 :: RGBD matching between frame : 57 and 58
+Fragment 001 / 002 :: RGBD matching between frame : 173 and 174
+Fragment 002 / 002 :: RGBD matching between frame : 287 and 288
+Fragment 000 / 002 :: RGBD matching between frame : 58 and 59
+Fragment 002 / 002 :: RGBD matching between frame : 288 and 289
+Fragment 001 / 002 :: RGBD matching between frame : 174 and 175
+Fragment 000 / 002 :: RGBD matching between frame : 59 and 60
+Fragment 002 / 002 :: RGBD matching between frame : 289 and 290
+Fragment 001 / 002 :: RGBD matching between frame : 175 and 176
+Fragment 000 / 002 :: RGBD matching between frame : 60 and 61
+Fragment 002 / 002 :: RGBD matching between frame : 290 and 291
+Fragment 001 / 002 :: RGBD matching between frame : 175 and 180
+Fragment 000 / 002 :: RGBD matching between frame : 60 and 65
+Fragment 002 / 002 :: RGBD matching between frame : 290 and 295
+Fragment 001 / 002 :: RGBD matching between frame : 175 and 185
+Fragment 000 / 002 :: RGBD matching between frame : 60 and 70
+Fragment 002 / 002 :: RGBD matching between frame : 291 and 292
+Fragment 001 / 002 :: RGBD matching between frame : 175 and 190
+Fragment 002 / 002 :: RGBD matching between frame : 292 and 293
+Fragment 000 / 002 :: RGBD matching between frame : 60 and 75
+Fragment 002 / 002 :: RGBD matching between frame : 293 and 294
+Fragment 001 / 002 :: RGBD matching between frame : 175 and 195
+Fragment 000 / 002 :: RGBD matching between frame : 60 and 80
+Fragment 002 / 002 :: RGBD matching between frame : 294 and 295
+Fragment 001 / 002 :: RGBD matching between frame : 176 and 177
+Fragment 002 / 002 :: RGBD matching between frame : 295 and 296
+Fragment 000 / 002 :: RGBD matching between frame : 60 and 85
+Fragment 001 / 002 :: RGBD matching between frame : 177 and 178
+Fragment 002 / 002 :: RGBD matching between frame : 296 and 297
+Fragment 000 / 002 :: RGBD matching between frame : 60 and 90
+Fragment 001 / 002 :: RGBD matching between frame : 178 and 179
+Fragment 002 / 002 :: RGBD matching between frame : 297 and 298
+Fragment 001 / 002 :: RGBD matching between frame : 179 and 180
+Fragment 000 / 002 :: RGBD matching between frame : 60 and 95
+Fragment 002 / 002 :: RGBD matching between frame : 298 and 299
+Fragment 001 / 002 :: RGBD matching between frame : 180 and 181
+[Open3D DEBUG] Validating PoseGraph - finished.
+[Open3D DEBUG] [GlobalOptimizationLM] Optimizing PoseGraph having 100 nodes and 214 edges.
+[Open3D DEBUG] Line process weight : 50.794756
+[Open3D DEBUG] [Initial     ] residual : 1.029035e+06, lambda : 9.974964e+01
+[Open3D DEBUG] [Iteration 00] residual : 3.552807e+03, valid edges : 50, time : 0.003 sec.
+[Open3D DEBUG] [Iteration 01] residual : 3.423600e+03, valid edges : 51, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 02] residual : 3.418526e+03, valid edges : 51, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 03] residual : 3.418108e+03, valid edges : 51, time : 0.001 sec.
+[Open3D DEBUG] [Iteration 04] residual : 3.418066e+03, valid edges : 51, time : 0.001 sec.
+[Open3D DEBUG] [Iteration 05] residual : 3.418061e+03, valid edges : 51, time : 0.001 sec.
+[Open3D DEBUG] Current_residual - new_residual < 1.000000e-06 * current_residual
+[Open3D DEBUG] [GlobalOptimizationLM] total time : 0.012 sec.
+[Open3D DEBUG] [GlobalOptimizationLM] Optimizing PoseGraph having 100 nodes and 150 edges.
+[Open3D DEBUG] Line process weight : 67.346008
+[Open3D DEBUG] [Initial     ] residual : 2.652474e+02, lambda : 1.117315e+02
+[Open3D DEBUG] [Iteration 00] residual : 2.594792e+02, valid edges : 51, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 01] residual : 2.590951e+02, valid edges : 51, time : 0.001 sec.
+[Open3D DEBUG] [Iteration 02] residual : 2.590684e+02, valid edges : 51, time : 0.001 sec.
+[Open3D DEBUG] [Iteration 03] residual : 2.590660e+02, valid edges : 51, time : 0.001 sec.
+[Open3D DEBUG] Current_residual - new_residual < 1.000000e-06 * current_residual
+[Open3D DEBUG] [GlobalOptimizationLM] total time : 0.007 sec.
+[Open3D DEBUG] CompensateReferencePoseGraphNode : reference : 0
+Fragment 000 / 002 :: RGBD matching between frame : 61 and 62
+Fragment 002 / 002 :: integrate rgbd frame 200 (1 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 201 (2 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 202 (3 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 203 (4 of 100).
+Fragment 001 / 002 :: RGBD matching between frame : 180 and 185
+Fragment 002 / 002 :: integrate rgbd frame 204 (5 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 205 (6 of 100).
+Fragment 000 / 002 :: RGBD matching between frame : 62 and 63
+Fragment 002 / 002 :: integrate rgbd frame 206 (7 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 207 (8 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 208 (9 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 209 (10 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 210 (11 of 100).
+Fragment 000 / 002 :: RGBD matching between frame : 63 and 64
+Fragment 002 / 002 :: integrate rgbd frame 211 (12 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 212 (13 of 100).
+Fragment 001 / 002 :: RGBD matching between frame : 180 and 190
+Fragment 002 / 002 :: integrate rgbd frame 213 (14 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 214 (15 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 215 (16 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 216 (17 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 217 (18 of 100).
+Fragment 000 / 002 :: RGBD matching between frame : 64 and 65
+Fragment 002 / 002 :: integrate rgbd frame 218 (19 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 219 (20 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 220 (21 of 100).
+Fragment 001 / 002 :: RGBD matching between frame : 180 and 195
+Fragment 002 / 002 :: integrate rgbd frame 221 (22 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 222 (23 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 223 (24 of 100).
+Fragment 000 / 002 :: RGBD matching between frame : 65 and 66
+Fragment 002 / 002 :: integrate rgbd frame 224 (25 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 225 (26 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 226 (27 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 227 (28 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 228 (29 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 229 (30 of 100).
+Fragment 001 / 002 :: RGBD matching between frame : 181 and 182
+Fragment 000 / 002 :: RGBD matching between frame : 65 and 70
+Fragment 002 / 002 :: integrate rgbd frame 230 (31 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 231 (32 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 232 (33 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 233 (34 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 234 (35 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 235 (36 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 236 (37 of 100).
+Fragment 001 / 002 :: RGBD matching between frame : 182 and 183
+Fragment 002 / 002 :: integrate rgbd frame 237 (38 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 238 (39 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 239 (40 of 100).
+Fragment 000 / 002 :: RGBD matching between frame : 65 and 75
+Fragment 002 / 002 :: integrate rgbd frame 240 (41 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 241 (42 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 242 (43 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 243 (44 of 100).
+Fragment 001 / 002 :: RGBD matching between frame : 183 and 184
+Fragment 002 / 002 :: integrate rgbd frame 244 (45 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 245 (46 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 246 (47 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 247 (48 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 248 (49 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 249 (50 of 100).
+Fragment 000 / 002 :: RGBD matching between frame : 65 and 80
+Fragment 002 / 002 :: integrate rgbd frame 250 (51 of 100).
+Fragment 001 / 002 :: RGBD matching between frame : 184 and 185
+Fragment 002 / 002 :: integrate rgbd frame 251 (52 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 252 (53 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 253 (54 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 254 (55 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 255 (56 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 256 (57 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 257 (58 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 258 (59 of 100).
+Fragment 001 / 002 :: RGBD matching between frame : 185 and 186
+Fragment 002 / 002 :: integrate rgbd frame 259 (60 of 100).
+Fragment 000 / 002 :: RGBD matching between frame : 65 and 85
+Fragment 002 / 002 :: integrate rgbd frame 260 (61 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 261 (62 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 262 (63 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 263 (64 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 264 (65 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 265 (66 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 266 (67 of 100).
+Fragment 001 / 002 :: RGBD matching between frame : 185 and 190
+Fragment 002 / 002 :: integrate rgbd frame 267 (68 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 268 (69 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 269 (70 of 100).
+Fragment 000 / 002 :: RGBD matching between frame : 65 and 90
+Fragment 002 / 002 :: integrate rgbd frame 270 (71 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 271 (72 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 272 (73 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 273 (74 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 274 (75 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 275 (76 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 276 (77 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 277 (78 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 278 (79 of 100).
+Fragment 001 / 002 :: RGBD matching between frame : 185 and 195
+Fragment 000 / 002 :: RGBD matching between frame : 65 and 95
+Fragment 002 / 002 :: integrate rgbd frame 279 (80 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 280 (81 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 281 (82 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 282 (83 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 283 (84 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 284 (85 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 285 (86 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 286 (87 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 287 (88 of 100).
+Fragment 000 / 002 :: RGBD matching between frame : 66 and 67
+Fragment 002 / 002 :: integrate rgbd frame 288 (89 of 100).
+Fragment 001 / 002 :: RGBD matching between frame : 186 and 187
+Fragment 002 / 002 :: integrate rgbd frame 289 (90 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 290 (91 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 291 (92 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 292 (93 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 293 (94 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 294 (95 of 100).
+Fragment 000 / 002 :: RGBD matching between frame : 67 and 68
+Fragment 002 / 002 :: integrate rgbd frame 295 (96 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 296 (97 of 100).
+Fragment 001 / 002 :: RGBD matching between frame : 187 and 188
+Fragment 002 / 002 :: integrate rgbd frame 297 (98 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 298 (99 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 299 (100 of 100).
+Fragment 000 / 002 :: RGBD matching between frame : 68 and 69
+Fragment 001 / 002 :: RGBD matching between frame : 188 and 189
+Fragment 000 / 002 :: RGBD matching between frame : 69 and 70
+Fragment 001 / 002 :: RGBD matching between frame : 189 and 190
+Fragment 000 / 002 :: RGBD matching between frame : 70 and 71
+Fragment 001 / 002 :: RGBD matching between frame : 190 and 191
+Fragment 000 / 002 :: RGBD matching between frame : 70 and 75
+Fragment 001 / 002 :: RGBD matching between frame : 190 and 195
+Fragment 000 / 002 :: RGBD matching between frame : 70 and 80
+Fragment 001 / 002 :: RGBD matching between frame : 191 and 192
+Fragment 000 / 002 :: RGBD matching between frame : 70 and 85
+Fragment 001 / 002 :: RGBD matching between frame : 192 and 193
+Fragment 000 / 002 :: RGBD matching between frame : 70 and 90
+Fragment 001 / 002 :: RGBD matching between frame : 193 and 194
+Fragment 001 / 002 :: RGBD matching between frame : 194 and 195
+Fragment 000 / 002 :: RGBD matching between frame : 70 and 95
+Fragment 001 / 002 :: RGBD matching between frame : 195 and 196
+Fragment 000 / 002 :: RGBD matching between frame : 71 and 72
+Fragment 001 / 002 :: RGBD matching between frame : 196 and 197
+Fragment 000 / 002 :: RGBD matching between frame : 72 and 73
+Fragment 000 / 002 :: RGBD matching between frame : 73 and 74
+Fragment 001 / 002 :: RGBD matching between frame : 197 and 198
+Fragment 000 / 002 :: RGBD matching between frame : 74 and 75
+Fragment 001 / 002 :: RGBD matching between frame : 198 and 199
+Fragment 000 / 002 :: RGBD matching between frame : 75 and 76
+[Open3D DEBUG] Validating PoseGraph - finished.
+[Open3D DEBUG] [GlobalOptimizationLM] Optimizing PoseGraph having 100 nodes and 288 edges.
+[Open3D DEBUG] Line process weight : 34.671173
+[Open3D DEBUG] [Initial     ] residual : 9.509802e+05, lambda : 1.007271e+02
+[Open3D DEBUG] [Iteration 00] residual : 4.647724e+03, valid edges : 57, time : 0.003 sec.
+[Open3D DEBUG] [Iteration 01] residual : 4.576403e+03, valid edges : 58, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 02] residual : 4.571243e+03, valid edges : 58, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 03] residual : 4.570065e+03, valid edges : 58, time : 0.001 sec.
+[Open3D DEBUG] [Iteration 04] residual : 4.569740e+03, valid edges : 58, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 05] residual : 4.569651e+03, valid edges : 58, time : 0.001 sec.
+[Open3D DEBUG] [Iteration 06] residual : 4.569628e+03, valid edges : 58, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 07] residual : 4.569622e+03, valid edges : 58, time : 0.001 sec.
+[Open3D DEBUG] Current_residual - new_residual < 1.000000e-06 * current_residual
+[Open3D DEBUG] [GlobalOptimizationLM] total time : 0.015 sec.
+[Open3D DEBUG] [GlobalOptimizationLM] Optimizing PoseGraph having 100 nodes and 157 edges.
+[Open3D DEBUG] Line process weight : 57.227643
+[Open3D DEBUG] [Initial     ] residual : 1.288742e+02, lambda : 1.248206e+02
+[Open3D DEBUG] [Iteration 00] residual : 1.234932e+02, valid edges : 58, time : 0.001 sec.
+[Open3D DEBUG] [Iteration 01] residual : 1.232800e+02, valid edges : 58, time : 0.001 sec.
+[Open3D DEBUG] [Iteration 02] residual : 1.232561e+02, valid edges : 58, time : 0.001 sec.
+[Open3D DEBUG] [Iteration 03] residual : 1.232529e+02, valid edges : 58, time : 0.001 sec.
+[Open3D DEBUG] [Iteration 04] residual : 1.232524e+02, valid edges : 58, time : 0.001 sec.
+[Open3D DEBUG] Current_residual - new_residual < 1.000000e-06 * current_residual
+[Open3D DEBUG] [GlobalOptimizationLM] total time : 0.007 sec.
+[Open3D DEBUG] CompensateReferencePoseGraphNode : reference : 0
+Fragment 001 / 002 :: integrate rgbd frame 100 (1 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 101 (2 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 102 (3 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 103 (4 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 104 (5 of 100).
+Fragment 000 / 002 :: RGBD matching between frame : 75 and 80
+Fragment 001 / 002 :: integrate rgbd frame 105 (6 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 106 (7 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 107 (8 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 108 (9 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 109 (10 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 110 (11 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 111 (12 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 112 (13 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 113 (14 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 114 (15 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 115 (16 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 116 (17 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 117 (18 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 118 (19 of 100).
+Fragment 000 / 002 :: RGBD matching between frame : 75 and 85
+Fragment 001 / 002 :: integrate rgbd frame 119 (20 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 120 (21 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 121 (22 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 122 (23 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 123 (24 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 124 (25 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 125 (26 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 126 (27 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 127 (28 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 128 (29 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 129 (30 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 130 (31 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 131 (32 of 100).
+Fragment 000 / 002 :: RGBD matching between frame : 75 and 90
+Fragment 001 / 002 :: integrate rgbd frame 132 (33 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 133 (34 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 134 (35 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 135 (36 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 136 (37 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 137 (38 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 138 (39 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 139 (40 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 140 (41 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 141 (42 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 142 (43 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 143 (44 of 100).
+Fragment 000 / 002 :: RGBD matching between frame : 75 and 95
+Fragment 001 / 002 :: integrate rgbd frame 144 (45 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 145 (46 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 146 (47 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 147 (48 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 148 (49 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 149 (50 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 150 (51 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 151 (52 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 152 (53 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 153 (54 of 100).
+Fragment 000 / 002 :: RGBD matching between frame : 76 and 77
+Fragment 001 / 002 :: integrate rgbd frame 154 (55 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 155 (56 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 156 (57 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 157 (58 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 158 (59 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 159 (60 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 160 (61 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 161 (62 of 100).
+Fragment 000 / 002 :: RGBD matching between frame : 77 and 78
+Fragment 001 / 002 :: integrate rgbd frame 162 (63 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 163 (64 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 164 (65 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 165 (66 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 166 (67 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 167 (68 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 168 (69 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 169 (70 of 100).
+Fragment 000 / 002 :: RGBD matching between frame : 78 and 79
+Fragment 001 / 002 :: integrate rgbd frame 170 (71 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 171 (72 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 172 (73 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 173 (74 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 174 (75 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 175 (76 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 176 (77 of 100).
+Fragment 000 / 002 :: RGBD matching between frame : 79 and 80
+Fragment 001 / 002 :: integrate rgbd frame 177 (78 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 178 (79 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 179 (80 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 180 (81 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 181 (82 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 182 (83 of 100).
+Fragment 000 / 002 :: RGBD matching between frame : 80 and 81
+Fragment 001 / 002 :: integrate rgbd frame 183 (84 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 184 (85 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 185 (86 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 186 (87 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 187 (88 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 188 (89 of 100).
+Fragment 000 / 002 :: RGBD matching between frame : 80 and 85
+Fragment 001 / 002 :: integrate rgbd frame 189 (90 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 190 (91 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 191 (92 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 192 (93 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 193 (94 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 194 (95 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 195 (96 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 196 (97 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 197 (98 of 100).
+Fragment 000 / 002 :: RGBD matching between frame : 80 and 90
+Fragment 001 / 002 :: integrate rgbd frame 198 (99 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 199 (100 of 100).
+Fragment 000 / 002 :: RGBD matching between frame : 80 and 95
+Fragment 000 / 002 :: RGBD matching between frame : 81 and 82
+Fragment 000 / 002 :: RGBD matching between frame : 82 and 83
+Fragment 000 / 002 :: RGBD matching between frame : 83 and 84
+Fragment 000 / 002 :: RGBD matching between frame : 84 and 85
+Fragment 000 / 002 :: RGBD matching between frame : 85 and 86
+Fragment 000 / 002 :: RGBD matching between frame : 85 and 90
+Fragment 000 / 002 :: RGBD matching between frame : 85 and 95
+Fragment 000 / 002 :: RGBD matching between frame : 86 and 87
+Fragment 000 / 002 :: RGBD matching between frame : 87 and 88
+Fragment 000 / 002 :: RGBD matching between frame : 88 and 89
+Fragment 000 / 002 :: RGBD matching between frame : 89 and 90
+Fragment 000 / 002 :: RGBD matching between frame : 90 and 91
+Fragment 000 / 002 :: RGBD matching between frame : 90 and 95
+Fragment 000 / 002 :: RGBD matching between frame : 91 and 92
+Fragment 000 / 002 :: RGBD matching between frame : 92 and 93
+Fragment 000 / 002 :: RGBD matching between frame : 93 and 94
+Fragment 000 / 002 :: RGBD matching between frame : 94 and 95
+Fragment 000 / 002 :: RGBD matching between frame : 95 and 96
+Fragment 000 / 002 :: RGBD matching between frame : 96 and 97
+Fragment 000 / 002 :: RGBD matching between frame : 97 and 98
+Fragment 000 / 002 :: RGBD matching between frame : 98 and 99
+[Open3D DEBUG] Validating PoseGraph - finished.
+[Open3D DEBUG] [GlobalOptimizationLM] Optimizing PoseGraph having 100 nodes and 289 edges.
+[Open3D DEBUG] Line process weight : 63.717026
+[Open3D DEBUG] [Initial     ] residual : 7.887796e+04, lambda : 1.084855e+02
+[Open3D DEBUG] [Iteration 00] residual : 2.577930e+03, valid edges : 152, time : 0.003 sec.
+[Open3D DEBUG] [Iteration 01] residual : 2.480540e+03, valid edges : 152, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 02] residual : 2.467500e+03, valid edges : 152, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 03] residual : 2.462781e+03, valid edges : 152, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 04] residual : 2.460967e+03, valid edges : 152, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 05] residual : 2.460118e+03, valid edges : 152, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 06] residual : 2.459673e+03, valid edges : 152, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 07] residual : 2.459429e+03, valid edges : 152, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 08] residual : 2.459294e+03, valid edges : 152, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 09] residual : 2.459218e+03, valid edges : 153, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 10] residual : 2.459176e+03, valid edges : 153, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 11] residual : 2.459153e+03, valid edges : 153, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 12] residual : 2.459140e+03, valid edges : 153, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 13] residual : 2.459132e+03, valid edges : 153, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 14] residual : 2.459128e+03, valid edges : 153, time : 0.002 sec.
+[Open3D DEBUG] Current_residual - new_residual < 1.000000e-06 * current_residual
+[Open3D DEBUG] [GlobalOptimizationLM] total time : 0.029 sec.
+[Open3D DEBUG] [GlobalOptimizationLM] Optimizing PoseGraph having 100 nodes and 252 edges.
+[Open3D DEBUG] Line process weight : 71.140428
+[Open3D DEBUG] [Initial     ] residual : 2.658416e+02, lambda : 1.186412e+02
+[Open3D DEBUG] [Iteration 00] residual : 2.627497e+02, valid edges : 153, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 01] residual : 2.621203e+02, valid edges : 152, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 02] residual : 2.619029e+02, valid edges : 152, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 03] residual : 2.618244e+02, valid edges : 152, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 04] residual : 2.617966e+02, valid edges : 152, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 05] residual : 2.617868e+02, valid edges : 152, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 06] residual : 2.617834e+02, valid edges : 152, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 07] residual : 2.617822e+02, valid edges : 152, time : 0.002 sec.
+[Open3D DEBUG] [Iteration 08] residual : 2.617818e+02, valid edges : 152, time : 0.002 sec.
+[Open3D DEBUG] Current_residual - new_residual < 1.000000e-06 * current_residual
+[Open3D DEBUG] [GlobalOptimizationLM] total time : 0.016 sec.
+[Open3D DEBUG] CompensateReferencePoseGraphNode : reference : 0
+Fragment 000 / 002 :: integrate rgbd frame 0 (1 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 1 (2 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 2 (3 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 3 (4 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 4 (5 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 5 (6 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 6 (7 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 7 (8 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 8 (9 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 9 (10 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 10 (11 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 11 (12 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 12 (13 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 13 (14 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 14 (15 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 15 (16 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 16 (17 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 17 (18 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 18 (19 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 19 (20 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 20 (21 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 21 (22 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 22 (23 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 23 (24 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 24 (25 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 25 (26 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 26 (27 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 27 (28 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 28 (29 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 29 (30 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 30 (31 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 31 (32 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 32 (33 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 33 (34 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 34 (35 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 35 (36 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 36 (37 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 37 (38 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 38 (39 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 39 (40 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 40 (41 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 41 (42 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 42 (43 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 43 (44 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 44 (45 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 45 (46 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 46 (47 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 47 (48 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 48 (49 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 49 (50 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 50 (51 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 51 (52 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 52 (53 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 53 (54 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 54 (55 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 55 (56 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 56 (57 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 57 (58 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 58 (59 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 59 (60 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 60 (61 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 61 (62 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 62 (63 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 63 (64 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 64 (65 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 65 (66 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 66 (67 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 67 (68 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 68 (69 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 69 (70 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 70 (71 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 71 (72 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 72 (73 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 73 (74 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 74 (75 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 75 (76 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 76 (77 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 77 (78 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 78 (79 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 79 (80 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 80 (81 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 81 (82 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 82 (83 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 83 (84 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 84 (85 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 85 (86 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 86 (87 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 87 (88 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 88 (89 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 89 (90 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 90 (91 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 91 (92 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 92 (93 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 93 (94 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 94 (95 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 95 (96 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 96 (97 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 97 (98 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 98 (99 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 99 (100 of 100).
+====================================
+Elapsed time (in h:m:s)
+====================================
+- Making fragments    0:02:13.029426
+- Register fragments  0:00:00
+- Refine registration 0:00:00
+- Integrate frames    0:00:00
+- SLAC                0:00:00
+- SLAC Integrate      0:00:00
+- Total               0:02:13.029426
+====================================
+Configuration
+====================================
+                                    name : cafe1-1 default
+                            path_dataset : /home/user/w/repo/results/sameh_open3d/_tmp_300/data
+                          path_intrinsic : /home/user/w/repo/results/sameh_open3d/_tmp_300/data/intrinsic.json
+                             depth_scale : 1000.0
+                               depth_min : 0.3
+                              voxel_size : 0.05
+                          depth_diff_max : 0.07
+                   n_frames_per_fragment : 100
+                 n_keyframes_per_n_frame : 5
+        preference_loop_closure_odometry : 0.1
+    preference_loop_closure_registration : 5.0
+                              icp_method : color
+                     global_registration : ransac
+                  python_multi_threading : True
+                               depth_max : 3.5
+                         tsdf_cubic_size : 6.0
+                          depth_map_type : redwood
+                          max_iterations : 5
+                               sdf_trunc : 0.04
+                             block_count : 40000
+                      distance_threshold : 0.07
+                       fitness_threshold : 0.3
+                      regularizer_weight : 1
+                                  method : slac
+                                  device : cpu:0
+                          save_output_as : pointcloud
+                             folder_slac : slac/
+       template_optimized_posegraph_slac : optimized_posegraph_slac.json
+                         folder_fragment : fragments/
+                          subfolder_slac : slac/0.050/
+             template_fragment_posegraph : fragments/fragment_%03d.json
+   template_fragment_posegraph_optimized : fragments/fragment_optimized_%03d.json
+            template_fragment_pointcloud : fragments/fragment_%03d.ply
+                            folder_scene : scene/
+               template_global_posegraph : scene/global_registration.json
+     template_global_posegraph_optimized : scene/global_registration_optimized.json
+              template_refined_posegraph : scene/refined_registration.json
+    template_refined_posegraph_optimized : scene/refined_registration_optimized.json
+                    template_global_mesh : scene/integrated.ply
+                    template_global_traj : scene/trajectory.log
+                              debug_mode : False
+register fragments.
+reading /home/user/w/repo/results/sameh_open3d/_tmp_300/data/fragments/fragment_000.ply ...
+reading /home/user/w/repo/results/sameh_open3d/_tmp_300/data/fragments/fragment_001.ply ...
+reading /home/user/w/repo/results/sameh_open3d/_tmp_300/data/fragments/fragment_000.ply ...
+reading /home/user/w/repo/results/sameh_open3d/_tmp_300/data/fragments/fragment_002.ply ...
+reading /home/user/w/repo/results/sameh_open3d/_tmp_300/data/fragments/fragment_001.ply ...
+reading /home/user/w/repo/results/sameh_open3d/_tmp_300/data/fragments/fragment_002.ply ...
+Using RGBD odometry
+voxel_size 0.05
+[[ 0.98731775 -0.03642585  0.15452126  0.00833861]
+ [ 0.03179699  0.99897155  0.0323234  -0.04985407]
+ [-0.15553975 -0.02700016  0.98746057  0.29416414]
+ [ 0.          0.          0.          1.        ]]
+Using RGBD odometry
+voxel_size 0.05
+[[ 9.09102090e-01 -8.63102526e-03  4.16483967e-01  1.33812123e-01]
+ [ 9.93646664e-03  9.99950165e-01 -9.66825860e-04  2.08664817e-02]
+ [-4.16454866e-01  5.01732245e-03  9.09142547e-01 -1.15376062e+00]
+ [ 0.00000000e+00  0.00000000e+00  0.00000000e+00  1.00000000e+00]]
+[Open3D DEBUG] RANSAC exits after 0 validations. Best inlier ratio 0.000000e+00, RMSE 0.000000e+00
+No reasonable solution. Skip this pair
+[Open3D DEBUG] Validating PoseGraph - finished.
+[Open3D DEBUG] [GlobalOptimizationLM] Optimizing PoseGraph having 3 nodes and 2 edges.
+[Open3D DEBUG] Line process weight : 129.935750
+[Open3D DEBUG] [Initial     ] residual : 7.341146e-28, lambda : 1.047279e+00
+[Open3D DEBUG] Maximum coefficient of right term < 1.000000e-06
+[Open3D DEBUG] [GlobalOptimizationLM] Optimizing PoseGraph having 3 nodes and 2 edges.
+[Open3D DEBUG] Line process weight : 129.935750
+[Open3D DEBUG] [Initial     ] residual : 7.341146e-28, lambda : 1.047279e+00
+[Open3D DEBUG] Maximum coefficient of right term < 1.000000e-06
+[Open3D DEBUG] CompensateReferencePoseGraphNode : reference : 0
+====================================
+Elapsed time (in h:m:s)
+====================================
+- Making fragments    0:00:00
+- Register fragments  0:00:06.813087
+- Refine registration 0:00:00
+- Integrate frames    0:00:00
+- SLAC                0:00:00
+- SLAC Integrate      0:00:00
+- Total               0:00:06.813087
+====================================
+Configuration
+====================================
+                                    name : cafe1-1 default
+                            path_dataset : /home/user/w/repo/results/sameh_open3d/_tmp_300/data
+                          path_intrinsic : /home/user/w/repo/results/sameh_open3d/_tmp_300/data/intrinsic.json
+                             depth_scale : 1000.0
+                               depth_min : 0.3
+                              voxel_size : 0.05
+                          depth_diff_max : 0.07
+                   n_frames_per_fragment : 100
+                 n_keyframes_per_n_frame : 5
+        preference_loop_closure_odometry : 0.1
+    preference_loop_closure_registration : 5.0
+                              icp_method : color
+                     global_registration : ransac
+                  python_multi_threading : True
+                               depth_max : 3.5
+                         tsdf_cubic_size : 6.0
+                          depth_map_type : redwood
+                          max_iterations : 5
+                               sdf_trunc : 0.04
+                             block_count : 40000
+                      distance_threshold : 0.07
+                       fitness_threshold : 0.3
+                      regularizer_weight : 1
+                                  method : slac
+                                  device : cpu:0
+                          save_output_as : pointcloud
+                             folder_slac : slac/
+       template_optimized_posegraph_slac : optimized_posegraph_slac.json
+                         folder_fragment : fragments/
+                          subfolder_slac : slac/0.050/
+             template_fragment_posegraph : fragments/fragment_%03d.json
+   template_fragment_posegraph_optimized : fragments/fragment_optimized_%03d.json
+            template_fragment_pointcloud : fragments/fragment_%03d.ply
+                            folder_scene : scene/
+               template_global_posegraph : scene/global_registration.json
+     template_global_posegraph_optimized : scene/global_registration_optimized.json
+              template_refined_posegraph : scene/refined_registration.json
+    template_refined_posegraph_optimized : scene/refined_registration_optimized.json
+                    template_global_mesh : scene/integrated.ply
+                    template_global_traj : scene/trajectory.log
+                              debug_mode : False
+refine rough registration of fragments.
+reading /home/user/w/repo/results/sameh_open3d/_tmp_300/data/fragments/fragment_000.ply ...
+reading /home/user/w/repo/results/sameh_open3d/_tmp_300/data/fragments/fragment_001.ply ...
+reading /home/user/w/repo/results/sameh_open3d/_tmp_300/data/fragments/fragment_001.ply ...
+reading /home/user/w/repo/results/sameh_open3d/_tmp_300/data/fragments/fragment_002.ply ...
+voxel_size 0.05
+voxel_size 0.05
+voxel_size 0.025
+voxel_size 0.025
+voxel_size 0.0125
+voxel_size 0.0125
+PoseGraph with 3 nodes and 2 edges.
+[Open3D DEBUG] Validating PoseGraph - finished.
+[Open3D DEBUG] [GlobalOptimizationLM] Optimizing PoseGraph having 3 nodes and 2 edges.
+[Open3D DEBUG] Line process weight : 1176.428750
+[Open3D DEBUG] [Initial     ] residual : 1.573304e-27, lambda : 8.990445e+00
+[Open3D DEBUG] Maximum coefficient of right term < 1.000000e-06
+[Open3D DEBUG] [GlobalOptimizationLM] Optimizing PoseGraph having 3 nodes and 2 edges.
+[Open3D DEBUG] Line process weight : 1176.428750
+[Open3D DEBUG] [Initial     ] residual : 1.573304e-27, lambda : 8.990445e+00
+[Open3D DEBUG] Maximum coefficient of right term < 1.000000e-06
+[Open3D DEBUG] CompensateReferencePoseGraphNode : reference : 0
+====================================
+Elapsed time (in h:m:s)
+====================================
+- Making fragments    0:00:00
+- Register fragments  0:00:00
+- Refine registration 0:00:09.859203
+- Integrate frames    0:00:00
+- SLAC                0:00:00
+- SLAC Integrate      0:00:00
+- Total               0:00:09.859203
+====================================
+Configuration
+====================================
+                                    name : cafe1-1 default
+                            path_dataset : /home/user/w/repo/results/sameh_open3d/_tmp_300/data
+                          path_intrinsic : /home/user/w/repo/results/sameh_open3d/_tmp_300/data/intrinsic.json
+                             depth_scale : 1000.0
+                               depth_min : 0.3
+                              voxel_size : 0.05
+                          depth_diff_max : 0.07
+                   n_frames_per_fragment : 100
+                 n_keyframes_per_n_frame : 5
+        preference_loop_closure_odometry : 0.1
+    preference_loop_closure_registration : 5.0
+                              icp_method : color
+                     global_registration : ransac
+                  python_multi_threading : True
+                               depth_max : 3.5
+                         tsdf_cubic_size : 6.0
+                          depth_map_type : redwood
+                          max_iterations : 5
+                               sdf_trunc : 0.04
+                             block_count : 40000
+                      distance_threshold : 0.07
+                       fitness_threshold : 0.3
+                      regularizer_weight : 1
+                                  method : slac
+                                  device : cpu:0
+                          save_output_as : pointcloud
+                             folder_slac : slac/
+       template_optimized_posegraph_slac : optimized_posegraph_slac.json
+                         folder_fragment : fragments/
+                          subfolder_slac : slac/0.050/
+             template_fragment_posegraph : fragments/fragment_%03d.json
+   template_fragment_posegraph_optimized : fragments/fragment_optimized_%03d.json
+            template_fragment_pointcloud : fragments/fragment_%03d.ply
+                            folder_scene : scene/
+               template_global_posegraph : scene/global_registration.json
+     template_global_posegraph_optimized : scene/global_registration_optimized.json
+              template_refined_posegraph : scene/refined_registration.json
+    template_refined_posegraph_optimized : scene/refined_registration_optimized.json
+                    template_global_mesh : scene/integrated.ply
+                    template_global_traj : scene/trajectory.log
+                              debug_mode : False
+integrate the whole RGBD sequence using estimated camera pose.
+Fragment 000 / 002 :: integrate rgbd frame 0 (1 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 1 (2 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 2 (3 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 3 (4 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 4 (5 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 5 (6 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 6 (7 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 7 (8 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 8 (9 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 9 (10 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 10 (11 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 11 (12 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 12 (13 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 13 (14 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 14 (15 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 15 (16 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 16 (17 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 17 (18 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 18 (19 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 19 (20 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 20 (21 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 21 (22 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 22 (23 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 23 (24 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 24 (25 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 25 (26 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 26 (27 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 27 (28 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 28 (29 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 29 (30 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 30 (31 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 31 (32 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 32 (33 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 33 (34 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 34 (35 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 35 (36 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 36 (37 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 37 (38 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 38 (39 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 39 (40 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 40 (41 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 41 (42 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 42 (43 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 43 (44 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 44 (45 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 45 (46 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 46 (47 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 47 (48 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 48 (49 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 49 (50 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 50 (51 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 51 (52 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 52 (53 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 53 (54 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 54 (55 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 55 (56 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 56 (57 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 57 (58 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 58 (59 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 59 (60 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 60 (61 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 61 (62 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 62 (63 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 63 (64 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 64 (65 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 65 (66 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 66 (67 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 67 (68 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 68 (69 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 69 (70 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 70 (71 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 71 (72 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 72 (73 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 73 (74 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 74 (75 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 75 (76 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 76 (77 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 77 (78 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 78 (79 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 79 (80 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 80 (81 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 81 (82 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 82 (83 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 83 (84 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 84 (85 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 85 (86 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 86 (87 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 87 (88 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 88 (89 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 89 (90 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 90 (91 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 91 (92 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 92 (93 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 93 (94 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 94 (95 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 95 (96 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 96 (97 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 97 (98 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 98 (99 of 100).
+Fragment 000 / 002 :: integrate rgbd frame 99 (100 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 100 (1 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 101 (2 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 102 (3 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 103 (4 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 104 (5 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 105 (6 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 106 (7 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 107 (8 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 108 (9 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 109 (10 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 110 (11 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 111 (12 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 112 (13 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 113 (14 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 114 (15 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 115 (16 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 116 (17 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 117 (18 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 118 (19 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 119 (20 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 120 (21 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 121 (22 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 122 (23 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 123 (24 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 124 (25 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 125 (26 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 126 (27 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 127 (28 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 128 (29 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 129 (30 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 130 (31 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 131 (32 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 132 (33 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 133 (34 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 134 (35 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 135 (36 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 136 (37 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 137 (38 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 138 (39 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 139 (40 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 140 (41 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 141 (42 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 142 (43 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 143 (44 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 144 (45 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 145 (46 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 146 (47 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 147 (48 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 148 (49 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 149 (50 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 150 (51 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 151 (52 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 152 (53 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 153 (54 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 154 (55 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 155 (56 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 156 (57 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 157 (58 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 158 (59 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 159 (60 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 160 (61 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 161 (62 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 162 (63 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 163 (64 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 164 (65 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 165 (66 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 166 (67 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 167 (68 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 168 (69 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 169 (70 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 170 (71 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 171 (72 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 172 (73 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 173 (74 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 174 (75 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 175 (76 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 176 (77 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 177 (78 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 178 (79 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 179 (80 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 180 (81 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 181 (82 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 182 (83 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 183 (84 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 184 (85 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 185 (86 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 186 (87 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 187 (88 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 188 (89 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 189 (90 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 190 (91 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 191 (92 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 192 (93 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 193 (94 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 194 (95 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 195 (96 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 196 (97 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 197 (98 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 198 (99 of 100).
+Fragment 001 / 002 :: integrate rgbd frame 199 (100 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 200 (1 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 201 (2 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 202 (3 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 203 (4 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 204 (5 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 205 (6 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 206 (7 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 207 (8 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 208 (9 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 209 (10 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 210 (11 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 211 (12 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 212 (13 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 213 (14 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 214 (15 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 215 (16 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 216 (17 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 217 (18 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 218 (19 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 219 (20 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 220 (21 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 221 (22 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 222 (23 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 223 (24 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 224 (25 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 225 (26 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 226 (27 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 227 (28 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 228 (29 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 229 (30 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 230 (31 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 231 (32 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 232 (33 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 233 (34 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 234 (35 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 235 (36 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 236 (37 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 237 (38 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 238 (39 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 239 (40 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 240 (41 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 241 (42 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 242 (43 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 243 (44 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 244 (45 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 245 (46 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 246 (47 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 247 (48 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 248 (49 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 249 (50 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 250 (51 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 251 (52 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 252 (53 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 253 (54 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 254 (55 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 255 (56 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 256 (57 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 257 (58 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 258 (59 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 259 (60 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 260 (61 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 261 (62 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 262 (63 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 263 (64 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 264 (65 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 265 (66 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 266 (67 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 267 (68 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 268 (69 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 269 (70 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 270 (71 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 271 (72 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 272 (73 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 273 (74 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 274 (75 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 275 (76 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 276 (77 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 277 (78 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 278 (79 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 279 (80 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 280 (81 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 281 (82 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 282 (83 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 283 (84 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 284 (85 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 285 (86 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 286 (87 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 287 (88 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 288 (89 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 289 (90 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 290 (91 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 291 (92 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 292 (93 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 293 (94 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 294 (95 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 295 (96 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 296 (97 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 297 (98 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 298 (99 of 100).
+Fragment 002 / 002 :: integrate rgbd frame 299 (100 of 100).
+====================================
+Elapsed time (in h:m:s)
+====================================
+- Making fragments    0:00:00
+- Register fragments  0:00:00
+- Refine registration 0:00:00
+- Integrate frames    0:00:09.057177
+- SLAC                0:00:00
+- SLAC Integrate      0:00:00
+- Total               0:00:09.057177

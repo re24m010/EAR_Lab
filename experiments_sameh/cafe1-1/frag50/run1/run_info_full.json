@@ -1,0 +1,57 @@
+{
+  "method": "Open3D 0.19.0 Reconstruction System (Choi et al. 2015), RGB-D, offline, ohne ROS",
+  "config": "frag50",
+  "config_note": "halbe Fragmentlaenge (50 statt 100 Bilder)",
+  "parameters": {
+    "depth_scale": 1000.0,
+    "depth_min": 0.3,
+    "voxel_size": 0.05,
+    "depth_diff_max": 0.07,
+    "n_frames_per_fragment": 50,
+    "n_keyframes_per_n_frame": 5,
+    "preference_loop_closure_odometry": 0.1,
+    "preference_loop_closure_registration": 5.0,
+    "icp_method": "color",
+    "global_registration": "ransac",
+    "python_multi_threading": true,
+    "depth_max": 3.5,
+    "tsdf_cubic_size": 6.0
+  },
+  "edge_filter": 0.03,
+  "disparity_offset_per_m": 0,
+  "odometry_term": "Hybrid",
+  "sequence": "cafe1-1",
+  "frames": 1708,
+  "wall_time_s": 1618.3,
+  "time_per_frame_ms": 947.5,
+  "preparation_s": 12.0,
+  "stages": {
+    "make_fragments_s": 508.2,
+    "register_s": 1006.8,
+    "refine_s": 103.3
+  },
+  "fragments_reused": false,
+  "tracking_losses": 0,
+  "poses": 1708,
+  "hardware": "Intel(R) Xeon(R) Processor @ 2.30GHz, 4 Threads | nur CPU",
+  "os": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "fragments": 35,
+  "odometry_failures": 0,
+  "odometry_failed_frames": [],
+  "loop_edges_within_fragments": 1467,
+  "scene_loop_candidates": 3,
+  "scene_loop_closures": 2,
+  "scene_loop_closures_over_10s": 0,
+  "scene_loops_fragments_gap_s": [
+    [
+      31,
+      33,
+      1.7
+    ],
+    [
+      31,
+      34,
+      3.37
+    ]
+  ]
+}

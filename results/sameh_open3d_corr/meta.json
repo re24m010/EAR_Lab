@@ -1,0 +1,8 @@
+{
+  "label": "Open3D, depth corr.",
+  "sensor": "RGB-D",
+  "frame": "base_link",
+  "member": "Sameh",
+  "extra": true,
+  "note": "Diagnoselauf: Tiefe mit a = 0,0254 1/m korrigiert (Wert von Raffael aus der Radodometrie derselben Sequenz), also nicht rein visuell"
+}
