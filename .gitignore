@@ -42,3 +42,7 @@ slides/media/
 /visualizer/*.html
 !/visualizer/template*.html
 !/visualizer/rtabmap_visualizer.html
+# Open3D (Sameh): eigene Umgebung und Beispielskripte
+/.venv_open3d/
+/open3d_src/
+/test_windows/
