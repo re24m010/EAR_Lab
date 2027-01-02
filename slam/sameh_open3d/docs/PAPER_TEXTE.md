@@ -1,6 +1,6 @@
 # Paper- und Folientexte zu Open3D (Sameh Arafa)
 
-Alle Zahlen stammen aus dem Hauptlauf und den Studienläufen auf `cafe1-1`, ausgewertet mit der gemeinsamen Auswertung (`eval/run_all.py`) und `eval_study.py`. Zitierschlüssel wie in `paper/references.bib`, neue Quellen sind nicht nötig. Die Texte stehen so in `paper/main.tex` (Stand 02.01.2027).
+Alle Zahlen stammen aus dem Hauptlauf und den Studienläufen auf `cafe1-1`, ausgewertet mit der gemeinsamen Auswertung (`eval/run_all.py`) und `eval_study.py`. Zitierschlüssel wie in `paper/references.bib`, neu ist nur `schoeps2019badslam`. Die Texte stehen so in `paper/main.tex` (Stand 02.01.2027).
 
 ## Methods – „Compared Methods“, eigener Absatz
 ```latex
@@ -9,17 +9,17 @@ Alle Zahlen stammen aus dem Hauptlauf und den Studienläufen auf `cafe1-1`, ausg
 
 ## Results – „Trajectories“, Absatz
 ```latex
-Open3D also estimates a pose for all 1708 images. Its ATE is 0.37\,m, or 1.4\% of the path length. Like that of RTAB-Map, its path is too short ($s=1.10$); without the scale error, 0.09\,m would remain. The translational RPE is similar (0.074 versus 0.078\,m), whereas the rotational RPE is higher (1.06\textdegree{} versus 0.60\textdegree); the cause remains open (see Appendix). Processing takes 1370\,s on a four-thread server CPU and 1403\,s on a laptop (Ryzen~9 6900HX, CPU only), 24 to 25 times the duration of the recording. This configuration is therefore suitable only for offline use.
+Open3D also estimates a pose for all 1708 images. Its ATE is 0.37\,m (0.38\,m in a repeated run), or 1.4\% of the path length. Like that of RTAB-Map, its path is too short ($s=1.10$); without the scale error, 0.09\,m would remain. The translational RPE is similar (0.074 versus 0.078\,m), whereas the rotational RPE is higher (1.06\textdegree{} versus 0.60\textdegree); the cause remains open (see Appendix). Processing takes 1370\,s on a server (Xeon, 2.3\,GHz, 4 threads) and 1403\,s on a laptop (Ryzen~9 6900HX), both without a GPU. This is 24 to 25 times the duration of the recording and allows only offline use.
 ```
 
 ## Discussion – „Loop Closure Without Effect“
 ```latex
-In Open3D, the only loop closure candidate links two fragments that are about 6\,m apart according to the ground truth; the optimization correctly discards it. Without the search, the trajectory is unchanged.
+In the evaluated Open3D run, the only loop closure candidate links fragments about 6\,m apart according to the ground truth and is correctly discarded. Without the search, the trajectory is unchanged.
 ```
 
 ## Discussion – „Cause of the Scale Error“, Absatz
 ```latex
-Open3D shows the same effect with a different front end. Its geometric term compares depths directly, and its photometric term needs depth for reprojection, so depth that is too short also shortens the estimated translation. With the same correction, the ATE drops from 0.37 to 0.11\,m and the scale to $s=1.01$. Since both methods share the camera and the value of $a$, this supports the sensor as the cause but is not independent evidence. The scale error of Open3D may be smaller than that of RTAB-Map because its depth is limited to 3.5\,m; we did not test this.
+Open3D shows the same effect with a different front end. Its geometric term compares depths directly, and its photometric term needs depth for reprojection, so depth that is too short also shortens the estimated translation. With the same correction, the ATE drops from 0.37 to 0.11\,m and the scale to $s=1.01$. Since both methods share the camera and the value of $a$, this supports the sensor as the cause but is not independent evidence. Calibrating the depth distortion also clearly improved direct RGB-D SLAM in~\cite{schoeps2019badslam}. The smaller scale error of Open3D may result from its depth limit of 3.5\,m, which we did not test.
 ```
 
 ## Maps – Absatz zu Open3D
@@ -29,7 +29,7 @@ Open3D reaches an F1 of 0.49 (\fig{fig:maps}). Its map is denser, which raises r
 
 ## Anhang – Parameterstudie, Fragmentgrenzen, Laptop-Lauf
 ```latex
-For Open3D, a repeated run gave an ATE of 0.378 instead of 0.370\,m, as RANSAC is randomized. Fragments of 50 images did not change the ATE (0.371\,m). Odometry with only the photometric term reduced it to 0.260\,m ($s=1.06$), which is consistent with a smaller influence of the biased depth. We keep the hybrid default, because selecting a variant by its error on the same sequence would bias the comparison. Consecutive fragments share no images, so only point cloud registration links them. At 9 of the 17 boundaries, the pose jumps by more than the largest step within a fragment (3.5\,cm), at most by 24\,cm. This does not explain the higher rotational RPE: 1\,s windows with and without a boundary differ little (1.08\textdegree{} versus 1.00\textdegree). The laptop run also provided all 1708 poses and no loop closure; its accuracy was not evaluated.
+For Open3D, a repeated run gave an ATE of 0.378 instead of 0.370\,m, as RANSAC is randomized. Fragments of 50 images did not change the ATE (0.371\,m). Odometry with only the photometric term reduced it to 0.260\,m ($s=1.06$), which is consistent with a smaller influence of the biased depth. We keep the hybrid default, because selecting a variant by its error on the same sequence would bias the comparison. Consecutive fragments share no images, so only point cloud registration links them. At 9 of the 17 boundaries, the pose jumps by more than the largest step within a fragment (3.5\,cm), at most by 24\,cm. This does not explain the higher rotational RPE: 1\,s windows with and without a boundary differ little (1.08\textdegree{} versus 1.00\textdegree). The laptop run also provided all 1708 poses but found no loop closure candidate; its accuracy was not evaluated.
 ```
 
 ## Limitations – ein Satz

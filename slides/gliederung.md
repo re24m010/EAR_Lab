@@ -98,7 +98,7 @@ Automatisch erzeugt von `slides/build_slides.py`; Zeiten stehen in den Notizen. 
 > Beide Bilder sind vom selben Punkt, nur 2 cm auseinander. Einmal auf dem Hinweg, einmal auf dem Rückweg. (60 s)  
 > Die Kamera sieht nichts Gemeinsames. Bei jedem Wiederbesuch sind es mindestens 122 Grad Unterschied, das Bildfeld hat 69.  
 > Ergebnis: null Loop Closures. Schaltet man sie ganz ab, bleibt die ATE gleich.  
-> Open3D findet ebenfalls keine: Der einzige Kandidat war falsch und wurde vom Posengraphen verworfen.  
+> Open3D findet ebenfalls keine: Im ausgewerteten Lauf war der einzige Kandidat falsch und wurde vom Posengraphen verworfen, im Lauf auf dem Laptop gab es gar keinen.  
 > Vorsicht bei der Zahl der Loop Closures: Macht man jedes Bild zum Knoten, meldet RTAB-Map 187 Stück. Sie verbinden aber Bilder, die im Median nur 1,2 Sekunden auseinanderliegen. Der Fehler sinkt dadurch nicht.  
 > Ein Laser mit großem Sichtwinkel hat hier einen Vorteil. Das ist unsere Hypothese für ICP und RBPF.  
 

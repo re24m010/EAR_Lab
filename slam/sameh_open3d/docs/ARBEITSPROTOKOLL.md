@@ -30,7 +30,7 @@ Gemeinsame Auswertung des Branches `raffael`, Commit `d955f23`. Die Kennzahlen v
 - **Laufzeit Hauptlauf:** 1370 s (Fragmente 785, Registrieren 450, Verfeinern 76, Fusion 59), ohne 10 s Datenvorbereitung. Keine Verluste.
 - **Laufzeit Laptop:** 1403 s (Fragmente 788, Registrieren 409, Verfeinern 82, Fusion 124), ohne 8 s Datenvorbereitung. AMD Ryzen 9 6900HX, 16 Threads, nur CPU, Windows 11. Kein Kandidat für eine Loop Closure zwischen Fragmenten. Die Genauigkeit dieses Laufs wurde nicht ausgewertet, alle Kennzahlen stammen aus dem Cloud-Lauf.
 - **Karte bei 1,00 m Höhe:** F1 0,49 (Zufall 0,25), mit korrigierter Tiefe 0,51.
-- **Loop Closures:** 1 Kandidat (Fragmente 12 und 17, laut Ground Truth 6 m auseinander), vom Posengraphen verworfen. Mit 50er-Fragmenten 2 Schleifen, aber höchstens 3,4 s Abstand, also keine Wiederbesuche.
+- **Loop Closures (Hauptlauf):** 1 Kandidat (Fragmente 12 und 17, laut Ground Truth 6 m auseinander), vom Posengraphen verworfen. Mit 50er-Fragmenten 2 Schleifen, aber höchstens 3,4 s Abstand, also keine Wiederbesuche.
 
 ## Was die Daten nicht hergeben
 - Die Sprünge an den Fragmentgrenzen erklären die höhere Rotations-RPE **nicht**: 1-s-Fenster mit Grenze haben 1,08°, ohne Grenze 1,00°. Die Ursache ist offen.

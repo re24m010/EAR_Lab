@@ -102,6 +102,10 @@ L.~Rustler, V.~Volprecht, and M.~Hoffmann, ``Empirical comparison of four
 T.~Sch{\"o}ps \emph{et~al.}, ``Why having 10,000 parameters in your camera
   model is better than twelve,'' in \emph{Proc. CVPR}, 2020, pp. 2532--2541.
 
+\bibitem{schoeps2019badslam}
+T.~Sch{\"o}ps, T.~Sattler, and M.~Pollefeys, ``{BAD SLAM}: Bundle adjusted
+  direct {RGB-D} {SLAM},'' in \emph{Proc. CVPR}, 2019, pp. 134--144.
+
 \bibitem{shi1994good}
 J.~Shi and C.~Tomasi, ``Good features to track,'' in \emph{Proc. CVPR}, 1994,
   pp. 593--600.
