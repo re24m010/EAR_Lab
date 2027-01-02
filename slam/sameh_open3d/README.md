@@ -5,6 +5,7 @@ Open3D 0.19.0 Reconstruction System (Choi et al. 2015), RGB-D, offline, ohne ROS
 ## Voraussetzungen
 - Windows 10/11 oder Linux, Python 3.12 (Open3D 0.19.0 gibt es nicht für neuere Versionen), Git, 8 GB RAM, rund 20 GB Speicher
 - Datensatz wie im Branch `raffael`: `data\raw\cafe1-1\`
+- Getestet unter Windows 11 (Ryzen 9 6900HX, nur CPU): volle Fahrt in 1403 s; unter Linux (Xeon, 4 Threads) in 1370 s
 
 ## Installation (PowerShell, im Projektordner)
 ```powershell

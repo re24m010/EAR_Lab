@@ -3,6 +3,7 @@
 ## Verlauf
 1. **27.11.2026, Probeläufe (Windows-Laptop, 300 Bilder):** Installation, erster Lauf mit starkem Kartenrauschen. Danach Tiefengrenze 3,5 m, gröbere Voxel und Kantenfilter festgelegt.
 2. **01.01.2027, volle Fahrt:** neues Skript `run_open3d.py`, alle 1708 Bilder, Wiederholung und Parameterstudie. Gerechnet auf einem Linux-Cloud-Rechner (Intel Xeon 2,3 GHz, 4 Threads, keine GPU). Datensatz von Hugging Face, SHA-256 `6f42810f…43899`, mit `data/download_openloris.py` als vollständig geprüft.
+3. **02.01.2027, volle Fahrt auf dem Windows-Laptop:** dasselbe Skript, alle 1708 Bilder mit Pose, keine Verluste (siehe „Laufzeit“).
 
 ## Probleme und Lösungen
 | Problem | Ursache | Lösung |
@@ -27,6 +28,7 @@ Gemeinsame Auswertung des Branches `raffael`, Commit `d955f23`. Die Kennzahlen v
 - **Abgabe:** Lauf 1, vorher festgelegt. Keine Variante wurde nach ihrem Ergebnis ausgewählt.
 - **300 Bilder (eigener Lauf):** ATE 0,130 m, RPE 0,083 m, s = 1,128.
 - **Laufzeit Hauptlauf:** 1370 s (Fragmente 785, Registrieren 450, Verfeinern 76, Fusion 59), ohne 10 s Datenvorbereitung. Keine Verluste.
+- **Laufzeit Laptop:** 1403 s (Fragmente 788, Registrieren 409, Verfeinern 82, Fusion 124), ohne 8 s Datenvorbereitung. AMD Ryzen 9 6900HX, 16 Threads, nur CPU, Windows 11. Kein Kandidat für eine Loop Closure zwischen Fragmenten. Die Genauigkeit dieses Laufs wurde nicht ausgewertet, alle Kennzahlen stammen aus dem Cloud-Lauf.
 - **Karte bei 1,00 m Höhe:** F1 0,49 (Zufall 0,25), mit korrigierter Tiefe 0,51.
 - **Loop Closures:** 1 Kandidat (Fragmente 12 und 17, laut Ground Truth 6 m auseinander), vom Posengraphen verworfen. Mit 50er-Fragmenten 2 Schleifen, aber höchstens 3,4 s Abstand, also keine Wiederbesuche.
 
